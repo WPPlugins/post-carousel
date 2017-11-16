@@ -1,9 +1,9 @@
-=== Post Carousel – Post Grid, Filter & Masonry for WordPress ===
+=== Post Carousel - Post Grid, Filter & Masonry for WordPress ===
 Contributors: shapedplugin
 Donate link: https://shapedplugin.com/donate
 Tags: post carousel, WordPress carousel, slider, WordPress slider, post slider, WordPress post carousel, WordPress post slider, carousel, custom posts, custom post carousel, custom post slider, post gallery, gallery, pages, posts, slide pages, pages carousel, responsive, shortcode, slider plugin, WordPress, shortcode generator, best post slider, featured post slider, posts content slider, product carousel, product rotator, product slider, responsive post carousel, Responsive post slider, touch carousel, WooCommerce Carousel, blog carousel, mobile, multi-carousel, responsive, responsive carousel, swipe carousel, blogging, magazine, minimal, modern, personal, personal blog, photography, responsive blog, SEO, slider, VC, visual composer, widget carousel, widget slider, widget post slider, widget post carousel, fashion, lifestyle, food, travel, post grid, post filter, post masonry, custom taxonomy, latest post, layout, post, post effect, post layout, post shortcode, slide, slider, VC addon, WordPress post,category filter, grid, infinite scroll, isotope, masonry, responsive timeline, taxonomy, taxonomy filter, most liked, most viewed, specific post, posts slider, posts slider, custom post type slider, posts content slider, Horizontal WordPress Slider, Carousel Slider, Image Horizontal Slider, WordPress Horizontal Posts slider, Horizontal content slider, Horizontal posts content slider, responsive post carousel slider, responsive posts content slider, page carousel, portfolio slider, WP slider, responsive posts content slider,responsive page slider, post-page slider, post page slider, pages content slider, featured image slider, featured image carousel, thumbnail image, thumbnail, banner rotator, testimonial scroller, image ticker, latest post slider, responsive carousel, logo scroller, news slider, best posts content slider, best post slider, advance post slider, featured posts slider, most viewed posts, newest posts slider, related posts carousel, custom post type slider, any post type slider, WP post slider
 Requires at least: 4.0
-Tested up to: 4.8.2
+Tested up to: 4.8.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -228,6 +228,9 @@ Thanks!
 
 
 == Changelog ==
+
+= 2.1.1 =
+* Language changing issue fixed
 
 = 2.1 =
 * Improved Admin Setting Panel

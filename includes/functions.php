@@ -59,7 +59,6 @@ class SP_Post_Carousel_Functions {
 	public function __construct() {
 		add_action( 'admin_menu', array( $this, 'admin_menu' ) );
 		add_filter( 'admin_footer_text', array( $this, 'admin_footer' ), 1, 2 );
-		add_filter( 'gettext', array( $this, 'change_publish_button'), 10, 2 );
 	}
 
 	/**
@@ -237,31 +236,6 @@ This video will help you get started with the plugin.', 'post-carousel' ); ?></p
 		}
 
 		return $text;
-	}
-
-	/**
-	 * @param $translation
-	 * @param $text
-	 *
-	 * @return string|void
-	 */
-	function change_publish_button( $untranslated_text, $translated_text ) {
-		if ( 'sp_pc_shortcodes' == get_post_type()){
-			//make the changes to the text
-			switch( $untranslated_text ) {
-
-				case 'Publish':
-					$translated_text = __('Create Carousel', 'post-carousel');
-					break;
-
-				case 'Update':
-					$translated_text = __( 'Update Carousel','post-carousel' );
-					break;
-
-				//add more items
-			}
-		}
-		return $translated_text;
 	}
 
 
