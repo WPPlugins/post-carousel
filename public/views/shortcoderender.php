@@ -167,6 +167,8 @@ class SP_PC_ShortCode {
 			    line-height: 1.2;
 			    font-weight: 600;
 			    margin-bottom: 8px;
+			    margin-top: 0;
+			    padding: 0;
 			}
 			.sp-post-carousel-section-' . $post_id . ' .sp-pc-post-title a:hover{
 				color: ' . $pc_post_title_hover_color . ';
@@ -220,7 +222,11 @@ class SP_PC_ShortCode {
 						}
 						if ( $pc_post_date == 'true' ) {
 							$outline .= '<li><i class="sp-pc-font-icon icon-clock">&#xe802;</i>';
-							$outline .= '<time class="entry-date published updated" datetime="' . esc_attr( get_the_date( 'c' ) ) . '">' . esc_html( date_i18n( get_option( 'date_format' ) ) ) . '</time></li>';
+							$outline .= '<time class="entry-date published updated" datetime="' . esc_attr( get_the_date( 'c' ) ) . '">' . esc_html( get_the_date() ) . '</time>';
+							if ( get_the_time( 'U' ) !== get_the_modified_time( 'U' ) ) {
+								$outline .= '<time class="updated hidden" datetime="' . esc_attr( get_the_modified_date( 'c' ) ) . '">' . esc_html( get_the_modified_date() ) . '</time>';
+							}
+							$outline .= '</li>';
 						}
 						$outline .= '</ul></div>';
 					}
@@ -267,7 +273,11 @@ class SP_PC_ShortCode {
 						}
 						if ( $pc_post_date == 'true' ) {
 							$outline .= '<li><i class="sp-pc-font-icon icon-clock">&#xe802;</i>';
-							$outline .= '<time class="entry-date published updated" datetime="' . esc_attr( get_the_date( 'c' ) ) . '">' . esc_html( date_i18n( get_option( 'date_format' ) ) ) . '</time></li>';
+							$outline .= '<time class="entry-date published updated" datetime="' . esc_attr( get_the_date( 'c' ) ) . '">' . esc_html( get_the_date() ) . '</time>';
+							if ( get_the_time( 'U' ) !== get_the_modified_time( 'U' ) ) {
+								$outline .= '<time class="updated hidden" datetime="' . esc_attr( get_the_modified_date( 'c' ) ) . '">' . esc_html( get_the_modified_date() ) . '</time>';
+							}
+							$outline .= '</li>';
 						}
 						$outline .= '</ul></div>';
 					}
