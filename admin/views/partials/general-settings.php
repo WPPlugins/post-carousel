@@ -37,7 +37,7 @@
 		'id'      => 'pc_number_of_total_posts',
 		'name'    => __( 'Total Posts', 'post-carousel' ),
 		'desc'    => __( 'Number of Total posts to show. Default value is unlimited.', 'post-carousel' ),
-		'default' => - 1
+		'default' => 50
 	) );
 	$this->metaboxform->number( array(
 		'id'      => 'pc_number_of_column',

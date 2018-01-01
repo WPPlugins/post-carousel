@@ -23,4 +23,9 @@
         $(this).wpColorPicker();
     });
 
+    $('.sp-pc-select').chosen({
+        width: '100%',
+        allow_single_deselect: true
+    });
+
 })(jQuery);

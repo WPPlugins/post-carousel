@@ -39,9 +39,9 @@ class SP_PC_Scripts{
 	 */
 	function front_scripts() {
 		// CSS Files
-		wp_enqueue_style( 'slick', SP_PC_URL . 'public/assets/css/slick.css', false, SP_PC_VERSION );
-		wp_enqueue_style( 'sp-pc-font', SP_PC_URL . 'public/assets/css/spfont.css', false, SP_PC_VERSION );
-		wp_enqueue_style( 'sp-pc-style', SP_PC_URL . 'public/assets/css/style.css', false, SP_PC_VERSION );
+		wp_enqueue_style( 'slick', SP_PC_URL . 'public/assets/css/slick.css', array(), SP_PC_VERSION );
+		wp_enqueue_style( 'sp-pc-font', SP_PC_URL . 'public/assets/css/spfont.css', array(), SP_PC_VERSION );
+		wp_enqueue_style( 'sp-pc-style', SP_PC_URL . 'public/assets/css/style.css', array(), SP_PC_VERSION );
 
 		//JS Files
 		wp_enqueue_script( 'slick-min-js', SP_PC_URL . 'public/assets/js/slick.min.js', array( 'jquery' ), SP_PC_VERSION, false );

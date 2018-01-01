@@ -14,7 +14,7 @@
 		'id'      => 'pc_carousel_title',
 		'name'    => __( 'Carousel Title', 'post-carousel' ),
 		'desc'    => __( 'Check to display the shortcode name as carousel title.', 'post-carousel' ),
-		'default' => 'on',
+		'default' => 'off',
 	) );
 	$this->metaboxform->color( array(
 		'id'      => 'pc_carousel_title_color',

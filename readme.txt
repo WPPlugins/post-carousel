@@ -1,7 +1,7 @@
 === Post Carousel - Post Grid, Filter & Masonry for WordPress ===
 Contributors: shapedplugin
 Donate link: https://shapedplugin.com/donate
-Tags: post carousel, WordPress carousel, slider, WordPress slider, post slider, WordPress post carousel, WordPress post slider, carousel, custom posts, custom post carousel, custom post slider, post gallery, gallery, pages, posts, slide pages, pages carousel, responsive, shortcode, slider plugin, WordPress, shortcode generator, best post slider, featured post slider, posts content slider, product carousel, product rotator, product slider, responsive post carousel, Responsive post slider, touch carousel, WooCommerce Carousel, blog carousel, mobile, multi-carousel, responsive, responsive carousel, swipe carousel, blogging, magazine, minimal, modern, personal, personal blog, photography, responsive blog, SEO, slider, VC, visual composer, widget carousel, widget slider, widget post slider, widget post carousel, fashion, lifestyle, food, travel, post grid, post filter, post masonry, custom taxonomy, latest post, layout, post, post effect, post layout, post shortcode, slide, slider, VC addon, WordPress post,category filter, grid, infinite scroll, isotope, masonry, responsive timeline, taxonomy, taxonomy filter, most liked, most viewed, specific post, posts slider, posts slider, custom post type slider, posts content slider, Horizontal WordPress Slider, Carousel Slider, Image Horizontal Slider, WordPress Horizontal Posts slider, Horizontal content slider, Horizontal posts content slider, responsive post carousel slider, responsive posts content slider, page carousel, portfolio slider, WP slider, responsive posts content slider,responsive page slider, post-page slider, post page slider, pages content slider, featured image slider, featured image carousel, thumbnail image, thumbnail, banner rotator, testimonial scroller, image ticker, latest post slider, responsive carousel, logo scroller, news slider, best posts content slider, best post slider, advance post slider, featured posts slider, most viewed posts, newest posts slider, related posts carousel, custom post type slider, any post type slider, WP post slider
+Tags: post carousel, WordPress carousel, slider, WordPress slider, post slider, WordPress post carousel, WordPress post slider, carousel, custom posts, custom post carousel, custom post slider, post gallery, gallery, pages, posts, slide pages, pages carousel, responsive, shortcode, slider plugin, WordPress, shortcode generator, best post slider, featured post slider, posts content slider, product carousel, product rotator, product slider, responsive post carousel, Responsive post slider, touch carousel, WooCommerce Carousel, blog carousel, mobile, multi-carousel, responsive, responsive carousel, swipe carousel, blogging, magazine, minimal, modern, personal, personal blog, photography, responsive blog, SEO, slider, VC, visual composer, widget carousel, widget slider, widget post slider, widget post carousel, fashion, lifestyle, food, travel, post grid, post filter, post masonry, custom taxonomy, latest post, layout, post, post effect, post layout, post shortcode, slide, slider, VC addon, WordPress post,category filter, grid, infinite scroll, isotope, masonry, responsive timeline, taxonomy, taxonomy filter, most liked, most viewed, specific post, posts slider, posts slider, custom post type slider, posts content slider, Horizontal WordPress Slider, Carousel Slider, Image Horizontal Slider, WordPress Horizontal Posts slider, Horizontal content slider, Horizontal posts content slider, responsive post carousel slider, responsive posts content slider, page carousel, portfolio slider, WP slider, responsive posts content slider,responsive page slider, post-page slider, post page slider, pages content slider, featured image slider, featured image carousel, thumbnail image, thumbnail, banner rotator, testimonial scroller, image ticker, latest post slider, responsive carousel, logo scroller, news slider, best posts content slider, best post slider, advanced post slider, featured posts slider, most viewed posts, newest posts slider, related posts carousel, custom post type slider, any post type slider, WP post slider
 Requires at least: 4.0
 Tested up to: 4.9
 License: GPLv2 or later
@@ -67,6 +67,7 @@ Upgrade to [__Post Carousel PRO__](https://shapedplugin.com/plugin/post-carousel
  	<li>Advanced Shortcode Generator.</li>
  	<li>10+ Amazing Theme Styles.</li>
  	<li>4+ Post Layouts. (e.g. Carousel, Grid, Masonry, Filter etc.)</li>
+	<li>840+ Google Fonts (Advanced Typography)</li>
  	<li>Slide any post type. (e.g. posts, pages, products, portfolio etc.)</li>
  	<li>Unlimited posts showcase. (Multiple sliders can be added to pages or anywhere you like.)</li>
  	<li>Display posts from multiple categories or types. (e.g. latest, taxonomy, most viewed, most liked, Specific Posts etc.)</li>
@@ -94,6 +95,9 @@ Upgrade to [__Post Carousel PRO__](https://shapedplugin.com/plugin/post-carousel
  	<li>Change Read more button text, color, background, hover background, alignment etc.</li>
  	<li>Post Meta Color, hover color, alignment, and font size change option.</li>
  	<li>Show/hide post author name, date, category, tags, comment, post views, like etc.</li>
+	<li>Unlimited Icon Picker in post meta area.</li>
+	<li>Display custom meta with meta key.</li>
+	<li>Post Detail Link Type (Single Page, PopUp).</li>
  	<li>Social share button for posts.</li>
  	<li>Control number of post columns in different devices.</li>
  	<li>Ticker mode carousel.</li>
@@ -121,7 +125,7 @@ Upgrade to [__Post Carousel PRO__](https://shapedplugin.com/plugin/post-carousel
  	<li>Extensive online docs &amp; tutorials.</li>
  	<li>Free lifetime updates.</li>
  	<li>100% money back guarantee.</li>
- 	<li>And much more…</li>
+ 	<li>And much more options</li>
 </ul>
 
 
@@ -173,13 +177,13 @@ The WordPress codex contains <a href="https://codex.wordpress.org/Managing_Plugi
 You can use this plugin only when you have posts on your WordPress website.
 
 = How can I create Post Carousel? =
-After activating the plugin, You will now see the Post Carousel menu in your WordPress admin panel.
+After activating the plugin, you will see the “Post Carousel” menu on your WordPress admin panel.
 
-Go to Post Carousel > "Shortcode Generator", click Add New Shortcode and you will find 3 Tabs named "General Settings", "Carousel Settings" and "Stylization".
+Go to Post Carousel > and click “Add New” menu and you will find a Shortcode Generator Settings panel.
 
-You can customize the setting fields how you want & publish and you will see a generated shortcode in the top area.
+The generator fields are highly customizable. Customize the carousel and publish. And then will see a generated Shortcode in the top section. You need to insert it into any page or post editor via TinyMCE button.
 
-And then, you need to insert it into any page or post via TinyMCE button easily.
+For including on the template, copy and paste the PHP code into your template file.
 
 = Is Post Carousel responsive? =
 Yes, the Post Carousel is 100% responsive & columns structured. You can control to show number of post columns on different devices (Desktop, Tablet, Mobile etc.).
@@ -202,13 +206,13 @@ Ensure that your plugin version and your theme version are updated and that the 
 
 If none of the previously listed actions help you solve the problem, then, submit a ticket in the forum and describe your problem accurately, specify WordPress and Plugin versions you are using and any other information that might help us solve your problem as quickly as possible.
 
-PRO version users [__Support Forum__](https://shapedplugin.com/support/) and Free or Lite Version [Support Forum](https://wordpress.org/support/plugin/post-carousel).
+PRO version users [__Support Forum__](https://shapedplugin.com/support/) and Free or Lite Version [__Support Forum__](https://wordpress.org/support/plugin/post-carousel).
 
 = Is Post Carousel translation ready? =
 Yes, Post Carousel is 100% translation ready.
 
 = Where can I report bugs? =
-Bugs can be reported in our [support forum](https://wordpress.org/support/plugin/post-carousel).
+Bugs can be reported in our [__support forum__](https://wordpress.org/support/plugin/post-carousel).
 
 = Do you want to encourage for future improvement? =
 If you like this plugin, please give us [5 stars](https://wordpress.org/support/plugin/post-carousel/reviews/?filter=5#new-post) to encourage for future improvement
@@ -223,11 +227,15 @@ Thanks!
 2. General Settings
 3. Carousel Settings
 4. Stylization
-5. All Shortcodes
+5. Typography(Pro)
+6. All Shortcodes
 
 
 
 == Changelog ==
+
+= 2.1.3 - November 25, 2017 =
+* Fix: Icon issue.
 
 = 2.1.2 =
 * Fix: Post meta date issue.

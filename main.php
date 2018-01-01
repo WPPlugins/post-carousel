@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name:     Post Carousel – Post Grid, Filter & Masonry for WordPress
+ * Plugin Name:     Post Carousel
  * Plugin URI:      https://shapedplugin.com/plugin/post-carousel-pro
  * Description:     The #1 Responsive Post Carousel for WordPress to Display Posts in Carousel and much more.
- * Version:         2.1.2
+ * Version:         2.1.3
  * Author:          ShapedPlugin
  * Author URI:      http://shapedplugin.com/
  * License:         GPL-2.0+
@@ -29,7 +29,7 @@ if ( ! class_exists( 'SP_Post_Carousel' ) ) {
 		 *
 		 * @var string
 		 */
-		public $version = '2.1.2';
+		public $version = '2.1.3';
 
 		/**
 		 * @var SP_PC_MetaBox $metabox
@@ -283,7 +283,6 @@ if ( ! class_exists( 'SP_Post_Carousel' ) ) {
 				exit( wp_redirect( admin_url( 'edit.php?post_type=sp_pc_shortcodes&page=help' ) ) );
 			}
 		}
-
 
 	}
 }

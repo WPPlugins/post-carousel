@@ -99,8 +99,8 @@ class SP_PC_ShortCode {
 			        slidesToShow: ' . $pc_number_of_column . ',
 			        speed: ' . $pc_scroll_speed . ',
 		            arrows: ' . $pc_show_navigation . ',
-                    prevArrow: "<div class=\'slick-prev\'><i class=\'sp-pc-font-icon icon-angle-left\'>&#xf104;</i></div>",
-                    nextArrow: "<div class=\'slick-next\'><i class=\'sp-pc-font-icon icon-angle-right\'>&#xf105;</i></div>",
+                    prevArrow: "<div class=\'slick-prev\'><i class=\'sp-pc-font-icon sp-pc-icon-angle-left\'></i></div>",
+                    nextArrow: "<div class=\'slick-next\'><i class=\'sp-pc-font-icon sp-pc-icon-angle-right\'></i></div>",
                     slidesToScroll: 1,
                     autoplay: ' . $pc_auto_play . ',
                     autoplaySpeed: ' . $pc_auto_play_speed . ',
@@ -218,10 +218,10 @@ class SP_PC_ShortCode {
 					if ( $pc_post_author == 'true' || $pc_post_date == 'true' ) {
 						$outline .= '<div class="sp-pc-post-meta"><ul>';
 						if ( $pc_post_author == 'true' ) {
-							$outline .= '<li><i class="sp-pc-font-icon icon-user">&#xe801;</i><a href="' . esc_url( get_author_posts_url( get_the_author_meta( 'ID' ) ) ) . '">' . esc_html( get_the_author() ) . '</a></li>';
+							$outline .= '<li><i class="sp-pc-font-icon sp-pc-icon-user"></i><a href="' . esc_url( get_author_posts_url( get_the_author_meta( 'ID' ) ) ) . '">' . esc_html( get_the_author() ) . '</a></li>';
 						}
 						if ( $pc_post_date == 'true' ) {
-							$outline .= '<li><i class="sp-pc-font-icon icon-clock">&#xe802;</i>';
+							$outline .= '<li><i class="sp-pc-font-icon sp-pc-icon-clock"></i>';
 							$outline .= '<time class="entry-date published updated" datetime="' . esc_attr( get_the_date( 'c' ) ) . '">' . esc_html( get_the_date() ) . '</time>';
 							if ( get_the_time( 'U' ) !== get_the_modified_time( 'U' ) ) {
 								$outline .= '<time class="updated hidden" datetime="' . esc_attr( get_the_modified_date( 'c' ) ) . '">' . esc_html( get_the_modified_date() ) . '</time>';
@@ -269,10 +269,10 @@ class SP_PC_ShortCode {
 					if ( $pc_post_author == 'true' || $pc_post_date == 'true' ) {
 						$outline .= '<div class="sp-pc-post-meta"><ul>';
 						if ( $pc_post_author == 'true' ) {
-							$outline .= '<li><i class="sp-pc-font-icon icon-user">&#xe801;</i><a href="' . esc_url( get_author_posts_url( get_the_author_meta( 'ID' ) ) ) . '">' . esc_html( get_the_author() ) . '</a></li>';
+							$outline .= '<li><i class="sp-pc-font-icon sp-pc-icon-user"></i><a href="' . esc_url( get_author_posts_url( get_the_author_meta( 'ID' ) ) ) . '">' . esc_html( get_the_author() ) . '</a></li>';
 						}
 						if ( $pc_post_date == 'true' ) {
-							$outline .= '<li><i class="sp-pc-font-icon icon-clock">&#xe802;</i>';
+							$outline .= '<li><i class="sp-pc-font-icon sp-pc-icon-clock"></i>';
 							$outline .= '<time class="entry-date published updated" datetime="' . esc_attr( get_the_date( 'c' ) ) . '">' . esc_html( get_the_date() ) . '</time>';
 							if ( get_the_time( 'U' ) !== get_the_modified_time( 'U' ) ) {
 								$outline .= '<time class="updated hidden" datetime="' . esc_attr( get_the_modified_date( 'c' ) ) . '">' . esc_html( get_the_modified_date() ) . '</time>';

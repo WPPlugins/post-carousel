@@ -91,7 +91,7 @@ This video will help you get started with the plugin.', 'post-carousel' ); ?></p
             <div class="feature-section three-col">
                 <div class="col">
                     <div class="sp-pc-feature sp-pc-text-center">
-                        <i class="sp-pc-font-icon icon-lifebuoy">&#xf1cd;</i>
+                        <i class="sp-pc-font-icon sp-pc-icon-lifebuoy"></i>
                         <h3>Need any Assistance?</h3>
                         <p>Our Expert Support Team is always ready to help you out promptly.</p>
                         <a href="https://wordpress.org/support/plugin/post-carousel" target="_blank" class="button button-primary">Contact Support</a>
@@ -99,7 +99,7 @@ This video will help you get started with the plugin.', 'post-carousel' ); ?></p
                 </div>
                 <div class="col">
                     <div class="sp-pc-feature sp-pc-text-center">
-                        <i class="sp-pc-font-icon icon-doc-text-inv">&#xf15c;</i>
+                        <i class="sp-pc-font-icon sp-pc-icon-doc-text-inv"></i>
                         <h3>Looking for Documentation?</h3>
                         <p>We have detailed documentation on every aspects of Post Carousel.</p>
                         <a href="https://shapedplugin.com/docs/post-carousel/" target="_blank" class="button button-primary">Documentation</a>
@@ -107,7 +107,7 @@ This video will help you get started with the plugin.', 'post-carousel' ); ?></p
                 </div>
                 <div class="col">
                     <div class="sp-pc-feature sp-pc-text-center">
-                        <i class="sp-pc-font-icon icon-bug">&#xf188;</i>
+                        <i class="sp-pc-font-icon sp-pc-icon-bug"></i>
                         <h3>Found any Bugs?</h3>
                         <p>Report any bug that you found, Get a instant solutions from developer.</p>
                         <a href="https://github.com/ShapedPlugin/Post-Carousel" target="_blank" class="button button-primary">Report to GitHub</a>
@@ -137,6 +137,12 @@ This video will help you get started with the plugin.', 'post-carousel' ); ?></p
                         <div class="sp-pc-feature">
                             <h3><span class="dashicons dashicons-yes"></span>10+ Amazing Theme Styles</h3>
                             <p>Post Carousel Pro comes with 10+ amazing pre-defined theme styles. You can choose any theme styles or more from several theme styles to fit your requirements. You can customize on your own way.</p>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="sp-pc-feature">
+                            <h3><span class="dashicons dashicons-yes"></span>840+ Google Fonts</h3>
+                            <p>With Premium version, You can add your desired font in the slider from 840+ Google Fonts. You can easily customize the Font family, size, transform, letter spacing, color, and line-height for each and every content of the product.</p>
                         </div>
                     </div>
                     <div class="col">
@@ -177,7 +183,13 @@ This video will help you get started with the plugin.', 'post-carousel' ); ?></p
                     </div>
                     <div class="col">
                         <div class="sp-pc-feature">
-                            <h3><span class="dashicons dashicons-yes"></span>Unlimited Color & Styling Options</h3>
+                            <h3><span class="dashicons dashicons-yes"></span>6 Read More Buttons</h3>
+                            <p>You can simply select the read more button from 6 (six) button styles. You can customize the Read More Text, color, border color, background, hover color and background hover color etc. You can also change the read more button alignment.</p>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="sp-pc-feature">
+                            <h3><span class="dashicons dashicons-yes"></span>Unlimited Color & Styling</h3>
                             <p>You can change anything you want from advanced settings panel easily. It needs just few clicks only. There are plenty of amazing useful styling options which can help you to showcase your posts on your own way.</p>
                         </div>
                     </div>
@@ -185,6 +197,12 @@ This video will help you get started with the plugin.', 'post-carousel' ); ?></p
                         <div class="sp-pc-feature">
                             <h3><span class="dashicons dashicons-yes"></span>Visual Composer & Widget Ready!</h3>
                             <p>To include a carousel or grid inside a widget area is as simple as including any other widget! Post Carousel Pro comes ready with a widget. An extra component will also be added to Visual Composer.</p>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="sp-pc-feature">
+                            <h3><span class="dashicons dashicons-yes"></span>Unlimited Post Meta & Icons</h3>
+                            <p>Post Meta is an important part to show for any post. With the Pro, you can display the following meta with icons author, date, category, tags, comments, like or favorite button, views count and custom meta key options.</p>
                         </div>
                     </div>
                     <div class="col">

@@ -34,6 +34,7 @@ class SP_PC_ShortCodes {
 			'menu_icon'    => SP_PC_URL . '/admin/assets/images/icon-32.png',
 			'hierarchical'    => false,
 			'query_var'       => false,
+			'menu_position'   => 5,
 			'supports'        => array( 'title' ),
 			'capability_type' => 'post',
 			'labels'          => array(
