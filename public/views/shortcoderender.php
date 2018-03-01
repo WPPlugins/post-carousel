@@ -94,6 +94,7 @@ class SP_PC_ShortCode {
 	            jQuery(document).ready(function() {
 				jQuery("#sp-post-carousel-' . $post_id . '").slick({
 			        infinite: true,
+			        pauseOnFocus: false,
 			        dots: ' . $pc_show_pagination_dots . ',
 			        pauseOnHover: ' . $pc_pause_on_hover . ',
 			        slidesToShow: ' . $pc_number_of_column . ',

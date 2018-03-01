@@ -42,14 +42,14 @@ class SP_PC_Admin_Scripts {
 		if ( 'sp_pc_shortcodes' === get_current_screen()->id ) {
 			//CSS Files
 			wp_enqueue_style( 'wp-color-picker' );
-			wp_enqueue_style( 'chosen-style', SP_PC_URL . 'admin/assets/css/chosen.css', array(), SP_WPS_VERSION );
+			wp_enqueue_style( 'chosen-style', SP_PC_URL . 'admin/assets/css/chosen.css', array(), SP_PC_VERSION );
 			wp_enqueue_style( 'sp-pc-admin-meta-style', SP_PC_URL . 'admin/assets/css/admin-meta.css', array(), SP_PC_VERSION );
 			wp_enqueue_style( 'sp-pc-google-font', 'https://fonts.googleapis.com/css?family=Raleway:300,400,500,600,700,800' );
 
 			//JS Files
 			wp_enqueue_script( 'sp-pc-admin-meta-js', SP_PC_URL . 'admin/assets/js/admin-meta.js', array( 'jquery', 'wp-color-picker' ), SP_PC_VERSION, true );
 			wp_enqueue_script( 'chosen-js', SP_PC_URL . 'admin/assets/js/chosen.js', array( 'jquery' ),
-				SP_WPS_VERSION, false );
+				SP_PC_VERSION, false );
 
 		}
 
