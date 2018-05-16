@@ -440,7 +440,7 @@
         <div class="sp-pc-video-tutorial text-center">
             <h2>Watch the Video</h2>
             <div class="sp-pc-video-tutorial-video">
-                <iframe width="560" height="315" src="https://www.youtube.com/embed/2AxslT16M60?rel=0" frameborder="0"
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/XHMXU2RW-gE" frameborder="0"
                         allowfullscreen></iframe>
             </div>
         </div>

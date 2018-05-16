@@ -234,7 +234,7 @@ class SP_PC_ShortCode {
 					if ( $pc_post_content == 'true' ) {
 						$trimexcerpt  = get_the_content();
 						$shortexcerpt = wp_trim_words( $trimexcerpt, $num_words = 30, $more = '' );
-						$outline      .= "<p class='sp-pc-content'>" . $shortexcerpt . "</p>";
+						$outline      .= "<p class='sp-pc-content'>" . do_shortcode($shortexcerpt) . "</p>";
 					}
 
 					$outline .= '</div>'; //sp-pc-post
@@ -285,7 +285,7 @@ class SP_PC_ShortCode {
 					if ( $pc_post_content == 'true' ) {
 						$trimexcerpt  = get_the_content();
 						$shortexcerpt = wp_trim_words( $trimexcerpt, $num_words = 30, $more = '' );
-						$outline      .= "<p class='sp-pc-content'>" . $shortexcerpt . "</p>";
+						$outline      .= "<p class='sp-pc-content'>" . do_shortcode($shortexcerpt) . "</p>";
 					}
 					$outline .= '</div>'; //sp-pc-post-box
 					$outline .= '</div>'; //sp-pc-post
