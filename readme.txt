@@ -3,7 +3,7 @@ Contributors: shapedplugin
 Donate link: https://shapedplugin.com/donate
 Tags: post carousel, WordPress carousel, slider, WordPress slider, post slider, WordPress post carousel, WordPress post slider, carousel, custom posts, custom post carousel, custom post slider, post gallery, gallery, pages, posts, slide pages, pages carousel, responsive, shortcode, slider plugin, WordPress, shortcode generator, best post slider, featured post slider, posts content slider, product carousel, product rotator, product slider, responsive post carousel, Responsive post slider, touch carousel, WooCommerce Carousel, blog carousel, mobile, multi-carousel, responsive, responsive carousel, swipe carousel, blogging, magazine, minimal, modern, personal, personal blog, photography, responsive blog, SEO, slider, VC, visual composer, widget carousel, widget slider, widget post slider, widget post carousel, fashion, lifestyle, food, travel, post grid, post filter, post masonry, custom taxonomy, latest post, layout, post, post effect, post layout, post shortcode, slide, slider, VC addon, WordPress post,category filter, grid, infinite scroll, isotope, masonry, responsive timeline, taxonomy, taxonomy filter, most liked, most viewed, specific post, posts slider, posts slider, custom post type slider, posts content slider, Horizontal WordPress Slider, Carousel Slider, Image Horizontal Slider, WordPress Horizontal Posts slider, Horizontal content slider, Horizontal posts content slider, responsive post carousel slider, responsive posts content slider, page carousel, portfolio slider, WP slider, responsive posts content slider,responsive page slider, post-page slider, post page slider, pages content slider, featured image slider, featured image carousel, thumbnail image, thumbnail, banner rotator, testimonial scroller, image ticker, latest post slider, responsive carousel, logo scroller, news slider, best posts content slider, best post slider, advanced post slider, featured posts slider, most viewed posts, newest posts slider, related posts carousel, custom post type slider, any post type slider, WP post slider
 Requires at least: 4.0
-Tested up to: 4.9.4
+Tested up to: 4.9.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -56,6 +56,8 @@ Post Carousel is an amazing carousel plugin for WordPress that allows you to sho
 
 
 == POST CAROUSEL PRO ==
+
+**Post Carousel Pro** is a multi-purpose responsive Post Showcase plugin for WordPress that allows you to show more **Posts (any post type)** in a beautiful **Carousel Slider, Grid, Filter, and Masonry** layout. It has plenty of extremely user-friendly options through an intuitive Advanced Shortcode Generator and supports **Post, Custom Post, Taxonomy, Custom Taxonomy, Most viewed, Most liked, Specific Posts, different Post Formats** and more.
 
 Upgrade to [__Post Carousel PRO__](https://shapedplugin.com/plugin/post-carousel-pro/) to get access to following tons of useful and amazing features. Check it out now!
 
@@ -127,8 +129,24 @@ Upgrade to [__Post Carousel PRO__](https://shapedplugin.com/plugin/post-carousel
  	<li>And much more options</li>
 </ul>
 
-
+=== Admin Panel Overview ===
 [youtube https://www.youtube.com/watch?v=XHMXU2RW-gE]
+=== How to Display Post Grid and Masonry ===
+[youtube https://www.youtube.com/watch?v=IBZ6SL0au34]
+=== How to Display Post Filter (Isotope) ===
+[youtube https://www.youtube.com/watch?v=uCbNo36MYOM]
+=== How to Show Custom Taxonomy and Sorting ===
+[youtube https://www.youtube.com/watch?v=gBYW_ed8z6M]
+=== How to Show Specific Posts ===
+[youtube https://www.youtube.com/watch?v=c9chDzrZq24]
+=== How to Show Most Viewed and Liked Posts ===
+[youtube https://www.youtube.com/watch?v=jEDqJ-HSzhI]
+=== How to Show Google Fonts ===
+[youtube https://www.youtube.com/watch?v=XPGBaaPgRB0]
+=== How to Display Ticker Post Carousel ===
+[youtube https://www.youtube.com/watch?v=jNvJKibRK60]
+=== How to Use Custom Post Meta Key ===
+[youtube https://www.youtube.com/watch?v=XOC3leHebSo]
 
 
 
@@ -234,6 +252,9 @@ Thanks!
 
 
 == Changelog ==
+
+= 2.1.6 - May 16, 2018 =
+* Fix: Date meta issue.
 
 = 2.1.5 - March 01, 2018 =
 * New: Shortcode support in content.

@@ -77,6 +77,10 @@ div.sp-post-carousel-area.slick-initialized {
     margin-right: 0;
 }
 
+.sp-post-carousel-section .sp-pc-post-meta .hidden{
+    display: none;
+}
+
 /* Nav */
 .sp-post-carousel-section .sp-post-carousel-area .slick-arrow {
     position: absolute;
