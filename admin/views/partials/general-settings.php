@@ -15,7 +15,7 @@
 		'id'      => 'sp_posts_layout',
 		'name'    => __( 'Layout', 'post-carousel' ),
 		'desc'    => __( 'Select which layout you want to display.', 'post-carousel' ),
-		'default' => 'carousel'
+		'default' => 'carousel',
 	) );
 	$this->metaboxform->select( array(
 		'id'      => 'pc_themes',
@@ -25,43 +25,43 @@
 			'carousel_one' => __( 'Theme One', 'post-carousel' ),
 			'carousel_two' => __( 'Theme Two', 'post-carousel' ),
 		),
-		'default' => 'carousel_one'
+		'default' => 'carousel_one',
 	) );
 	$this->metaboxform->select_posts_from( array(
 		'id'      => 'pc_posts_from',
 		'name'    => __( 'Display Posts From', 'post-carousel' ),
 		'desc'    => __( 'Select an option to display the posts.', 'post-carousel' ),
-		'default' => 'latest'
+		'default' => 'latest',
 	) );
 	$this->metaboxform->number( array(
 		'id'      => 'pc_number_of_total_posts',
 		'name'    => __( 'Total Posts', 'post-carousel' ),
 		'desc'    => __( 'Number of Total posts to show. Default value is unlimited.', 'post-carousel' ),
-		'default' => 50
+		'default' => 50,
 	) );
 	$this->metaboxform->number( array(
 		'id'      => 'pc_number_of_column',
 		'name'    => __( 'Post Column(s)', 'post-carousel' ),
 		'desc'    => __( 'Set number of posts column for the screen larger than 1100px.', 'post-carousel' ),
-		'default' => 4
+		'default' => 4,
 	) );
 	$this->metaboxform->number( array(
 		'id'      => 'pc_number_of_column_desktop',
 		'name'    => __( 'Post Column(s) on Desktop', 'post-carousel' ),
 		'desc'    => __( 'Set number of column on desktop for the screen smaller than 1100px.', 'post-carousel' ),
-		'default' => 3
+		'default' => 3,
 	) );
 	$this->metaboxform->number( array(
 		'id'      => 'pc_number_of_column_tablet',
 		'name'    => __( 'Post Column(s) on Tablet', 'post-carousel' ),
 		'desc'    => __( 'Set number of column on tablet for the screen smaller than 990px.', 'post-carousel' ),
-		'default' => 2
+		'default' => 2,
 	) );
 	$this->metaboxform->number( array(
 		'id'      => 'pc_number_of_column_mobile',
 		'name'    => __( 'Post Column(s) on Mobile', 'post-carousel' ),
 		'desc'    => __( 'Set number of column on mobile for the screen smaller than 650px.', 'post-carousel' ),
-		'default' => 1
+		'default' => 1,
 	) );
 	$this->metaboxform->select( array(
 		'id'      => 'pc_posts_order_by',
@@ -72,7 +72,7 @@
 			'date'     => __( 'Date', 'post-carousel' ),
 			'modified' => __( 'Modified', 'post-carousel' ),
 		),
-		'default' => 'date'
+		'default' => 'date',
 	) );
 	$this->metaboxform->select( array(
 		'id'      => 'pc_posts_order',
@@ -82,7 +82,7 @@
 			'ASC'  => __( 'Ascending', 'post-carousel' ),
 			'DESC' => __( 'Descending', 'post-carousel' ),
 		),
-		'default' => 'DESC'
+		'default' => 'DESC',
 	) );
 
 	?>

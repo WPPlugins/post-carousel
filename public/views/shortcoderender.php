@@ -186,7 +186,7 @@ class SP_PC_ShortCode {
 				color: ' . $pc_post_meta_hover_color . ';
 			}';
 		}
-		if ( $pc_post_content == 'true' ) {
+		if ( 'hide' !== $pc_post_content ) {
 			$outline .= '.sp-post-carousel-section-' . $post_id . ' .sp-pc-content {
 			    font-size: 14px;
 			    color: ' . $pc_post_content_color . ';
@@ -231,21 +231,24 @@ class SP_PC_ShortCode {
 						}
 						$outline .= '</ul></div>';
 					}
-					if ( $pc_post_content == 'true' ) {
+					if ( 'hide' !== $pc_post_content ) {
 						$trimexcerpt  = get_the_content();
 						$shortexcerpt = wp_trim_words( $trimexcerpt, $num_words = 30, $more = '' );
-						$outline      .= "<p class='sp-pc-content'>" . do_shortcode($shortexcerpt) . "</p>";
+						if ( 'full_content' == $pc_post_content ) {
+							$outline      .= "<p class='sp-pc-content'>" . do_shortcode( $trimexcerpt ) . "</p>";
+						} else {
+							$outline      .= "<p class='sp-pc-content'>" . do_shortcode( $shortexcerpt ) . "</p>";
+						}
 					}
 
-					$outline .= '</div>'; //sp-pc-post
-
+					$outline .= '</div>'; // sp-pc-post.
 
 				endwhile;
 			} else {
 				$outline .= '<h2 class="sp-not-found-any-post">' . __( 'No posts found', 'post-carousel' ) . '</h2>';
 			}
 			$outline .= '</div>';
-			$outline .= '</div>';//sp-post-carousel-section
+			$outline .= '</div>'; // sp-post-carousel-section.
 		} elseif ( $pc_themes == 'carousel_two' ) {
 			$outline .= '<div class="sp-post-carousel-section sp-post-carousel-section-' . $post_id . '">';
 			if ( $pc_carousel_title == 'true' ) {
@@ -282,21 +285,24 @@ class SP_PC_ShortCode {
 						}
 						$outline .= '</ul></div>';
 					}
-					if ( $pc_post_content == 'true' ) {
+					if ( 'hide' !== $pc_post_content ) {
 						$trimexcerpt  = get_the_content();
 						$shortexcerpt = wp_trim_words( $trimexcerpt, $num_words = 30, $more = '' );
-						$outline      .= "<p class='sp-pc-content'>" . do_shortcode($shortexcerpt) . "</p>";
+						if ( 'full_content' == $pc_post_content ) {
+							$outline      .= "<p class='sp-pc-content'>" . do_shortcode( $trimexcerpt ) . "</p>";
+						} else {
+							$outline      .= "<p class='sp-pc-content'>" . do_shortcode( $shortexcerpt ) . "</p>";
+						}
 					}
-					$outline .= '</div>'; //sp-pc-post-box
-					$outline .= '</div>'; //sp-pc-post
-
+					$outline .= '</div>'; // sp-pc-post-box.
+					$outline .= '</div>'; // sp-pc-post.
 
 				endwhile;
 			} else {
 				$outline .= '<h2 class="sp-not-found-any-post">' . __( 'No posts found', 'post-carousel' ) . '</h2>';
 			}
 			$outline .= '</div>';
-			$outline .= '</div>';//sp-post-carousel-section
+			$outline .= '</div>'; // sp-post-carousel-section.
 		}
 
 		wp_reset_query();

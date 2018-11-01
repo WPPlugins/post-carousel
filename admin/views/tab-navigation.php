@@ -13,7 +13,7 @@ if ( $the_current_post_type == 'sp_pc_shortcodes' ) {
             <div class="sp-pc-mbf-logo"><img src="<?php echo SP_PC_URL ?>admin/assets/images/post-carousel.png" alt="Post Carousel"></div>
             <div class="sp-pc-mbf-short-links">
                 <a href="https://shapedplugin.com/docs/post-carousel/" target="_blank"><i class="sp-pc-font-icon sp-pc-icon-doc-text-inv"></i> Docs</a>
-                <a href="https://wordpress.org/support/plugin/post-carousel" target="_blank"><i class="sp-pc-font-icon sp-pc-icon-lifebuoy"></i> Support</a>
+                <a href="https://shapedplugin.com/support-forum/" target="_blank"><i class="sp-pc-font-icon sp-pc-icon-lifebuoy"></i> Support</a>
             </div>
         </div>
         <div class="sp-pc-mbf text-center">

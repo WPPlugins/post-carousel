@@ -3,7 +3,7 @@ Contributors: shapedplugin
 Donate link: https://shapedplugin.com/donate
 Tags: post carousel, WordPress carousel, slider, WordPress slider, post slider, WordPress post carousel, WordPress post slider, carousel, custom posts, custom post carousel, custom post slider, post gallery, gallery, pages, posts, slide pages, pages carousel, responsive, shortcode, slider plugin, WordPress, shortcode generator, best post slider, featured post slider, posts content slider, product carousel, product rotator, product slider, responsive post carousel, Responsive post slider, touch carousel, WooCommerce Carousel, blog carousel, mobile, multi-carousel, responsive, responsive carousel, swipe carousel, blogging, magazine, minimal, modern, personal, personal blog, photography, responsive blog, SEO, slider, VC, visual composer, widget carousel, widget slider, widget post slider, widget post carousel, fashion, lifestyle, food, travel, post grid, post filter, post masonry, custom taxonomy, latest post, layout, post, post effect, post layout, post shortcode, slide, slider, VC addon, WordPress post,category filter, grid, infinite scroll, isotope, masonry, responsive timeline, taxonomy, taxonomy filter, most liked, most viewed, specific post, posts slider, posts slider, custom post type slider, posts content slider, Horizontal WordPress Slider, Carousel Slider, Image Horizontal Slider, WordPress Horizontal Posts slider, Horizontal content slider, Horizontal posts content slider, responsive post carousel slider, responsive posts content slider, page carousel, portfolio slider, WP slider, responsive posts content slider,responsive page slider, post-page slider, post page slider, pages content slider, featured image slider, featured image carousel, thumbnail image, thumbnail, banner rotator, testimonial scroller, image ticker, latest post slider, responsive carousel, logo scroller, news slider, best posts content slider, best post slider, advanced post slider, featured posts slider, most viewed posts, newest posts slider, related posts carousel, custom post type slider, any post type slider, WP post slider
 Requires at least: 4.0
-Tested up to: 4.9.8
+Tested up to: 5.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,7 +13,7 @@ An amazing Post Carousel plugin for WordPress that allows you to create responsi
 
 == Description ==
 
-[__Live Demo__](https://shapedplugin.com/demo/post-carousel-pro/) | [__Upgrade to PRO!__](https://shapedplugin.com/plugin/post-carousel-pro/) | [__Support__](https://shapedplugin.com/support/)
+[__Live Demo__](https://shapedplugin.com/demo/post-carousel-pro/) | [__Upgrade to PRO!__](https://shapedplugin.com/plugin/post-carousel-pro/) | [__Support__](https://shapedplugin.com/support-forum/)
 
 [youtube https://www.youtube.com/watch?v=TrgLOLCfxz8]
 
@@ -131,23 +131,6 @@ Upgrade to [__Post Carousel PRO__](https://shapedplugin.com/plugin/post-carousel
 
 === Admin Panel Overview ===
 [youtube https://www.youtube.com/watch?v=XHMXU2RW-gE]
-=== How to Display Post Grid and Masonry ===
-[youtube https://www.youtube.com/watch?v=IBZ6SL0au34]
-=== How to Display Post Filter (Isotope) ===
-[youtube https://www.youtube.com/watch?v=uCbNo36MYOM]
-=== How to Show Custom Taxonomy and Sorting ===
-[youtube https://www.youtube.com/watch?v=gBYW_ed8z6M]
-=== How to Show Specific Posts ===
-[youtube https://www.youtube.com/watch?v=c9chDzrZq24]
-=== How to Show Most Viewed and Liked Posts ===
-[youtube https://www.youtube.com/watch?v=jEDqJ-HSzhI]
-=== How to Show Google Fonts ===
-[youtube https://www.youtube.com/watch?v=XPGBaaPgRB0]
-=== How to Display Ticker Post Carousel ===
-[youtube https://www.youtube.com/watch?v=jNvJKibRK60]
-=== How to Use Custom Post Meta Key ===
-[youtube https://www.youtube.com/watch?v=XOC3leHebSo]
-
 
 
 == Installation ==
@@ -225,13 +208,13 @@ Ensure that your plugin version and your theme version are updated and that the 
 
 If none of the previously listed actions help you solve the problem, then, submit a ticket in the forum and describe your problem accurately, specify WordPress and Plugin versions you are using and any other information that might help us solve your problem as quickly as possible.
 
-PRO version users [__Support Forum__](https://shapedplugin.com/support/) and Free or Lite Version [__Support Forum__](https://wordpress.org/support/plugin/post-carousel).
+PRO version users [__Support Forum__](https://shapedplugin.com/support/) and Free or Lite Version [__Support Forum__](https://shapedplugin.com/support-forum/).
 
 = Is Post Carousel translation ready? =
 Yes, Post Carousel is 100% translation ready.
 
 = Where can I report bugs? =
-Bugs can be reported in our [__support forum__](https://wordpress.org/support/plugin/post-carousel).
+Bugs can be reported in our [__support forum__](https://shapedplugin.com/support-forum/).
 
 = Do you want to encourage for future improvement? =
 If you like this plugin, please give us [5 stars](https://wordpress.org/support/plugin/post-carousel/reviews/?filter=5#new-post) to encourage for future improvement
@@ -252,6 +235,9 @@ Thanks!
 
 
 == Changelog ==
+
+= 2.1.8 - Oct 02, 2018 =
+* Enhanced: Content show/hide option enhanced with Full content and Limited content option.
 
 = 2.1.7 - Aug 03, 2018 =
 * Fix: Languages path issue.
