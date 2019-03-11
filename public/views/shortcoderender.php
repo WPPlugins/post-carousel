@@ -223,7 +223,7 @@ class SP_PC_ShortCode {
 						}
 						if ( $pc_post_date == 'true' ) {
 							$outline .= '<li><i class="sp-pc-font-icon sp-pc-icon-clock"></i>';
-							$outline .= '<time class="entry-date published updated" datetime="' . esc_attr( get_the_date( 'c' ) ) . '">' . esc_html( get_the_date() ) . '</time>';
+							$outline .= '<time class="entry-date published" datetime="' . esc_attr( get_the_date( 'c' ) ) . '">' . esc_html( get_the_date() ) . '</time>';
 							if ( get_the_time( 'U' ) !== get_the_modified_time( 'U' ) ) {
 								$outline .= '<time class="updated hidden" datetime="' . esc_attr( get_the_modified_date( 'c' ) ) . '">' . esc_html( get_the_modified_date() ) . '</time>';
 							}

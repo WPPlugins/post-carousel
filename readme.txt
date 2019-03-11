@@ -236,6 +236,10 @@ Thanks!
 
 == Changelog ==
 
+= 2.1.9 - Nov 01, 2018 =
+* Fix: Pagination dots issue.
+* Fix: Post date issue.
+
 = 2.1.8 - Oct 02, 2018 =
 * Enhanced: Content show/hide option enhanced with Full content and Limited content option.
 
