@@ -208,7 +208,7 @@ class SP_PC_ShortCode {
 					$outline .= '<div class="sp-pc-post">';
 					if ( has_post_thumbnail( $que->post->ID ) ) {
 						$outline .= '<div class="sp-pc-post-image">';
-						$outline .= '<a href="' . get_the_permalink() . '">' . get_the_post_thumbnail( $que->post->ID, 'post-carousel-thumb', array( 'class' => "sp-pc-post-img" ) ) . '</a>';
+						$outline .= '<a href="' . get_the_permalink() . '">' . get_the_post_thumbnail( $que->post->ID, 'large', array( 'class' => 'sp-pc-post-img' ) ) . '</a>';
 						$outline .= '</div>';
 					}
 					if ( $pc_post_title == 'true' ) {
@@ -262,7 +262,7 @@ class SP_PC_ShortCode {
 					$outline .= '<div class="sp-pc-post-box">';
 					if ( has_post_thumbnail( $que->post->ID ) ) {
 						$outline .= '<div class="sp-pc-post-image">';
-						$outline .= '<a href="' . get_the_permalink() . '">' . get_the_post_thumbnail( $que->post->ID, 'post-carousel-thumb', array( 'class' => "sp-pc-post-img" ) ) . '</a>';
+						$outline .= '<a href="' . get_the_permalink() . '">' . get_the_post_thumbnail( $que->post->ID, 'large', array( 'class' => 'sp-pc-post-img' ) ) . '</a>';
 						$outline .= '</div>';
 					}
 					if ( $pc_post_title == 'true' ) {

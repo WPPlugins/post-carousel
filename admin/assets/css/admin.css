@@ -14,7 +14,18 @@ div.sp-pc-help .wp-badge{
     box-shadow: none;
     height: auto;
 }
-
+.about-wrap.sp-pc-help .sp-pc-pro-features [class$="-col"] .col+.col{
+    margin-left: 0;
+}
+.sp-pc-help .headline-feature.feature-video {
+    position: relative;
+    margin: 40px 0;
+    padding-bottom: 56.25%;
+    width: 100%;
+    max-width: 100%;
+    height: 0;
+    text-align: center;
+}
 div.sp-pc-help .headline-feature.feature-video iframe{
     position: absolute;
     top: 0;
