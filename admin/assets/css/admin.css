@@ -14,8 +14,23 @@ div.sp-pc-help .wp-badge{
     box-shadow: none;
     height: auto;
 }
-.about-wrap.sp-pc-help .sp-pc-pro-features [class$="-col"] .col+.col{
-    margin-left: 0;
+.sp-pc-help .sp-pc-pro-features [class$="-col"] .col+.col{
+    margin-left: 0 !important;
+}
+.sp-pc-help  [class$="-col"] {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+.sp-pc-help  [class$="-col"] .col {
+    flex: 1;
+    align-self: flex-start;
+}
+.sp-pc-help .col {
+    margin-top: 40px;
+}
+.sp-pc-help.about-wrap [class$="-col"] .col+.col {
+    margin-left: 20px;
 }
 .sp-pc-help .headline-feature.feature-video {
     position: relative;
@@ -113,8 +128,21 @@ div.sp-pc-help .sp-pc-upgrade-sticky-footer a.button{
         width: calc(100%);
     }
 }
+
+@media screen and (max-width: 782px){
+    div.sp-pc-help .three-col .col {
+        min-width: 48%!important;
+        max-width: 48%!important;
+        margin-left: 0!important;
+    }
+}
 @media (max-width: 500px) {
     div.sp-pc-help .wp-badge {
         background-position-x: center;
+    }
+    div.sp-pc-help .three-col .col {
+        min-width: 100%!important;
+        max-width: 100%!important;
+        margin-top: 1em;
     }
 }

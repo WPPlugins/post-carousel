@@ -3,7 +3,7 @@
  * Plugin Name:     Post Carousel
  * Plugin URI:      https://shapedplugin.com/plugin/post-carousel-pro
  * Description:     The #1 Responsive Post Carousel for WordPress to Display Posts in Carousel and much more.
- * Version:         2.1.10
+ * Version:         2.1.11
  * Author:          ShapedPlugin
  * Author URI:      http://shapedplugin.com/
  * License:         GPL-2.0+
@@ -29,7 +29,7 @@ if ( ! class_exists( 'SP_Post_Carousel' ) ) {
 		 *
 		 * @var string
 		 */
-		public $version = '2.1.10';
+		public $version = '2.1.11';
 
 		/**
 		 * @var SP_PC_MetaBox $metabox
