@@ -6,6 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /**
  * Post Carousel - route class
+ *
  * @since 2.1
  */
 class SP_PC_Router {

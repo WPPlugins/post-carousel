@@ -20,7 +20,7 @@ function sp_pc_is_pro() {
 /**
  * Shortcode converter function
  */
-function post_carousel_id($id) {
+function post_carousel_id( $id ) {
 	echo do_shortcode( '[post-carousel id="' . $id . '"]' );
 }
 
@@ -65,8 +65,12 @@ class SP_Post_Carousel_Functions {
 	 * Admin Menu
 	 */
 	function admin_menu() {
-		add_submenu_page( 'edit.php?post_type=sp_pc_shortcodes', __( 'Post Carousel Help', 'post-carousel' ), __( 'Help', 'post-carousel' ), 'manage_options', 'help', array( $this, 'help_page_callback'
-		) );
+		add_submenu_page(
+			'edit.php?post_type=sp_pc_shortcodes', __( 'Post Carousel Help', 'post-carousel' ), __( 'Help', 'post-carousel' ), 'manage_options', 'help', array(
+				$this,
+				'help_page_callback',
+			)
+		);
 	}
 
 	/**
@@ -76,8 +80,14 @@ class SP_Post_Carousel_Functions {
 		?>
 		<div class="wrap about-wrap sp-pc-help">
 			<h1><?php _e( 'Welcome to Post Carousel!', 'post-carousel' ); ?></h1>
-			<p class="about-text"><?php _e( 'Thank you for installing Post Carousel! You\'re now running the most popular Post Carousel plugin.
-This video will help you get started with the plugin.', 'post-carousel' ); ?></p>
+			<p class="about-text">
+			<?php
+			_e(
+				'Thank you for installing Post Carousel! You\'re now running the most popular Post Carousel plugin.
+This video will help you get started with the plugin.', 'post-carousel'
+			);
+			?>
+									</p>
 			<div class="wp-badge"></div>
 
 			<hr>
@@ -249,7 +259,7 @@ This video will help you get started with the plugin.', 'post-carousel' ); ?></p
 	 */
 	public function admin_footer( $text ) {
 		if ( 'sp_pc_shortcodes' == get_post_type() ) {
-			$url = 'https://wordpress.org/support/plugin/post-carousel/reviews/?filter=5#new-post';
+			$url  = 'https://wordpress.org/support/plugin/post-carousel/reviews/?filter=5#new-post';
 			$text = sprintf( __( 'If you like <strong>Post Carousel</strong> please leave us a <a href="%s" target="_blank">&#9733;&#9733;&#9733;&#9733;&#9733;</a> rating. Your Review is very important to us as it helps us to grow more. ', 'post-carousel' ), $url );
 		}
 

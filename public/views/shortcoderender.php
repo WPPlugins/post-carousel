@@ -39,9 +39,13 @@ class SP_PC_ShortCode {
 	 * @return string
 	 */
 	public function post_carousel_shortcode( $attributes ) {
-		extract( shortcode_atts( array(
-			'id' => '',
-		), $attributes, 'post-carousel' ) );
+		extract(
+			shortcode_atts(
+				array(
+					'id' => '',
+				), $attributes, 'post-carousel'
+			)
+		);
 
 		$post_id = $attributes['id'];
 
@@ -203,7 +207,8 @@ class SP_PC_ShortCode {
 			}
 			$outline .= '<div id="sp-post-carousel-' . $post_id . '" class="sp-post-carousel-area sp_pc_theme_' . $pc_themes . '">';
 			if ( $que->have_posts() ) {
-				while ( $que->have_posts() ) : $que->the_post();
+				while ( $que->have_posts() ) :
+					$que->the_post();
 
 					$outline .= '<div class="sp-pc-post">';
 					if ( has_post_thumbnail( $que->post->ID ) ) {
@@ -235,9 +240,9 @@ class SP_PC_ShortCode {
 						$trimexcerpt  = get_the_content();
 						$shortexcerpt = wp_trim_words( $trimexcerpt, $num_words = 30, $more = '' );
 						if ( 'full_content' == $pc_post_content ) {
-							$outline      .= "<p class='sp-pc-content'>" . do_shortcode( $trimexcerpt ) . "</p>";
+							$outline .= "<p class='sp-pc-content'>" . do_shortcode( $trimexcerpt ) . '</p>';
 						} else {
-							$outline      .= "<p class='sp-pc-content'>" . do_shortcode( $shortexcerpt ) . "</p>";
+							$outline .= "<p class='sp-pc-content'>" . do_shortcode( $shortexcerpt ) . '</p>';
 						}
 					}
 
@@ -256,7 +261,8 @@ class SP_PC_ShortCode {
 			}
 			$outline .= '<div id="sp-post-carousel-' . $post_id . '" class="sp-post-carousel-area sp_pc_theme_' . $pc_themes . '">';
 			if ( $que->have_posts() ) {
-				while ( $que->have_posts() ) : $que->the_post();
+				while ( $que->have_posts() ) :
+					$que->the_post();
 
 					$outline .= '<div class="sp-pc-post">';
 					$outline .= '<div class="sp-pc-post-box">';
@@ -289,9 +295,9 @@ class SP_PC_ShortCode {
 						$trimexcerpt  = get_the_content();
 						$shortexcerpt = wp_trim_words( $trimexcerpt, $num_words = 30, $more = '' );
 						if ( 'full_content' == $pc_post_content ) {
-							$outline      .= "<p class='sp-pc-content'>" . do_shortcode( $trimexcerpt ) . "</p>";
+							$outline .= "<p class='sp-pc-content'>" . do_shortcode( $trimexcerpt ) . '</p>';
 						} else {
-							$outline      .= "<p class='sp-pc-content'>" . do_shortcode( $shortexcerpt ) . "</p>";
+							$outline .= "<p class='sp-pc-content'>" . do_shortcode( $shortexcerpt ) . '</p>';
 						}
 					}
 					$outline .= '</div>'; // sp-pc-post-box.

@@ -1,11 +1,12 @@
 <?php
 
 if ( ! defined( 'ABSPATH' ) ) {
-	exit; // Exit if accessed directly
+	exit; // Exit if accessed directly.
 }
 
 /**
  * This files is to create meta boxes for shortcode
+ *
  * @package post-carousel
  */
 class SP_PC_MetaBox {
@@ -50,10 +51,11 @@ class SP_PC_MetaBox {
 	 * @since 2.0
 	 */
 	public function add_generator_meta_box() {
-		add_meta_box( 'sp_pc_shortcode_options', __( 'Shortcode Options', 'post-carousel' ), array(
-			$this,
-			'sp_pc_shortcode_meta_boxes'
-		), 'sp_pc_shortcodes', 'normal', 'default'
+		add_meta_box(
+			'sp_pc_shortcode_options', __( 'Shortcode Options', 'post-carousel' ), array(
+				$this,
+				'sp_pc_shortcode_meta_boxes',
+			), 'sp_pc_shortcodes', 'normal', 'default'
 		);
 	}
 
@@ -89,7 +91,6 @@ class SP_PC_MetaBox {
 		if ( ! wp_verify_nonce( $_POST['sp_pc_shortcodes_nonce_name'], 'sp_pc_shortcodes_nonce_action' ) ) {
 			return;
 		}
-
 
 		// Check if user has permissions to save data
 		if ( ! current_user_can( 'edit_post', $post_id ) ) {

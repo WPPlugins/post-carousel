@@ -1,11 +1,12 @@
 <?php
 
 if ( ! defined( 'ABSPATH' ) ) {
-	exit; // Exit if accessed directly
+	exit; // Exit if accessed directly.
 }
 
 /**
  * This is file define the fields of the meta boxes
+ *
  * @package post-carousel
  */
 class SP_PC_MetaBoxForm {
@@ -57,7 +58,7 @@ class SP_PC_MetaBoxForm {
 		}
 
 		list( $name, $value ) = $this->field_common( $args );
-		$default_value = isset( $args['default'] ) ? $args['default'] : '';
+		$default_value        = isset( $args['default'] ) ? $args['default'] : '';
 
 		echo $this->field_before( $args );
 		echo sprintf( '<input type="text" class="sp-pc-color-picker" value="%1$s" id="%2$s" name="%3$s" data-default-color="%4$s">', $value, $args['id'], $name, $default_value );
@@ -75,8 +76,8 @@ class SP_PC_MetaBoxForm {
 		}
 
 		list( $name, $value, $after ) = $this->field_common( $args );
-		$min = isset( $args['min'] ) ? $args['min'] : null;
-		$max = isset( $args['max'] ) ? $args['max'] : null;
+		$min                          = isset( $args['min'] ) ? $args['min'] : null;
+		$max                          = isset( $args['max'] ) ? $args['max'] : null;
 
 		echo $this->field_before( $args );
 		echo sprintf( '<input type="number" class="sp-pc-input-number" value="%1$s" id="%2$s" name="%3$s">%4$s', $value, $args['id'], $name, $after );
@@ -94,7 +95,7 @@ class SP_PC_MetaBoxForm {
 		}
 
 		list( $name, $value, $after ) = $this->field_common( $args );
-		$checked = ( $value == 'on' ) ? ' checked' : '';
+		$checked                      = ( $value == 'on' ) ? ' checked' : '';
 
 		echo $this->field_before( $args );
 		echo sprintf( '<input type="hidden" name="%1$s" value="off">', $name );
@@ -113,7 +114,7 @@ class SP_PC_MetaBoxForm {
 		}
 
 		list( $name, $value ) = $this->field_common( $args );
-		$multiple = isset( $args['multiple'] ) ? 'multiple' : '';
+		$multiple             = isset( $args['multiple'] ) ? 'multiple' : '';
 
 		echo $this->field_before( $args );
 		echo sprintf( '<select name="%1$s" id="%2$s" class="sp-pc-input-text sp-pc-select" %3$s>', $name, $args['id'], $multiple );
@@ -136,7 +137,7 @@ class SP_PC_MetaBoxForm {
 		}
 
 		list( $name, $value ) = $this->field_common( $args );
-		$multiple = isset( $args['multiple'] ) ? 'multiple' : '';
+		$multiple             = isset( $args['multiple'] ) ? 'multiple' : '';
 
 		echo $this->field_before( $args );
 		echo '<div class="sp_pc_font_field">
@@ -210,16 +211,17 @@ class SP_PC_MetaBoxForm {
 		}
 
 		list( $name, $value ) = $this->field_common( $args );
-		$multiple = isset( $args['multiple'] ) ? 'multiple' : '';
+		$multiple             = isset( $args['multiple'] ) ? 'multiple' : '';
 
 		echo $this->field_before( $args );
-		echo sprintf( '<select name="%1$s" id="%2$s" class="sp-pc-input-text sp-pc-select" %3$s>', $name, $args['id'], $multiple
-        ); ?>
-        <option value="carousel">Carousel</option>
-        <option value="gird" disabled>Grid (Pro)</option>
-        <option value="masonry" disabled>Masonry (Pro)</option>
-        <option value="filter_grid" disabled>Filter-Grid (Pro)</option>
-        <option value="filter_masonry" disabled>Filter-Masonry (Pro)</option>
+		echo sprintf(
+			'<select name="%1$s" id="%2$s" class="sp-pc-input-text sp-pc-select" %3$s>', $name, $args['id'], $multiple
+		); ?>
+		<option value="carousel">Carousel</option>
+		<option value="gird" disabled>Grid (Pro)</option>
+		<option value="masonry" disabled>Masonry (Pro)</option>
+		<option value="filter_grid" disabled>Filter-Grid (Pro)</option>
+		<option value="filter_masonry" disabled>Filter-Masonry (Pro)</option>
 		<?php
 		echo '</select>';
 		echo $this->field_after();
@@ -236,16 +238,18 @@ class SP_PC_MetaBoxForm {
 		}
 
 		list( $name, $value ) = $this->field_common( $args );
-		$multiple = isset( $args['multiple'] ) ? 'multiple' : '';
+		$multiple             = isset( $args['multiple'] ) ? 'multiple' : '';
 
 		echo $this->field_before( $args );
-		echo sprintf( '<select name="%1$s" id="%2$s" class="sp-pc-input-text sp-pc-select" %3$s>', $name, $args['id'], $multiple
-        ); ?>
-        <option value="latest">Latest</option>
-        <option value="taxonomy" disabled>Taxonomy (Pro)</option>
-        <option value="specific_post" disabled>Specific Posts (Pro)</option>
-        <option value="most_viewed" disabled>Most Viewed (Pro)</option>
-        <option value="most_liked" disabled>Most Liked (Pro)</option>
+		echo sprintf(
+			'<select name="%1$s" id="%2$s" class="sp-pc-input-text sp-pc-select" %3$s>', $name, $args['id'], $multiple
+		);
+		?>
+		<option value="latest">Latest</option>
+		<option value="taxonomy" disabled>Taxonomy (Pro)</option>
+		<option value="specific_post" disabled>Specific Posts (Pro)</option>
+		<option value="most_viewed" disabled>Most Viewed (Pro)</option>
+		<option value="most_liked" disabled>Most Liked (Pro)</option>
 		<?php
 		echo '</select>';
 		echo $this->field_after();
@@ -279,7 +283,7 @@ class SP_PC_MetaBoxForm {
 
 
 	private function field_before( $args ) {
-		$table = '';
+		$table  = '';
 		$table .= sprintf( '<div class="sp-pc-element sp-pc-input-group" id="field-%s">', $args['id'] );
 		$table .= sprintf( '<div class="sp-pc-input-label">' );
 		$table .= sprintf( '<label for="%1$s"><h4>%2$s</h4></label>', $args['id'], $args['name'] );
