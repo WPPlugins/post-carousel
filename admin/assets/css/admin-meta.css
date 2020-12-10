@@ -12,6 +12,7 @@
     display: none;
 }
 
+.js #sp_pc_shortcode_options.postbox .postbox-header,
 .js #sp_pc_shortcode_options.postbox .handlediv,
 .js #sp_pc_shortcode_options.postbox .hndle {
     display: none;
