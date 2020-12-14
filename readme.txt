@@ -1,136 +1,65 @@
-=== Post Carousel - Post Grid, Filter & Masonry for WordPress ===
+=== Smart Post Show – Post Carousel, Post Grid, & List Category Posts ===
 Contributors: shapedplugin
-Donate link: https://shapedplugin.com/donate
-Tags: post carousel, WordPress carousel, slider, WordPress slider, post slider, WordPress post carousel, WordPress post slider, carousel, custom posts, custom post carousel, custom post slider, post gallery, gallery, pages, posts, slide pages, pages carousel, responsive, shortcode, slider plugin, WordPress, shortcode generator, best post slider, featured post slider, posts content slider, product carousel, product rotator, product slider, responsive post carousel, Responsive post slider, touch carousel, WooCommerce Carousel, blog carousel, mobile, multi-carousel, responsive, responsive carousel, swipe carousel, blogging, magazine, minimal, modern, personal, personal blog, photography, responsive blog, SEO, slider, VC, visual composer, widget carousel, widget slider, widget post slider, widget post carousel, fashion, lifestyle, food, travel, post grid, post filter, post masonry, custom taxonomy, latest post, layout, post, post effect, post layout, post shortcode, slide, slider, VC addon, WordPress post,category filter, grid, infinite scroll, isotope, masonry, responsive timeline, taxonomy, taxonomy filter, most liked, most viewed, specific post, posts slider, posts slider, custom post type slider, posts content slider, Horizontal WordPress Slider, Carousel Slider, Image Horizontal Slider, WordPress Horizontal Posts slider, Horizontal content slider, Horizontal posts content slider, responsive post carousel slider, responsive posts content slider, page carousel, portfolio slider, WP slider, responsive posts content slider,responsive page slider, post-page slider, post page slider, pages content slider, featured image slider, featured image carousel, thumbnail image, thumbnail, banner rotator, testimonial scroller, image ticker, latest post slider, responsive carousel, logo scroller, news slider, best posts content slider, best post slider, advanced post slider, featured posts slider, most viewed posts, newest posts slider, related posts carousel, custom post type slider, any post type slider, WP post slider
+Donate link: https://shapedplugin.com/
+Tags: smart post show, post carousel, WordPress carousel, slider, WordPress slider, post slider, WordPress post carousel, WordPress post slider, carousel, custom posts, custom post carousel, custom post slider, post gallery, gallery, pages, posts, slide pages, pages carousel, responsive, shortcode, slider plugin, WordPress, shortcode generator, best post slider, featured post slider, posts content slider, product carousel, product rotator, product slider, responsive post carousel, Responsive post slider, touch carousel, WooCommerce Carousel, blog carousel, mobile, multi-carousel, responsive, responsive carousel, swipe carousel, blogging, magazine, minimal, modern, personal, personal blog, photography, responsive blog, SEO, slider, VC, visual composer, widget carousel, widget slider, widget post slider, widget post carousel, fashion, lifestyle, food, travel, post grid, post filter, post masonry, custom taxonomy, latest post, layout, post, post effect, post layout, post shortcode, slide, slider, VC addon, WordPress post,category filter, grid, infinite scroll, isotope, masonry, responsive timeline, taxonomy, taxonomy filter, most liked, most viewed, specific post, posts slider, posts slider, custom post type slider, posts content slider, Horizontal WordPress Slider, Carousel Slider, Image Horizontal Slider, WordPress Horizontal Posts slider, Horizontal content slider, Horizontal posts content slider, responsive post carousel slider, responsive posts content slider, page carousel, portfolio slider, WP slider, responsive posts content slider,responsive page slider, post-page slider, post page slider, pages content slider, featured image slider, featured image carousel, thumbnail image, thumbnail, banner rotator, testimonial scroller, image ticker, latest post slider, responsive carousel, logo scroller, news slider, best posts content slider, best post slider, advanced post slider, featured posts slider, most viewed posts, newest posts slider, related posts carousel, custom post type slider, any post type slider, WP post slider
 Requires at least: 4.0
-Tested up to: 5.5
+Tested up to: 5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 
 
-An amazing Post Carousel plugin for WordPress that allows you to create responsive carousels or sliders in minutes. No coding required.
+Smart Post Show allows you to filter and display posts, pages, taxonomy (categories, tags, & post formats) in the beautiful carousel and grid layout easily without coding!
 
 == Description ==
 
-[__Live Demo__](https://shapedplugin.com/demo/post-carousel-pro/) | [__Upgrade to PRO!__](https://shapedplugin.com/plugin/post-carousel-pro/) | [__Support__](https://shapedplugin.com/support-forum/)
+[__Live Demo__](https://smartpostshow.com/demo/) | [__Upgrade to PRO!__](https://smartpostshow.com/) | [__Support__](https://shapedplugin.com/support-forum/)
 
-[youtube https://www.youtube.com/watch?v=TrgLOLCfxz8]
-
-Post Carousel is an amazing carousel plugin for WordPress that allows you to showcase your posts in a nice sliding manner. It has plenty of extremely user-friendly options to configure the carousel easily.
+[__Smart Post Show__](https://smartpostshow.com/) (formerly Post Carousel) allows you to filter and display posts, pages, taxonomy (categories, tags, & post formats) in the beautiful carousel and grid layout easily without coding! The plugin helps you to create a beautiful post carousel or post grid in minutes for making your WordPress site content stand out and keep visitors engaged.
 
 
-
-**Features**
-
-<ul>
- 	<li>100% Responsive &amp; columns structure.</li>
- 	<li>Lightweight, fast &amp; powerful.</li>
- 	<li>Shortcode Generator.</li>
- 	<li>AutoPlay on/off.</li>
- 	<li>Control AutoPlay speed.</li>
- 	<li>Stop on hover carousel.</li>
-	<li>Show/hide Carousel title.</li>
- 	<li>Show/hide post title, content and post meta.</li>
- 	<li>Show/hide navigation arrow in the carousel.</li>
- 	<li>Navigation, pagination dots color &amp; active color.</li>
- 	<li>Control carousel pagination speed.</li>
- 	<li>Multiple slideshows (supports more than one carousel per page).</li>
- 	<li>Control number of post columns in different devices.</li>
- 	<li>Post order and order by.</li>
- 	<li>Insert the generated shortcode with TinyMCE button.</li>
- 	<li>Touch-Swipe on/off.</li>
- 	<li>Mouse Draggable on/off.</li>
- 	<li>Easy to customize and stylize.</li>
- 	<li>Unlimited color and styling options.</li>
- 	<li>Extremely user-friendly settings panel for coders and non-coders alike.</li>
- 	<li>Unique settings for every carousel.</li>
- 	<li>RTL &amp; Translation Ready.</li>
- 	<li>Compatible with any theme.</li>
- 	<li>SEO friendly &amp; optimized for speed.</li>
- 	<li>Support all modern browsers: Firefox, Chrome, IE, Safari etc.</li>
- 	<li>Free basic support.</li>
- 	<li>And much more.</li>
-
-</ul>
+= 3 Smart Steps to Design your Post Carousel or Grid =
+* **Step 1:** - Select a beautiful carousel or grid layout to display your posts. You can customize the layout in your way with many useful settings.
+* **Step 2:** - Filter any posts you want to show posts, pages, ID, taxonomy (categories, tags, & post formats), author, keyword, status, sort by (ID, title, date, modified date)
+* **Step 3:** - Paste generated shortcode to anywhere you want to display your post carousel or grid.
 
 
-== POST CAROUSEL PRO ==
+= Easy to Use - No Coding Required =
+You can display any post types without writing any code. Smart Post Show offers you the easiest UI for any level of people. It can be used by coders and non-coders alike. There is a user-friendly form of settings panel to help you create your carousel and grid easily. All the settings of the shortcode generator are well organized, with clear descriptions. 
 
-**Post Carousel Pro** is a multi-purpose responsive Post Showcase plugin for WordPress that allows you to show more **Posts (any post type)** in a beautiful **Carousel Slider, Grid, Filter, and Masonry** layout. It has plenty of extremely user-friendly options through an intuitive Advanced Shortcode Generator and supports **Post, Custom Post, Taxonomy, Custom Taxonomy, Most viewed, Most liked, Specific Posts, different Post Formats** and more.
+= Responsive & SEO Friendly =
+Smart Post Show is completely responsive and SEO-friendly out of the box. You can customize the number of slides displayed on a desktop, tablet, and mobile.
+ 
+= Customize Everything Easily =
+You can customize everything on your site to your liking. Smart Post Show is extremely extendable with a lot of hooks to modify query and output.  
 
-Upgrade to [__Post Carousel PRO__](https://shapedplugin.com/plugin/post-carousel-pro/) to get access to following tons of useful and amazing features. Check it out now!
+= Super Fast Performance =
+Smart Post Show is built for speed and optimized for performance. It follows the best WordPress coding standards. It performs speedily on all kinds of sites.
+
+= Works With Any Theme =
+Smart Post Show works seamlessly with Genesis, Divi, Avada, WooThemes, ThemeForest, or any themes and plugins, in any WordPress single site and multisite network. 
+
+= Made for Page Builders =
+Display any post types to page builder easily. Smart Post Show is made to work with Page Builders like Elementor, Divi, WPBakery, ThemeFusion, Beaver Builder, Site Origin, etc.  
+
+= Translation & RTL Ready =
+You can translate the Smart Post Show in your language with .po & .mo files. This plugin is Right To Left-RTL ready. You can even create multilingual websites.
+
+= Regular Updates =
+We are regularly working to improve the Smart Post Show plugin and adding new features, bug fixing, and security patches. So you guaranteed better updates regularly.
+
+= Documentation =
+If you have any question about working with Smart Post Show, you can take a look at online [__documentation__](https://shapedplugin.com/docs/docs/post-carousel/overview/).
+
+= For Fast Support, and Bug Reporting =
+We provide basic support whenever you face any issues with the plugin. We are very responsive about support requests – so if you face a problem or find any bugs, post it in the [support forum](https://shapedplugin.com/support-forum/), and we will respond within 15 hours (except holidays).
+
+>Ask us at either via our [Support Forum](https://shapedplugin.com/support-forum/) or [WordPress.org](https://wordpress.org/support/plugin/post-carousel/)
 
 
-**PRO Version Features**
+= Author =
 
-
-<ul>
- 	<li>Advanced Shortcode Generator.</li>
- 	<li>10+ Amazing Theme Styles.</li>
- 	<li>4+ Post Layouts. (e.g. Carousel, Grid, Masonry, Filter etc.)</li>
-	<li>840+ Google Fonts (Advanced Typography)</li>
- 	<li>Slide any post type. (e.g. posts, pages, products, portfolio etc.)</li>
- 	<li>Unlimited posts showcase. (Multiple sliders can be added to pages or anywhere you like.)</li>
- 	<li>Display posts from multiple categories or types. (e.g. latest, taxonomy, most viewed, most liked, Specific Posts etc.)</li>
- 	<li>Show the standard post contents or select which content you want to display. (title, image, excerpt, text from post area, read more button, category name etc.)</li>
- 	<li>Isotope post filtering for any taxonomy (e.g. categories, tags...)</li>
- 	<li>Show/Hide post image.</li>
- 	<li>Show/hide post image border.</li>
- 	<li>Set post image border size, color and hover color.</li>
- 	<li>The Grayscale effect for post image.</li>
- 	<li>Post image zoom in and out.</li>
- 	<li>Custom post image re-sizing.</li>
- 	<li>Lightbox functionality for post images.</li>
- 	<li>Lightbox icon color, hover color and image overlay color.</li>
- 	<li>Show/hide post title.</li>
- 	<li>Change post title font size, color, hover color, alignment, text-transform etc.</li>
- 	<li>Show posts as Sticky.</li>
- 	<li>Show/hide sticky post ribbon.</li>
- 	<li>Change sticky post ribbon text, color, background.</li>
- 	<li>Show/hide post content.</li>
- 	<li>Change post content font size, color etc.</li>
- 	<li>Set post content words or excerpt limit.</li>
- 	<li>Show/hide post read more button.</li>
- 	<li>6(six) Read more button styles.</li>
- 	<li>Read more Style Preview from the back-end.</li>
- 	<li>Change Read more button text, color, background, hover background, alignment etc.</li>
- 	<li>Post Meta Color, hover color, alignment, and font size change option.</li>
- 	<li>Show/hide post author name, date, category, tags, comment, post views, like etc.</li>
-	<li>Unlimited Icon Picker in post meta area.</li>
-	<li>Display custom meta with meta key.</li>
-	<li>Post Detail Link Type (Single Page, PopUp).</li>
- 	<li>Social share button for posts.</li>
- 	<li>Control number of post columns in different devices.</li>
- 	<li>Ticker mode carousel.</li>
- 	<li>8+ different navigation arrow positions.</li>
- 	<li>6 Modern arrow styles.</li>
- 	<li>Easing and transformation effects. (Mouse overlay etc.)</li>
- 	<li>Unique settings for each carousel.</li>
- 	<li>Simple embedding using shortcode, PHP function, shortcode generator on post editor or via the widget.</li>
- 	<li>Set a margin between the posts.</li>
- 	<li>AutoPlay on/off.</li>
- 	<li>Set AutoPlay speed.</li>
- 	<li>Set carousel scroll speed.</li>
- 	<li>Post infinite Looping.</li>
- 	<li>Order by (date, menu order, rand, title).</li>
- 	<li>Order (Ascending, Descending).</li>
- 	<li>Stop on hover option.</li>
- 	<li>Unlimited color &amp; styling options.</li>
- 	<li>Post image hovers to zoom in or out effect.</li>
- 	<li>Touch, swipe or tap on different mobile devices.</li>
- 	<li>Desktop mouse dragging.</li>
- 	<li>Visual Composer &amp; Widget Ready.</li>
- 	<li>Translation Ready.</li>
- 	<li>RTL Supported.</li>
- 	<li>Fast &amp; friendly support.</li>
- 	<li>Extensive online docs &amp; tutorials.</li>
- 	<li>100% money back guarantee.</li>
- 	<li>And much more options</li>
-</ul>
-
-=== Admin Panel Overview ===
-[youtube https://www.youtube.com/watch?v=XHMXU2RW-gE]
+Designed and Developed with Love by [__ShapedPlugin__](https://shapedplugin.com/)
 
 
 == Installation ==
@@ -145,8 +74,8 @@ Upgrade to [__Post Carousel PRO__](https://shapedplugin.com/plugin/post-carousel
 
 = AUTOMATIC INSTALLATION (EASIEST WAY) =
 
-To do an automatic install of Post Carousel, log in to your WordPress dashboard, navigate to the Plugins menu and click Add New.
-In the search field type "Post Carousel". Once you have found it you can install it by simply clicking "Install Now" and then "Activate".
+To do an automatic install of Smart Post Show, log in to your WordPress dashboard, navigate to the Plugins menu and click Add New.
+In the search field type "Smart Post Show". Once you have found it you can install it by simply clicking "Install Now" and then "Activate".
 
 = MANUAL INSTALLATION =
 
@@ -175,66 +104,109 @@ The WordPress codex contains <a href="https://codex.wordpress.org/Managing_Plugi
 
 == Frequently Asked Questions ==
 
-= When can I use this plugin? =
-You can use this plugin only when you have posts on your WordPress website.
+=Is Smart Post Show free?=
+Yes! Smart Post Show is and always will be free.
 
-= How can I create Post Carousel? =
-After activating the plugin, you will see the “Post Carousel” menu on your WordPress admin panel.
+=How can I Show Post Carousel or Post Grid?=
+After activating the plugin, you will see “Smart Post Show” in the WordPress admin dashboard.
 
-Go to Post Carousel > and click “Add New” menu and you will find a Shortcode Generator Settings panel.
+**3 Smart Steps to Design your Post Carousel or Post Grid**
+**Step 1:** - Select a beautiful carousel or grid layout to display your posts. You can customize the layout in your way with many useful settings.
+**Step 2:** - Filter any posts you want to show posts, pages, ID, taxonomy (categories, tags, & post formats), author, keyword, status, sort by (ID, title, date, modified date)
+**Step 3:** - Paste generated shortcode to anywhere you want to display your post carousel or grid.
 
-The generator fields are highly customizable. Customize the carousel and publish. And then will see a generated Shortcode in the top section. You need to insert it into any page or post editor via TinyMCE button.
 
-For including on the template, copy and paste the PHP code into your template file.
+=I’d like access to more features. How can I get them?=
+You can get access to more features when you purchase a license of the plugin. Purchasing a license of [Smart Post Show Pro](https://smartpostshow.com/) gets you to access the full version of Smart Post Show, automatic lifetime updates, and support.
 
-= Is Post Carousel responsive? =
-Yes, the Post Carousel is 100% responsive & columns structured. You can control to show number of post columns on different devices (Desktop, Tablet, Mobile etc.).
+=What if I upgrade to the premium version?=
+Your existing Post Carousels or Grids content will work with [premium version](https://smartpostshow.com/). So you won’t lose your developed content.
 
-= Do I need coding knowledge or hire a developer? =
-No. You don’t need any coding knowledge or hire a developer. No more pain writing any shortcode attributes to display post carousel on your website. With just a few clicks, you can amazingly showcase your posts using a very intuitive Shortcode Generator settings.
+=Do I need to have coding skills to use Smart Post Show?=
+No. You don’t need any coding skills. No more pain writing any shortcode attributes to display Post Carousel or Grid in your site. With just a few clicks, you can amazingly create unlimited post showcases.
 
-= Should I purchase the Pro version? =
-Post Carousel Pro includes tons of amazing and useful features that can make your content stand out and keep visitors engaged. If you’re interested to get the Post Carousel Pro, Please go to [__Upgrade to Pro!__](https://shapedplugin.com/plugin/post-carousel-pro/) Page and browse [__Live Demo__](https://shapedplugin.com/demo/post-carousel-pro/).
+=Is Smart Post Show responsive?=
+Yes, Smart Post Show is fully responsive, mobile, and touch-friendly.
 
-= Is the Post Carousel compatible with my theme? =
-Post Carousel works nicely with any theme if themes are developed according to WordPress standard.
+=Can I show Post Carousel or Grid anywhere on my website?=
+Yes, you can add Post Carousel or Grid inside your blog posts, pages, widgets, and anywhere else on your WordPress site with a shortcode or PHP function.
 
-= How can I get support if the plugin is not working? =
+=How to show Post Carousel or Grid into my homepage or header.php or PHP files?=
+&#60;?php echo do_shortcode('[smart_post_show id="x..."]'); ?&#62;
+
+=Can I have multiple Post Carousels or Grids with the separate setting?=
+Yes. You can have unlimited Post Carousels or Grids with each separate setting in the page, post, template, widget, or anywhere you like.
+
+=Will Smart Post Show work with my theme?=
+Smart Post Show works with any WordPress theme if themes are developed according to WordPress standards.
+
+=How can I get support if the plugin is not working?=
 If you face any problem with our plugin or something is not working as it should, first follow the preliminary steps:
+
 Test the plugin with a WordPress default theme, to be sure that the error is not caused by the theme you are currently using.
 
 Deactivate all plugins you are using and check if the problem is still occurring.
-Ensure that your plugin version and your theme version are updated and that the problem you are experiencing has not already been solved in a later plugin update.
 
-If none of the previously listed actions help you solve the problem, then, submit a ticket in the forum and describe your problem accurately, specify WordPress and Plugin versions you are using and any other information that might help us solve your problem as quickly as possible.
+If none of the previously listed actions helps you solve the problem, then, submit a ticket in the forum and describe your problem accurately, specify WordPress and plugin versions you are using, and any other information that might help us solve your problem as quickly as possible.
 
-PRO version users [__Support Forum__](https://shapedplugin.com/support/) and Free or Lite Version [__Support Forum__](https://shapedplugin.com/support-forum/).
+Ask us either via our Support Forum or WordPress.org
 
-= Is Post Carousel translation ready? =
-Yes, Post Carousel is 100% translation ready.
+=Where can I report bugs?=
+If you find a bug, please report it in our active [support forum](https://shapedplugin.com/support-forum/). You will be replied once the issue is resolved.
 
-= Where can I report bugs? =
-Bugs can be reported in our [__support forum__](https://shapedplugin.com/support-forum/).
+=Is Smart Post Show Multilingual Ready?=
+Yes, Smart Post Show is 100% translation ready and tested with WPML, Polylang, Loco Translate, qTranslate-x, GTranslate, Google Language Translator, WPGlobus, etc.
 
-= Do you want to encourage for future improvement? =
-If you like this plugin, please give us [5 stars](https://wordpress.org/support/plugin/post-carousel/reviews/?filter=5#new-post) to encourage for future improvement
+=Is Smart Post Show ready with multisite?
+Yes, Smart Post Show works perfectly with a WordPress multi-site network.
 
-Thanks!
+=How to use ‘Smart Post Show’ in WordPress 5.0 Gutenberg Block Editor=
+Adding a Post Carousel or Grid using the WordPress 5.0 Block Editor is pretty straight-forward. You can paste the generated shortcode into a ‘Paragraph Block’ or use the ‘Shortcode Block’. It works nicely in the classic editor.
+
+=Do you like this plugin and want to encourage us for improvement?=
+Please give the plugin [5 stars rating](https://wordpress.org/support/plugin/post-carousel/reviews/?filter=5#new-post) and your precious appreciation will help us to make it much great in the future.
+
+Thank you!
 
 
 
 == Screenshots ==
 
-1. Live Demo
-2. General Settings
-3. Carousel Settings
-4. Stylization
-5. Typography(Pro)
-6. All Shortcodes
+1. Filter Content
+2. Display Options
+3. Carousel Controls
+4. Detail Page Settings
+5. Typography
 
 
 
 == Changelog ==
+
+= 2.2.0 - Dec 10, 2020 =
+* New: Grid layout.
+* New: Common Filtering: (include specific posts, exclude posts, and limit options).
+* New: Advanced Filtering: Taxonomy (categories, tags, and post formats), Author, Sort by (Order by and Order), Status, Keyword, etc.
+* New: Preloader option.
+* New: Detail page link type (none) option.
+* New: Link target options.
+* New: Add rel="nofollow" to item links option.
+* New: Color options for tile, meta field, content, etc.
+* New: Margin between columns option.
+* New: Thumbnail Show/Hide option.
+* New: Thumbnail available sizes option.
+* New: Post title HTML tag selection.
+* New: Meta field comment count.
+* New: Read More options.
+* New: Post border & border radius option.
+* New: Post background color option.
+* New: Inner padding option.
+* New: Carousel infinite loop option.
+* New: Carousel lazy load option.
+* New: Carousel direction option.
+* New: Adaptive carousel height option.
+* Improved: Carousel navigation option.
+* Improved: Plugin renaming Post Carousel to Smart Post Show.
+* Fix: WordPress 5.6 compatible issue.
 
 = 2.1.13 - Aug 24, 2020 =
 * Fix: WordPress 5.5 compatible issue.
