@@ -89,18 +89,16 @@ class SP_PC_HTML {
 					'style' => array(),
 					'class' => array(),
 				),
-			);?>
+			);
+			?>
 			<<?php echo esc_attr( $post_title_tag ); ?> class="sp-pcp-title">
-				<?php if ( 'popup' === $pcp_page_link_type ) { ?>
-					<?php echo sprintf( '<a class="popup-modal" href="%1$s" %3$s>%2$s</a>', esc_url( get_the_permalink() ), wp_kses( trim( $pcp_post_title ), $allowed_html_tags ), esc_attr( $pcp_link_rel_text ), ); ?>
-			<?php } elseif ( 'none' === $pcp_page_link_type ) { ?>
-				<?php echo sprintf( '<a %2$s>%1$s</a>', wp_kses( trim( $pcp_post_title ), $allowed_html_tags ), esc_attr( $pcp_link_rel_text ) ); ?>
+				<?php if ( 'none' === $pcp_page_link_type ) { ?>
+					<?php echo sprintf( '<a %2$s>%1$s</a>', wp_kses( trim( $pcp_post_title ), $allowed_html_tags ), esc_attr( $pcp_link_rel_text ) ); ?>
 			<?php } else { ?>
-				<?php echo sprintf( '<a href="%1$s" %3$s target="%4$s">%2$s</a>', esc_url( get_the_permalink() ), wp_kses( trim( $pcp_post_title ), $allowed_html_tags ), esc_attr( $pcp_link_rel_text ), esc_attr( $pcp_link_target ) ); ?>
+					<?php echo sprintf( '<a href="%1$s" %3$s target="%4$s">%2$s</a>', esc_url( get_the_permalink() ), wp_kses( trim( $pcp_post_title ), $allowed_html_tags ), esc_attr( $pcp_link_rel_text ), esc_attr( $pcp_link_target ) ); ?>
 			<?php } ?>
 				</<?php echo esc_attr( $post_title_tag ); ?>>
 				<?php
-// }
 		}
 	}
 
@@ -302,15 +300,15 @@ class SP_PC_HTML {
 	public static function pcp_pagination_bar( $loop, $upper_id, $paged = null, $on_screen = null ) {
 		$view_options = get_post_meta( $upper_id, 'sp_pcp_view_options', true );
 		// $posts_found;
-		$posts_found = $loop->found_posts;
-		$post_offset = isset( $view_options['pcp_post_offset'] ) ? $view_options['pcp_post_offset'] : 0;
+		$posts_found   = $loop->found_posts;
+		$post_offset   = isset( $view_options['pcp_post_offset'] ) ? $view_options['pcp_post_offset'] : 0;
 		$post_limit    = isset( $view_options['pcp_post_limit'] ) ? $view_options['pcp_post_limit'] : '';
 		$post_limit    = ( $post_limit > 0 && $posts_found > $post_limit ) ? $post_limit : $posts_found;
 		$post_per_page = isset( $view_options['post_per_page'] ) ? $view_options['post_per_page'] : '';
 		$post_per_page = ( $post_per_page > $post_limit ) ? $post_limit : $post_per_page;
 		// Post display settings.
 		$pagination_type = isset( $view_options['post_pagination_type'] ) ? $view_options['post_pagination_type'] : '';
-		$post_limit = (int) $post_limit;
+		$post_limit      = (int) $post_limit;
 		if ( $post_limit < 1 ) {
 			$pages = 0;
 		} else {
@@ -318,7 +316,7 @@ class SP_PC_HTML {
 		}
 		$big = 999999999; // need an unlikely integer.
 		if ( $pages > 1 ) {
-			$page_current = max( 1, get_query_var( 'paged' ) );
+			$page_current   = max( 1, get_query_var( 'paged' ) );
 				$page_links = paginate_links(
 					array(
 						'base'      => str_replace( $big, '%#%', esc_url( get_pagenum_link( $big ) ) ),

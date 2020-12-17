@@ -30,7 +30,6 @@ class Smart_Post_Show_Activator {
 	 */
 	public static function activate() {
 		deactivate_plugins( 'post-carousel-pro/post-carousel-pro.php' );
-		deactivate_plugins( 'smart-post-show-pro/smart-post-show-pro.php' );
 	}
 
 }

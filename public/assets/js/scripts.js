@@ -142,7 +142,8 @@ jQuery(document).ready(function ($) {
         })
       }
       /* Preloader js */
-      $(window).load(function () {
+      //$(window).load(function () {
+      $(document).ready(function() {
         $(".pcp-preloader", PCP_Wrapper_ID).css({ "backgroundImage": "none", "visibility": "hidden" });
       });
     })
