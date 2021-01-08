@@ -182,6 +182,9 @@ Thank you!
 
 == Changelog ==
 
+= 2.2.2 - Dec 17, 2020 =
+* Fix: Setting page link issue.
+
 = 2.2.1 - Dec 14, 2020 =
 * Fix: Preloader issue.
 * Fix: Parse error issue.
