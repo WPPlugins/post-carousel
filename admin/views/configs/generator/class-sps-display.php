@@ -95,7 +95,7 @@ class SPS_Display {
 						'type'     => 'layout_preset',
 						'title'    => __( 'Content Orientation ', 'smart-post-show' ),
 						'subtitle' => __( 'Set a position for the item content.', 'smart-post-show' ),
-						'desc'     => __( 'More amazing Content Orientation and Layout based Settings are available in <a href="https://smartpostshow.com/" target="_blank"><strong>Pro</strong></a>!', 'smart-post-show' ),
+						'desc'     => __( 'To unlock more amazing Content Orientation and Layout based Settings, <a href="https://smartpostshow.com/" target="_blank"><strong>Upgrade To Pro!</strong></a>', 'smart-post-show' ),
 						'class'    => 'pcp-content-orientation',
 						'options'  => array(
 							'default'     => array(
@@ -179,6 +179,7 @@ class SPS_Display {
 						'type'     => 'sortable',
 						'title'    => __( 'Content Fields', 'smart-post-show' ),
 						'subtitle' => __( 'Item content fields which are draggable to change display order and it\'s settings.', 'smart-post-show' ),
+						'desc'     => __( 'To show Social Share and Custom Fields, <a href="https://smartpostshow.com/" target="_blank"><strong>Upgrade To Pro!</strong></a>', 'smart-post-show' ),
 						'class'    => 'post_content_sorter',
 						'fields'   => array(
 							array(

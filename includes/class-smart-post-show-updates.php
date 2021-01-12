@@ -59,8 +59,8 @@ class Smart_Post_Show_Updates {
 		$activation_date = get_option( 'smart_post_show_activation_date' );
 
 		if ( false === $installed_version ) {
-			update_option( 'smart_post_show_version', '2.1.13' );
-			update_option( 'smart_post_show_db_version', '2.1.13' );
+			update_option( 'smart_post_show_version', SMART_POST_SHOW_VERSION );
+			update_option( 'smart_post_show_db_version', SMART_POST_SHOW_VERSION );
         }
 		if ( false === $first_version ) {
 			update_option( 'smart_post_show_first_version', SMART_POST_SHOW_VERSION );

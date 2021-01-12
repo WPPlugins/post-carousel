@@ -32,7 +32,7 @@ class SPS_FilterPost {
 						'type'        => 'select',
 						'title'       => __( 'Post Type(s)', 'smart-post-show' ),
 						'subtitle'    => __( 'Select post type(s).', 'smart-post-show' ),
-						'desc'        => __( 'Filter custom post type (product, portfolio, event...) is available in <a href="https://smartpostshow.com/" target="_blank"><strong>Pro</strong></a>!', 'smart-post-show' ),
+						'desc'        => __( 'To filter custom post type (product, portfolio, event...), <a href="https://smartpostshow.com/" target="_blank"><strong>Upgrade To Pro!</strong></a>', 'smart-post-show' ),
 						'options'     => array(
 							'post' => __( 'Posts', 'smart-post-show' ),
 							'page' => __( 'Pages', 'smart-post-show' ),

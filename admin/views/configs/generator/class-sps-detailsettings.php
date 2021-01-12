@@ -33,7 +33,7 @@ class SPS_DetailSettings {
 						'type'     => 'radio',
 						'title'    => __( 'Detail Page Link Type', 'smart-post-show' ),
 						'subtitle' => __( 'Choose a link type for the (item) detail page.', 'smart-post-show' ),
-						'desc'     => __( 'More amazing Popup Settings are available in Pro version. <a href="https://smartpostshow.com/" target="_blank"><strong>Get Pro</strong></a>!', 'smart-post-show' ),
+						'desc'     => __( 'To unlock the more amazing popup settings, <a href="https://smartpostshow.com/" target="_blank"><strong>Upgrade To Pro!</strong></a>', 'smart-post-show' ),
 						'options'  => array(
 							'popup'       => __( 'Popup (Pro)', 'smart-post-show' ),
 							'single_page' => __( 'Single Page', 'smart-post-show' ),

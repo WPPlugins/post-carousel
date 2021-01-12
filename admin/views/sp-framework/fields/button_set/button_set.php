@@ -37,14 +37,20 @@ if ( ! class_exists( 'SP_PC_Field_button_set' ) ) {
 
 				foreach ( $args['options'] as $key => $option ) {
 
-					$type    = ( $args['multiple'] ) ? 'checkbox' : 'radio';
-					$extra   = ( $args['multiple'] ) ? '[]' : '';
-					$active  = ( in_array( $key, $value ) || ( empty( $value ) && empty( $key ) ) ) ? ' spf--active' : '';
-					$checked = ( in_array( $key, $value ) ) ? ' checked' : '';
-					$checked = ( in_array( $key, $value ) || ( empty( $value ) && empty( $key ) ) ) ? ' checked' : '';
-					echo '<div class="spf--sibling spf--button' . $active . '">';
+					$type               = ( $args['multiple'] ) ? 'checkbox' : 'radio';
+					$extra              = ( $args['multiple'] ) ? '[]' : '';
+					$active             = ( in_array( $key, $value ) || ( empty( $value ) && empty( $key ) ) ) ? ' spf--active' : '';
+					$checked            = ( in_array( $key, $value ) ) ? ' checked' : '';
+					$checked            = ( in_array( $key, $value ) || ( empty( $value ) && empty( $key ) ) ) ? ' checked' : '';
+					$pcp_pro_only_class = isset( $option['pro_only'] ) ? ' pcp-pro-only' : '';
+					echo '<div class="spf--sibling spf--button' . $active . $pcp_pro_only_class . '">';
 					echo '<input type="' . $type . '" name="' . $this->field_name( $extra ) . '" value="' . $key . '"' . $this->field_attributes() . $checked . '/>';
-					echo $option;
+					if ( isset( $option['text'] ) && ! empty( $option['text'] ) ) {
+						echo $option['text'];
+					} else {
+						echo $option;
+					}
+
 					echo '</div>';
 
 				}

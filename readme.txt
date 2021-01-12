@@ -182,6 +182,10 @@ Thank you!
 
 == Changelog ==
 
+= 2.2.3 - Jan 08, 2021 =
+* New: Mouse wheel scrolling for carousel.
+* Improved: Admin setting improved.
+
 = 2.2.2 - Dec 17, 2020 =
 * Fix: Setting page link issue.
 

@@ -153,6 +153,11 @@ class Smart_Post_Show {
 		 */
 		require_once SP_PC_PATH . 'public/class-smart-post-show-public.php';
 
+		/**
+		 * The class responsible for review notice.
+		 */
+		require_once SP_PC_PATH . 'admin/views/notices/review.php';
+
 	}
 
 	/**

@@ -5219,3 +5219,24 @@ border-right: 1px solid rgb(190, 190, 190);
 .spf-field.spf-field-checkbox.pcp_disabled h4 {
     opacity: 0.7;
 }
+/* Pro only image select */
+.spf-field-image_select .spf--image.pcp-pro-only, .spf-field-button_set .spf--button.pcp-pro-only {
+    pointer-events: none;
+    opacity: 0.8;
+
+}
+.spf-field-button_set .spf--button.pcp-pro-only:after,
+.spf-field-image_select .spf--image.pcp-pro-only:after {
+    position: absolute;
+    top: 0;
+    right: 0;
+    color: #a5a5a5;
+    background-color: #e0e0e0;
+    font-weight: 500;
+    padding: 0 4px;
+    content: "PRO";
+    text-align: center;
+    font-size: 8px;
+    line-height: 11px;
+    opacity: 1;
+}

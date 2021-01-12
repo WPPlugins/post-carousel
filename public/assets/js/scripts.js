@@ -23,6 +23,7 @@ jQuery(document).ready(function ($) {
             simulateTouch: pcpCarouselData.simulateTouch,
             allowTouchMove: pcpCarouselData.allowTouchMove,
             centeredSlides: pcpCarouselData.center_mode,
+            mousewheel: pcpCarouselData.slider_mouse_wheel,
             lazy: pcpCarouselData.lazy,
             //grabCursor: true,
             pagination:
@@ -142,7 +143,6 @@ jQuery(document).ready(function ($) {
         })
       }
       /* Preloader js */
-      //$(window).load(function () {
       $(document).ready(function() {
         $(".pcp-preloader", PCP_Wrapper_ID).css({ "backgroundImage": "none", "visibility": "hidden" });
       });
