@@ -71,19 +71,15 @@ class SPS_Help {
         <h1>' . esc_html__( 'Welcome to Smart Post Show! ', 'smart-post-show' ) . '</h1>
         </div>
         <div class="wrap about-wrap sp-pcp-help">
-			<p class="about-text">' . esc_html__(
-			'Thank you for installing Smart Post Show! You\'re now running the most popular Post Carousel and Grid plugin.',
-			'smart-post-show'
-// 			'Thank you for installing Smart Post Show! You\'re now running the most popular Post Carousel and Grid plugin.
-// This video will help you get started with the plugin.',
-// 			'smart-post-show'
+			<p class="about-text">' . esc_html__( 'Thank you for installing Smart Post Show! You\'re now running the most popular Post Carousel and Post Grid plugin.
+This video will help you get started with the plugin.', 'smart-post-show'
 		) . '</p>
 			<div class="wp-badge"></div>
 			<hr>
-			<!--<div class="headline-feature feature-video">
-			<iframe width="560" height="315" src="https://www.youtube.com/embed/AdX2N3GvJ7s" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+			<div class="headline-feature feature-video">
+			<iframe width="560" height="315" src="https://www.youtube.com/embed/videoseries?list=PLoUb-7uG-5jPJ4tAoZbF_angfWNGeXdye" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 			</div>
-			<hr>-->
+			<hr>
 			<div class="feature-section three-col">
 				<div class="col">
 					<div class="sp-pcp-feature text-center">

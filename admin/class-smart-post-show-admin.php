@@ -51,13 +51,7 @@ class Smart_Post_Show_Admin {
 		SPS_Metaboxes::shortcode_metabox( 'sp_pcp_display_shortcode' );
 		SPS_Settings::settings( 'sp_post_carousel_settings' );
 		// Plugin action link Button.
-		$active_plugins = get_option( 'active_plugins' );
-		foreach ( $active_plugins as $active_plugin ) {
-			$_temp = strpos( $active_plugin, 'main.php' );
-			if ( false != $_temp ) {
-				add_filter( 'plugin_action_links_' . $active_plugin, array( $this, 'add_plugin_action_links' ) );
-			}
-		}
+		add_filter( 'plugin_action_links', array( $this, 'add_plugin_action_links' ), 10, 2 );
 	}
 	/**
 	 * Add plugin action menu
@@ -66,13 +60,16 @@ class Smart_Post_Show_Admin {
 	 *
 	 * @return array
 	 */
-	public function add_plugin_action_links( $links ) {
+	public function add_plugin_action_links( $links, $file ) {
+		if ( SMART_POST_SHOW_BASENAME === $file ) {
 			$new_links = array(
 				sprintf( '<a href="%s">%s</a>', admin_url( 'post-new.php?post_type=sp_post_carousel' ), __( 'Add New', 'smart-post-show' ) ),
 				sprintf( '<a href="%s">%s</a>', admin_url( 'edit.php?post_type=sp_post_carousel&page=pcp_settings' ), __( 'Settings', 'smart-post-show' ) ),
 			);
 			$links['go_pro'] = sprintf( '<a href="%s" style="%s">%s</a>', 'https://smartpostshow.com/', 'color:#1dab87;font-weight:bold', __( 'Go Premium!', 'smart-post-show' ) );
 			return array_merge( $new_links, $links );
+		}
+		return $links;
 	}
 	/**
 	 *  Add plugin row meta link
@@ -119,8 +116,8 @@ class Smart_Post_Show_Admin {
 		$the_current_post_type = $current_screen->post_type;
 		if ( 'sp_post_carousel' === $the_current_post_type ) {
 			wp_enqueue_style( 'pcp-font-awesome', SP_PC_URL . 'public/assets/css/font-awesome.min.css', array(), SP_PC_VERSION, 'all' );
-			wp_enqueue_style( 'sp-' . SP_PC_PLUGIN_NAME, SP_PC_URL . 'admin/assets/css/post-carousel-admin' . $this->suffix . '.css', array(), SP_PC_VERSION, 'all' );
 		}
+		wp_enqueue_style( 'sp-' . SP_PC_PLUGIN_NAME, SP_PC_URL . 'admin/assets/css/post-carousel-admin' . $this->suffix . '.css', array(), SP_PC_VERSION, 'all' );
 	}
 
 	/**

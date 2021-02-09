@@ -2,7 +2,6 @@
 /**
  * Smart Post Show
  *
- *
  * @link              https://smartpostshow.com/
  * @since             2.2.0
  * @package           Smart_Post_Show
@@ -11,7 +10,7 @@
  * Plugin Name:       Smart Post Show (formerly Post Carousel)
  * Plugin URI:        https://smartpostshow.com/
  * Description:       Filter and display posts, pages, taxonomy (categories, tags, & post formats), in beautiful layouts (carousel, grid) easily without coding! Highly customizable and developer-friendly with free active support.
- * Version:           2.2.3
+ * Version:           2.2.4
  * Author:            ShapedPlugin
  * Author URI:        http://shapedplugin.com/
  * License:           GPL-2.0+
@@ -29,7 +28,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Start at version 2.0.0 and use SemVer - https://semver.org
  * Rename this for your plugin and update it as you release new versions.
  */
-define( 'SMART_POST_SHOW_VERSION', '2.2.3' );
+define( 'SMART_POST_SHOW_VERSION', '2.2.4' );
 //define( 'SMART_POST_SHOW_VERSION', uniqid() );
 define( 'SMART_POST_SHOW_BASENAME', plugin_basename( __FILE__ ) );
 
@@ -75,6 +74,6 @@ function run_smart_post_show() {
 }
 
 include_once( ABSPATH . 'wp-admin/includes/plugin.php' );
-if( ! ( is_plugin_active( 'smart-post-show-pro/smart-post-show-pro.php' ) || is_plugin_active_for_network( 'smart-post-show-pro/smart-post-show-pro.php' ) ) ) {
+if ( ! ( is_plugin_active( 'smart-post-show-pro/smart-post-show-pro.php' ) || is_plugin_active_for_network( 'smart-post-show-pro/smart-post-show-pro.php' ) ) ) {
 	run_smart_post_show();
 }

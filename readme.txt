@@ -13,7 +13,9 @@ Smart Post Show allows you to filter and display posts, pages, taxonomy (categor
 
 == Description ==
 
-[__Live Demo__](https://smartpostshow.com/demo/) | [__Upgrade to PRO!__](https://smartpostshow.com/) | [__Support__](https://shapedplugin.com/support-forum/)
+https://www.youtube.com/watch?v=875igMBtpMg&ab_channel=ShapedPlugin
+
+[__Live Demo__](https://smartpostshow.com/demo/lite/) | [__Upgrade to PRO!__](https://smartpostshow.com/) | [__Support__](https://shapedplugin.com/support-forum/)
 
 [__Smart Post Show__](https://smartpostshow.com/) (formerly Post Carousel) allows you to filter and display posts, pages, taxonomy (categories, tags, & post formats) in the beautiful carousel and grid layout easily without coding! The plugin helps you to create a beautiful post carousel or post grid in minutes for making your WordPress site content stand out and keep visitors engaged.
 
@@ -172,15 +174,21 @@ Thank you!
 
 == Screenshots ==
 
-1. Filter Content
-2. Display Options
-3. Carousel Controls
-4. Detail Page Settings
-5. Typography
+1. Demo
+2. Filter Content
+3. Display Options
+4. Carousel Controls
+5. Detail Page Settings
+6. Typography
 
 
 
 == Changelog ==
+
+= 2.2.4 - Jan 12, 2021 =
+* Fix: Admin notice style issue.
+* Improved: Plugin action link system.
+* New: Help page video tutorial.
 
 = 2.2.3 - Jan 08, 2021 =
 * New: Mouse wheel scrolling for carousel.
