@@ -48,21 +48,31 @@ class SP_PC_QueryInside {
 		if ( $post_per_page < 1 ) {
 			$post_per_page = isset( $view_options['post_per_page'] ) ? $view_options['post_per_page'] : '';
 		}
-			$offset        = (int) $post_per_page * ( $paged - 1 );
-			$layout        = get_post_meta( $pcp_gl_id, 'sp_pcp_layouts', true );
-			$layout_preset = isset( $layout['pcp_layout_preset'] ) ? $layout['pcp_layout_preset'] : '';
+			$offset               = (int) $post_per_page * ( $paged - 1 );
+			$layout               = get_post_meta( $pcp_gl_id, 'sp_pcp_layouts', true );
+			$layout_preset        = isset( $layout['pcp_layout_preset'] ) ? $layout['pcp_layout_preset'] : '';
+			$sticky_post_position = 'top_list' === $pcp_sticky_post ? 0 : 1;
+
 		if ( 'carousel_layout' === $layout_preset ) {
 			$post_per_page = ( $post_limit > 0 ) ? $post_limit : 999999;
+			$args          = array(
+				'post_type'           => $pcp_post_type,
+				'suppress_filters'    => true,
+				'ignore_sticky_posts' => $sticky_post_position,
+				'posts_per_page'      => $post_per_page,
+				'offset'              => (int) $post_offset,
+			);
+		} else {
+			$args = array(
+				'post_type'           => $pcp_post_type,
+				'suppress_filters'    => true,
+				'ignore_sticky_posts' => $sticky_post_position,
+				'posts_per_page'      => $post_per_page,
+				'paged'               => $paged,
+				'offset'              => (int) $offset + (int) $post_offset,
+			);
 		}
-		$sticky_post_position = 'top_list' === $pcp_sticky_post ? 0 : 1;
-		$args                 = array(
-			'post_type'           => $pcp_post_type,
-			'suppress_filters'    => true,
-			'ignore_sticky_posts' => $sticky_post_position,
-			'posts_per_page'      => $post_per_page,
-			'paged'               => $paged,
-			'offset'              => (int) $offset + (int) $post_offset,
-		);
+
 		// Include specific posts.
 		$include_posts = isset( $view_options['pcp_include_only_posts'] ) ? $view_options['pcp_include_only_posts'] : '';
 		if ( ! empty( $include_posts ) ) {

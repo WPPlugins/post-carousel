@@ -84,6 +84,7 @@ class SP_PC_HTML {
 				'i'      => array(),
 				'small'  => array(),
 				'del'    => array(),
+				'br'     => array(),
 				'ins'    => array(),
 				'span'   => array(
 					'style' => array(),

@@ -77,15 +77,15 @@ class Smart_Post_Show_Public {
 		}
 		wp_enqueue_style( 'pcp-style', SP_PC_URL . 'public/assets/css/style' . $this->suffix . '.css', array(), SP_PC_VERSION, 'all' );
 
-		$pcp_posts       = new WP_Query(
+		$pcp_posts      = new WP_Query(
 			array(
 				'post_type'      => 'sp_post_carousel',
 				'posts_per_page' => 900,
 			)
 		);
-		$post_ids        = wp_list_pluck( $pcp_posts->posts, 'ID' );
-		$custom_css      = '';
-		$pcp_custom_css  = $pcp_settings['pcp_custom_css'];
+		$post_ids       = wp_list_pluck( $pcp_posts->posts, 'ID' );
+		$custom_css     = '';
+		$pcp_custom_css = $pcp_settings['pcp_custom_css'];
 		foreach ( $post_ids as $pcp_id ) {
 			// Include dynamic style file.
 			include 'dynamic-css/dynamic-css.php';
@@ -112,7 +112,6 @@ class Smart_Post_Show_Public {
 	 *
 	 * @param string $layout_preset The selected layout name.
 	 * @param int    $shortcode_id The shortcode ID.
-	 *
 	 */
 	public static function pcp_wrapper_classes( $layout_preset, $shortcode_id ) {
 		$wrapper_class = "sp-pcp-section sp-pcp-container pcp-wrapper-{$shortcode_id}";
@@ -127,7 +126,7 @@ class Smart_Post_Show_Public {
 	/**
 	 * Shortcode Wrapper data attributes.
 	 *
-	 * @param int    $shortcode_id The shortcode ID.
+	 * @param int $shortcode_id The shortcode ID.
 	 * @return void
 	 */
 	public static function wrapper_data( $shortcode_id ) {
@@ -192,11 +191,11 @@ class Smart_Post_Show_Public {
 	/**
 	 * Get all query posts.
 	 *
-	 * @param array $options Views options.
-	 * @param array $layout Layout preset.
-	 * @param array $sorter  Post sorting options.
+	 * @param array  $options Views options.
+	 * @param array  $layout Layout preset.
+	 * @param array  $sorter  Post sorting options.
 	 * @param object $pcp_query post query.
-	 * @param int   $view_id Shortcode ID.
+	 * @param int    $view_id Shortcode ID.
 	 * @return void
 	 */
 	public static function pcp_get_posts( $options, $layout, $sorter, $pcp_query, $view_id ) {

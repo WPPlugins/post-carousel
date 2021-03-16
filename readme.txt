@@ -3,7 +3,7 @@ Contributors: shapedplugin
 Donate link: https://shapedplugin.com/
 Tags: smart post show, post grid, post carousel, list category post, posts list, query posts, recent posts carousel, popular posts, latest posts, category posts widget, recent posts widget, WordPress post carousel, slider, carousel, grid, post slider, content views, wp post show, wp show posts, display posts, post content carousel, smart post slider, smart slider, featured post slider, custom post carousel, custom post slider, related posts carousel, latest posts slider, category posts slider, display posts from taxonomy, pages carousel, specific post slider, specific post carousel, responsive post slider, best responsive post carousel, show post grid, specific post, post gallery, best post slider, posts rotator, news carousel, best post grid plugin, best best posts carousel plugin
 Requires at least: 4.0
-Tested up to: 5.6
+Tested up to: 5.6.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,7 +15,7 @@ Smart Post Show allows you to filter and display posts, pages, taxonomy (categor
 
 https://www.youtube.com/watch?v=875igMBtpMg&ab_channel=ShapedPlugin
 
-[__Live Demo__](https://smartpostshow.com/demo/lite/) | [__Upgrade to PRO!__](https://smartpostshow.com/) | [__Support__](https://shapedplugin.com/support-forum/)
+[__Live Demo__](https://smartpostshow.com/demo/lite/) | [__Upgrade to Pro!__](https://smartpostshow.com/) | [__Support__](https://shapedplugin.com/support-forum/)
 
 [__Smart Post Show__](https://smartpostshow.com/) (formerly Post Carousel) allows you to filter and display posts, pages, taxonomy (categories, tags, & post formats) in the beautiful carousel and grid layout easily without coding! The plugin helps you to create a beautiful post carousel or post grid in minutes for making your WordPress site content stand out and keep visitors engaged.
 
@@ -184,6 +184,10 @@ Thank you!
 
 
 == Changelog ==
+
+= 2.2.5 - Feb 09, 2021 =
+* New: Post title br tag supported.
+* Fix: Grid pagination issue on the same page.
 
 = 2.2.4 - Jan 12, 2021 =
 * Fix: Admin notice style issue.

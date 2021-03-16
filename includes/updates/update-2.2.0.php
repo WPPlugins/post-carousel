@@ -7,12 +7,12 @@ update_option( 'smart_post_show_db_version', '2.2.0' );
  */
 $setting_options = array(
 	'pcp_delete_all_data' => false,
-	'pcp_swiper_js'    => true,
-	'pcp_swiper_css'     => true,
-	'pcp_fontawesome_css'     => true,
-	'accessibility'     => false,
-	'pcp_custom_css'     => '',
-	'pcp_custom_js'     => '',
+	'pcp_swiper_js'       => true,
+	'pcp_swiper_css'      => true,
+	'pcp_fontawesome_css' => true,
+	'accessibility'       => false,
+	'pcp_custom_css'      => '',
+	'pcp_custom_js'       => '',
 );
 update_option( 'sp_post_carousel_settings', $setting_options );
 
@@ -48,9 +48,9 @@ if ( count( $shortcode_ids ) > 0 ) {
 		$post_meta_color          = get_post_meta( $shortcode_id, 'pc_post_meta_color', true );
 		$post_meta_hover_color    = get_post_meta( $shortcode_id, 'pc_post_meta_hover_color', true );
 		$carousel_title_color     = get_post_meta( $shortcode_id, 'pc_carousel_title_color', true );
-		$themes                  = get_post_meta( $shortcode_id, 'pc_themes', true );
-		$post_title   = get_post_meta( $shortcode_id, 'pc_post_title', 'true' );
-		$post_content = get_post_meta( $shortcode_id, 'pc_post_content', 'true' );
+		$themes                   = get_post_meta( $shortcode_id, 'pc_themes', true );
+		$post_title               = get_post_meta( $shortcode_id, 'pc_post_title', 'true' );
+		$post_content             = get_post_meta( $shortcode_id, 'pc_post_content', 'true' );
 		// $post_author          = get_post_meta( $shortcode_id, 'pc_post_author', 'true' );
 		// $post_date            = get_post_meta( $shortcode_id, 'pc_post_date', 'true' );
 		$section_title_data = get_post_meta( $shortcode_id, 'pc_carousel_title', true );
@@ -78,9 +78,9 @@ if ( count( $shortcode_ids ) > 0 ) {
 		$view_options['margin_between_post']         = array(
 			'all' => '20',
 		);
-        $view_options['post_content_orientation']    = 'default';
-        $border_size = ( 'carousel_two' == $themes ) ? '1' : '0';
-        $border_color = ( 'carousel_two' == $themes ) ? '#ddd' : '#e2e2e2';
+		$view_options['post_content_orientation']    = 'default';
+		$border_size                                 = ( 'carousel_two' == $themes ) ? '1' : '0';
+		$border_color                                = ( 'carousel_two' == $themes ) ? '#ddd' : '#e2e2e2';
 		$view_options['post_border']                 = array(
 			'all'   => $border_size,
 			'style' => 'solid',
@@ -89,8 +89,8 @@ if ( count( $shortcode_ids ) > 0 ) {
 		$view_options['post_border_radius_property'] = array(
 			'all' => '0',
 		);
-        $view_options['post_background_property']    = 'transparent';
-        $inner_padding = ( 'carousel_two' == $themes ) ? '15' : '0';
+		$view_options['post_background_property']    = 'transparent';
+		$inner_padding                               = ( 'carousel_two' == $themes ) ? '15' : '0';
 		$view_options['post_inner_padding_property'] = array(
 			'top'    => $inner_padding,
 			'right'  => $inner_padding,
@@ -171,10 +171,10 @@ if ( count( $shortcode_ids ) > 0 ) {
 		$show_pagination_dots                     = get_post_meta( $shortcode_id, 'pc_show_pagination_dots', 'true' );
 		$view_options['pcp_pagination']           = ( 'on' == $show_pagination_dots ) ? 'show' : 'hide';
 		$view_options['pcp_pagination_color_set'] = array(
-            'pcp_pagination_color' => array(
-                'color'        => $pagination_color,
-			    'active-color' => $pagination_active_color,
-            )
+			'pcp_pagination_color' => array(
+				'color'        => $pagination_color,
+				'active-color' => $pagination_active_color,
+			),
 		);
 		$view_options['pcp_adaptive_height']      = '';
 		$view_options['pcp_accessibility']        = false;
@@ -256,12 +256,12 @@ if ( count( $shortcode_ids ) > 0 ) {
 			'text-transform'     => 'none',
 			'type'               => '',
 			'unit'               => 'px',
-        );
-        
-        /**
-         * Layouts.
-         */
-        $layouts['pcp_layout_preset'] = 'carousel_layout';
+		);
+
+		/**
+		 * Layouts.
+		 */
+		$layouts['pcp_layout_preset'] = 'carousel_layout';
 
 		update_post_meta( $shortcode_id, 'sp_pcp_view_options', $view_options );
 		update_post_meta( $shortcode_id, 'sp_pcp_layouts', $layouts );
@@ -276,19 +276,28 @@ if ( count( $shortcode_ids ) > 0 ) {
 		$wpdb->query(
 			$wpdb->prepare(
 				"UPDATE {$wpdb->posts} SET post_type = REPLACE(post_type, %s, %s) 
-                            WHERE post_type LIKE %s", $old_type, $type, $old_type
+                            WHERE post_type LIKE %s",
+				$old_type,
+				$type,
+				$old_type
 			)
 		);
 		$wpdb->query(
 			$wpdb->prepare(
 				"UPDATE {$wpdb->posts} SET guid = REPLACE(guid, %s, %s) 
-                            WHERE guid LIKE %s", "post_type={$old_type}", "post_type={$type}", "%post_type={$type}%"
+                            WHERE guid LIKE %s",
+				"post_type={$old_type}",
+				"post_type={$type}",
+				"%post_type={$type}%"
 			)
 		);
 		$wpdb->query(
 			$wpdb->prepare(
 				"UPDATE {$wpdb->posts} SET guid = REPLACE(guid, %s, %s) 
-                            WHERE guid LIKE %s", "/{$old_type}/", "/{$type}/", "%/{$old_type}/%"
+                            WHERE guid LIKE %s",
+				"/{$old_type}/",
+				"/{$type}/",
+				"%/{$old_type}/%"
 			)
 		);
 	}

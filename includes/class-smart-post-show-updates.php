@@ -31,9 +31,9 @@ class Smart_Post_Show_Updates {
 	 *
 	 * @var array
 	 */
-	private static $updates = [
+	private static $updates = array(
 		'2.2.0' => 'updates/update-2.2.0.php',
-	];
+	);
 
 	/**
 	 * Binding all events
@@ -54,14 +54,14 @@ class Smart_Post_Show_Updates {
 	 * @return boolean
 	 */
 	public function is_needs_update() {
-        $installed_version = get_option( 'smart_post_show_version' );
-        $first_version = get_option( 'smart_post_show_first_version' );
-		$activation_date = get_option( 'smart_post_show_activation_date' );
+		$installed_version = get_option( 'smart_post_show_version' );
+		$first_version     = get_option( 'smart_post_show_first_version' );
+		$activation_date   = get_option( 'smart_post_show_activation_date' );
 
 		if ( false === $installed_version ) {
 			update_option( 'smart_post_show_version', SMART_POST_SHOW_VERSION );
 			update_option( 'smart_post_show_db_version', SMART_POST_SHOW_VERSION );
-        }
+		}
 		if ( false === $first_version ) {
 			update_option( 'smart_post_show_first_version', SMART_POST_SHOW_VERSION );
 		}
