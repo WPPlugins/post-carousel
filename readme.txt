@@ -1,9 +1,9 @@
 === Smart Post Show – Post Carousel, Post Grid, & List Category Posts ===
-Contributors: shapedplugin
+Contributors: shapedplugin, rubel_miah, shamimmiashuhagh, khalilu
 Donate link: https://shapedplugin.com/
 Tags: smart post show, post grid, post carousel, list category post, posts list, query posts, recent posts carousel, popular posts, latest posts, category posts widget, recent posts widget, WordPress post carousel, slider, carousel, grid, post slider, content views, wp post show, wp show posts, display posts, post content carousel, smart post slider, smart slider, featured post slider, custom post carousel, custom post slider, related posts carousel, latest posts slider, category posts slider, display posts from taxonomy, pages carousel, specific post slider, specific post carousel, responsive post slider, best responsive post carousel, show post grid, specific post, post gallery, best post slider, posts rotator, news carousel, best post grid plugin, best best posts carousel plugin
 Requires at least: 4.0
-Tested up to: 5.6.1
+Tested up to: 5.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,7 +15,7 @@ Smart Post Show allows you to filter and display posts, pages, taxonomy (categor
 
 https://www.youtube.com/watch?v=875igMBtpMg&ab_channel=ShapedPlugin
 
-[__Live Demo__](https://smartpostshow.com/demo/lite/) | [__Upgrade to Pro!__](https://smartpostshow.com/) | [__Support__](https://shapedplugin.com/support-forum/)
+[__Live Demo__](https://smartpostshow.com/demo/lite/) | [__Upgrade to Pro!__](https://smartpostshow.com/) | [__Support__](https://shapedplugin.com/support/?user=lite)
 
 [__Smart Post Show__](https://smartpostshow.com/) (formerly Post Carousel) allows you to filter and display posts, pages, taxonomy (categories, tags, & post formats) in the beautiful carousel and grid layout easily without coding! The plugin helps you to create a beautiful post carousel or post grid in minutes for making your WordPress site content stand out and keep visitors engaged.
 
@@ -51,12 +51,12 @@ You can translate the Smart Post Show in your language with .po & .mo files. Thi
 We are regularly working to improve the Smart Post Show plugin and adding new features, bug fixing, and security patches. So you guaranteed better updates regularly.
 
 = Documentation =
-If you have any question about working with Smart Post Show, you can take a look at online [__documentation__](https://shapedplugin.com/docs/docs/post-carousel/overview/).
+If you have any question about working with Smart Post Show, you can take a look at online [__documentation__](https://docs.shapedplugin.com/docs/post-carousel/overview/).
 
 = For Fast Support, and Bug Reporting =
-We provide basic support whenever you face any issues with the plugin. We are very responsive about support requests – so if you face a problem or find any bugs, post it in the [support forum](https://shapedplugin.com/support-forum/), and we will respond within 15 hours (except holidays).
+We provide basic support whenever you face any issues with the plugin. We are very responsive about support requests – so if you face a problem or find any bugs, post it in the [support](https://shapedplugin.com/support/?user=lite), and we will respond within 15 hours (except holidays).
 
->Ask us at either via our [Support Forum](https://shapedplugin.com/support-forum/) or [WordPress.org](https://wordpress.org/support/plugin/post-carousel/)
+>Ask us at either via our [Support](https://shapedplugin.com/support/?user=lite) or [WordPress.org](https://wordpress.org/support/plugin/post-carousel/)
 
 
 = Author =
@@ -154,7 +154,7 @@ If none of the previously listed actions helps you solve the problem, then, subm
 Ask us either via our Support Forum or WordPress.org
 
 =Where can I report bugs?=
-If you find a bug, please report it in our active [support forum](https://shapedplugin.com/support-forum/). You will be replied once the issue is resolved.
+If you find a bug, please report it in our active [support](https://shapedplugin.com/support/?user=lite). You will be replied once the issue is resolved.
 
 =Is Smart Post Show Multilingual Ready?=
 Yes, Smart Post Show is 100% translation ready and tested with WPML, Polylang, Loco Translate, qTranslate-x, GTranslate, Google Language Translator, WPGlobus, etc.
@@ -184,6 +184,10 @@ Thank you!
 
 
 == Changelog ==
+
+= 2.2.6 - Mar 16, 2021 =
+* Tested: WordPress 5.7 compatibility.
+* New: Support & Documentation link added.
 
 = 2.2.5 - Feb 09, 2021 =
 * New: Post title br tag supported.

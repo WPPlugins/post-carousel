@@ -62,7 +62,7 @@ class Smart_Post_Show_Admin {
 	 */
 	public function add_plugin_action_links( $links, $file ) {
 		if ( SMART_POST_SHOW_BASENAME === $file ) {
-			$new_links = array(
+			$new_links       = array(
 				sprintf( '<a href="%s">%s</a>', admin_url( 'post-new.php?post_type=sp_post_carousel' ), __( 'Add New', 'smart-post-show' ) ),
 				sprintf( '<a href="%s">%s</a>', admin_url( 'edit.php?post_type=sp_post_carousel&page=pcp_settings' ), __( 'Settings', 'smart-post-show' ) ),
 			);
@@ -81,8 +81,8 @@ class Smart_Post_Show_Admin {
 	public function after_pcp_row_meta( $plugin_meta, $file ) {
 		if ( SMART_POST_SHOW_BASENAME == $file ) {
 			$plugin_meta[] = '<a href="https://smartpostshow.com/demo/" target="_blank">' . __( 'Live Demo', 'smart-post-show' ) . '</a>';
-			$plugin_meta[] = '<a href="https://shapedplugin.com/docs/docs/post-carousel/introduction/" target="_blank">' . __( 'Documentation', 'smart-post-show' ) . '</a>';
-			$plugin_meta[] = '<a href="https://shapedplugin.com/support-forum/" target="_blank">' . __( 'Support', 'smart-post-show' ) . '</a>';
+			$plugin_meta[] = '<a href="https://docs.shapedplugin.com/docs/post-carousel/overview/" target="_blank">' . __( 'Documentation', 'smart-post-show' ) . '</a>';
+			$plugin_meta[] = '<a href="https://shapedplugin.com/support/?user=lite" target="_blank">' . __( 'Support', 'smart-post-show' ) . '</a>';
 		}
 		return $plugin_meta;
 	}
@@ -203,7 +203,7 @@ class Smart_Post_Show_Admin {
 	 * @access private
 	 */
 	private function is_plugins_screen() {
-		return in_array( get_current_screen()->id, [ 'plugins', 'plugins-network' ] );
+		return in_array( get_current_screen()->id, array( 'plugins', 'plugins-network' ) );
 	}
 }
 

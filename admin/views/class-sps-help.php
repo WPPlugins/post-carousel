@@ -71,8 +71,10 @@ class SPS_Help {
         <h1>' . esc_html__( 'Welcome to Smart Post Show! ', 'smart-post-show' ) . '</h1>
         </div>
         <div class="wrap about-wrap sp-pcp-help">
-			<p class="about-text">' . esc_html__( 'Thank you for installing Smart Post Show! You\'re now running the most popular Post Carousel and Post Grid plugin.
-This video will help you get started with the plugin.', 'smart-post-show'
+			<p class="about-text">' . esc_html__(
+			'Thank you for installing Smart Post Show! You\'re now running the most popular Post Carousel and Post Grid plugin.
+This video will help you get started with the plugin.',
+			'smart-post-show'
 		) . '</p>
 			<div class="wp-badge"></div>
 			<hr>
@@ -86,7 +88,7 @@ This video will help you get started with the plugin.', 'smart-post-show'
 						<i class="sp-pcp-font-icon fa-life-ring"></i>
 						<h3>' . esc_html__( 'Need any Assistance?', 'smart-post-show' ) . '</h3>
 						<p>' . esc_html__( 'Our Expert Support Team is always ready to help you out promptly.', 'smart-post-show' ) . '</p>
-						<a href="https://shapedplugin.com/support-forum/" target="_blank" class="button button-primary">' . esc_html__( 'Contact Support', 'smart-post-show' ) . '</a>
+						<a href="https://shapedplugin.com/support/?user=lite" target="_blank" class="button button-primary">' . esc_html__( 'Contact Support', 'smart-post-show' ) . '</a>
 					</div>
 				</div>
 				<div class="col">
@@ -94,7 +96,7 @@ This video will help you get started with the plugin.', 'smart-post-show'
 						<i class="sp-pcp-font-icon fa-file-text"></i>
 						<h3>' . esc_html__( 'Looking for Documentation?', 'smart-post-show' ) . '</h3>
 						<p>' . esc_html__( 'We have detailed documentation on every aspects of Smart Post Show.', 'smart-post-show' ) . '</p>
-						<a href="https://shapedplugin.com/docs/docs/post-carousel/introduction/" target="_blank" class="button button-primary">' . esc_html__( 'Documentation', 'smart-post-show' ) . '</a>
+						<a href="https://docs.shapedplugin.com/docs/post-carousel/overview/" target="_blank" class="button button-primary">' . esc_html__( 'Documentation', 'smart-post-show' ) . '</a>
 					</div>
 				</div>
 				<div class="col">
