@@ -114,30 +114,45 @@ div.sp-pcp-help .feature-section i.sp-pcp-font-icon {
   opacity: 0;
 }
 /* Shortcode sidebar */
-span.pcp-shortcode-selectable {
-  background: #f5f5f5;
-  padding: 10px;
-  display: block;
-  width: 70%;
-  float: left;
+.pcp-after-copy-text {
+  bottom: 0;
+  opacity: 0;
+  z-index: 9999999;
+  position: fixed;
+  width: 230px;
+  left: 180px;
+  text-align: center;
+  padding: 15px 15px;
+  line-height: 15px;
+  color: #fff;
   border-radius: 3px;
+  background: #32373C;
+  border: 1px solid #32373C;
 }
-span.pcp-shortcode-selectable ~ button:focus,
-span.pcp-shortcode-selectable ~ button:hover {
-  background: #e6e6e6;
-  outline: none;
+.pcp-after-copy-text .fa-check-circle {
+  font-size: 14px;
+  margin-right: 2px;
+  color: #5db62e
 }
-span.pcp-shortcode-selectable ~ button {
-  background: #f5f5f5;
-  padding: 7px 12px;
-  border: none;
-  margin-left: 8px;
-  font-size: 17px;
+
+span.pcp-shortcode-selectable {
+  background-color: #eeeeee;
+  padding: 10px 15px 10px 30px;
   display: inline-block;
-  position: relative;
+  border: 1px solid #e2e2e2;
   cursor: pointer;
   border-radius: 3px;
-  border: 1px solid #dbdbdb;
+  word-break: break-word;
+  position: relative;
+  width: 80%;
+}
+span.pcp-shortcode-selectable::after {
+  content: url(../img/copy.svg);
+  width: 16px;
+  left: 10px;
+  top: 50%;
+  position: absolute;
+  margin-top: -6px;
 }
 
 .pcp-scode-wrap-side p {
@@ -153,50 +168,6 @@ span.pcp-shortcode-selectable ~ button {
   margin-bottom: 7px;
   font-size: 1.2em;
 }
-.pcp-scode-wrap-side .pcp-tooltip {
-  border-radius: 4px;
-  -webkit-border-radius: 4px;
-  position: absolute;
-  top: -35px;
-  left: -3px;
-  background-color: #2f2e2e;
-  text-transform: capitalize;
-  font-weight: 600;
-  display: block;
-  transition: all 0.2s;
-  height: 24px;
-  line-height: 24px;
-  width: 46px;
-  color: #fff;
-  font-size: 11px;
-  text-align: center;
-  display: none;
-  opacity: 0;
-  display: block;
-}
-.pcp-scode-wrap-side .pcp-tooltip::after {
-  content: "";
-  width: 0;
-  height: 0;
-  border-left: 6px solid transparent;
-  border-right: 6px solid transparent;
-  border-top: 6px solid #2f2e2e;
-  position: absolute;
-  top: 98%;
-  left: 16px;
-}
-.pcp-scode-wrap-side .pcp-tooltip {
-  z-index: 9999;
-}
-.pcp-scode-wrap-side button:hover .pcp-tooltip {
-  display: block;
-  opacity: 1;
-}
-
-.pcp-scode-wrap-side .pcp-tooltip:hover {
-  display: block;
-  opacity: 1;
-}
 .post-type-sp_post_carousel .postbox-header .handle-actions .handle-order-lower,
 .post-type-sp_post_carousel
   .postbox-header
@@ -211,7 +182,10 @@ span.pcp-shortcode-selectable ~ button {
 #sp_pcp_layouts .postbox-header{
     border: none;
 }
-
+.post-type-sp_post_carousel .misc-pub-section.misc-pub-visibility,
+.post-type-sp_post_carousel .misc-pub-section.curtime.misc-pub-curtime{
+  display: none;
+}
 /* Review notice */
 #smart-post-show-review-notice {
   padding:15px 15px 15px 0;

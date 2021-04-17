@@ -21,18 +21,18 @@ class SPS_Shortcode {
 	 * @return void
 	 */
 	public static function section( $prefix ) {
-		if ( isset( $_GET['post'] ) ) {
-			SP_PC::createSection(
-				$prefix,
-				array(
-					'fields' => array(
-						array(
-							'type'  => 'shortcode',
-							'class' => 'pcp-admin-sidebar',
-						),
+
+		SP_PC::createSection(
+			$prefix,
+			array(
+				'fields' => array(
+					array(
+						'type'  => 'shortcode',
+						'class' => 'pcp-admin-sidebar',
 					),
-				)
-			);
-		}
+				),
+			)
+		);
+
 	}
 }

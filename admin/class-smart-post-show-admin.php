@@ -174,7 +174,7 @@ class Smart_Post_Show_Admin {
 		$carousels_types = isset( $pcp_layouts['pcp_layout_preset'] ) ? $pcp_layouts['pcp_layout_preset'] : '';
 		switch ( $column ) {
 			case 'shortcode':
-				$column_field = '<input style="width: 270px; padding: 6px;" type="text" onClick="this.select();" readonly="readonly" value="[smart_post_show id=&quot;' . $post_id . '&quot;]"/>';
+				$column_field = '<input  class="sp_pcp_input" style="width: 230px;padding: 4px 8px;cursor: pointer;" type="text" onClick="this.select();" readonly="readonly" value="[smart_post_show id=&quot;' . $post_id . '&quot;]"/> <div class="pcp-after-copy-text"><i class="fa fa-check-circle"></i> Shortcode Copied to Clipboard! </div>';
 				echo $column_field;
 				break;
 			case 'pcp_layout':

@@ -53,16 +53,46 @@
     $("#sp_pcp_view_options .spf-metabox").css({ "backgroundImage": "none", "visibility": "visible", "minHeight": "auto" });
     $("#sp_pcp_view_options .spf-nav-metabox li").css("opacity", 1);
 
-    /* Copy to clipboard */
-    $('button.pcp-copy').click(function (e) {
-      e.preventDefault();
-      pcp_copyToClipboard($(this).siblings('span'));
-      pcp_SelectText($(this).siblings('span'));
-      $('.pcp-tooltip').text('Copy');
-      $(this).find('.pcp-tooltip').text('copied!').show();
-      $(this).siblings('.pcp-shortcode-selectable').focus().select();
-    });
-    function pcp_copyToClipboard(element) {
+      /* Copy to clipboard */
+  $('.pcp-shortcode-selectable').click(function (e) {
+    e.preventDefault();
+    pcp_copyToClipboard($(this));
+    pcp_SelectText($(this));
+    $(this).focus().select();
+    $('.pcp-after-copy-text').animate({
+      opacity: 1,
+      bottom: 25
+    }, 300);
+    setTimeout(function () {
+      jQuery(".pcp-after-copy-text").animate({
+        opacity: 0,
+      }, 200);
+      jQuery(".pcp-after-copy-text").animate({
+        bottom: 0
+      }, 0);
+    }, 2000);
+  });
+  $('.sp_pcp_input').click(function (e) {
+    e.preventDefault();
+    /* Get the text field */
+    var copyText = $(this);
+    /* Select the text field */
+    copyText.select();
+    document.execCommand("copy");
+    $('.pcp-after-copy-text').animate({
+      opacity: 1,
+      bottom: 25
+    }, 300);
+    setTimeout(function () {
+      jQuery(".pcp-after-copy-text").animate({
+        opacity: 0,
+      }, 200);
+      jQuery(".pcp-after-copy-text").animate({
+        bottom: 0
+      }, 0);
+    }, 2000);
+  });
+   function pcp_copyToClipboard(element) {
       var $temp = $("<input>");
       $("body").append($temp);
       $temp.val($(element).text()).select();

@@ -29,7 +29,7 @@ class SPS_Typography {
 				'enqueue_webfont' => true,
 				'fields'          => array(
 					array(
-						'content' => __( 'To unlock the following typography (950+ Google Fonts) options, <a href="https://smartpostshow.com/" target="_blank"><strong>Upgrade To Pro!</strong></a>', 'smart-post-show' ),
+						'content' => __( 'To unlock the following typography (950+ Google Fonts) options, <a href="https://smartpostshow.com/" target="_blank"><strong>Upgrade To Pro!</strong></a> P.S. Note: The color fields work in the lite version.', 'smart-post-show' ),
 						'type'    => 'notice',
 					),
 					array(

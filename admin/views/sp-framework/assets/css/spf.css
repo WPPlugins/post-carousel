@@ -2810,15 +2810,16 @@ Smart Post Show Custom CSS.
  */
 
 .spf-field-notice {
-    background-color: #f7f7f7;
+    background-color: transparent;
 }
 
 .spf-notice {
     padding: 12px;
+    padding-left: 0;
     background-color: #fff;
-    border-left-style: solid;
-    border-left-width: 4px;
-    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+    border-left: none;
+    box-shadow: none;
+    font-style: italic;
 }
 
 .spf-notice-success {

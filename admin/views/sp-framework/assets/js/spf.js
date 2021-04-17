@@ -2803,8 +2803,8 @@
             .html($this.find('.spf-help-text').html())
             .appendTo('body')
           offset_left = SP_PC.vars.is_rtl
-            ? $this.offset().left + 24
-            : $this.offset().left - $tooltip.outerWidth()
+            ? $this.offset().left - $tooltip.outerWidth()
+            : $this.offset().left + 24
 
           $tooltip.css({
             top: $this.offset().top - ($tooltip.outerHeight() / 2 - 14),

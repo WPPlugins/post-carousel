@@ -185,6 +185,11 @@ Thank you!
 
 == Changelog ==
 
+= 2.2.7 - Apr 03, 2021 =
+* New: Shortcode field redesigned.
+* New: Shortcode onClick copy option.
+* Improved: Help page.
+
 = 2.2.6 - Mar 16, 2021 =
 * Tested: WordPress 5.7 compatibility.
 * New: Support & Documentation link added.

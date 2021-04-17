@@ -68,7 +68,7 @@ class SPS_Metaboxes {
 		SP_PC::createMetabox(
 			$prefix,
 			array(
-				'title'        => __( 'Smart Post Show Code', 'smart-post-show' ),
+				'title'        => __( 'How To Use', 'smart-post-show' ),
 				'post_type'    => 'sp_post_carousel',
 				'context'      => 'side',
 				'show_restore' => false,

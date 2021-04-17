@@ -16,7 +16,7 @@ if ( ! class_exists( 'SP_PC_Field_shortcode' ) ) {
 		public function render() {
 			// Get the Post ID.
 			$post_id = get_the_ID();
-			echo ( ! empty( $post_id ) ) ? '<div class="pcp-scode-wrap-side"><h3 class="pcp-sc-title">Shortcode</h3> <p>Copy and paste this shortcode into your posts, pages or block editor:</p><span class="pcp-shortcode-selectable">[smart_post_show id="' . $post_id . '"]</span> <button class="pcp-copy"><div class="pcp-tooltip">Copy</div><i class="fa fa-clone"></i></button></div><div class="pcp-scode-wrap-side"><h3 class="pcp-sc-title">Template Include</h3><p>Paste the PHP code into your template file:</p><span class="pcp-shortcode-selectable">&lt;?php echo do_shortcode(\'[smart_post_show id="' . $post_id . '"]\'); ?&gt;</span> <button class="pcp-copy"><i class="fa fa-clone"></i><div class="pcp-tooltip">Copy</div></button></div>' : '';
+			echo ( ! empty( $post_id ) ) ? '<div class="pcp-scode-wrap-side"><p>To display your show or view, add the following shortcode into your post, custom post types, page, widget or block editor. If adding the show to your theme files, additionally include the surrounding PHP code, <a href="https://docs.shapedplugin.com/docs/post-carousel/create-your-first-post-show/add-new-post-show/" target="_blank">see how</a>.‎</p><span class="pcp-shortcode-selectable">[smart_post_show id="' . $post_id . '"]</span></div><div class="pcp-after-copy-text"><i class="fa fa-check-circle"></i> Shortcode Copied to Clipboard! </div>' : '';
 		}
 
 	}

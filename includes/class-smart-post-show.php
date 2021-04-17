@@ -210,6 +210,9 @@ class Smart_Post_Show {
 		// Help Page.
 		$help_menu = new SPS_Help();
 		$this->loader->add_action( 'admin_menu', $help_menu, 'help_page_menu', 25 );
+		// Premium Page.
+		$premium_menu = new SPS_Premium();
+		$this->loader->add_action( 'admin_menu', $premium_menu, 'premium_page_menu', 20 );
 	}
 
 	/**

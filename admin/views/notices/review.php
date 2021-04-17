@@ -53,7 +53,7 @@ class SPS_Review {
 		?>
 		<div id="smart-post-show-review-notice" class="smart-post-show-review-notice">
 			<div class="sp-sps-plugin-icon">
-				<img src="<?php echo SP_PC_URL . 'admin/assets/img/sps-badge.png'; ?>" alt="Smart Post Show">
+				<img src="<?php echo SP_PC_URL . 'admin/assets/img/images/sps-icon.svg'; ?>" alt="Smart Post Show">
 			</div>
 			<div class="sp-sps-notice-text">
 				<h3>Enjoying <strong>Smart Post Show</strong>?</h3>
