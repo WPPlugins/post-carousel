@@ -113,23 +113,28 @@ class SP_PC_HTML {
 	public static function pcp_content_html( $sorter, $options ) {
 		$post_content_setting = SP_PC_Functions::pcp_metabox_value( 'pcp_post_content', $sorter );
 		$show_post_content    = SP_PC_Functions::pcp_metabox_value( 'show_post_content', $post_content_setting );
-		if ( $show_post_content ) {
-			$pcp_content_type = SP_PC_Functions::pcp_metabox_value( 'post_content_type', $post_content_setting );
+		$show_read_more       = SP_PC_Functions::pcp_metabox_value( 'show_read_more', $post_content_setting );
+		$pcp_content_type     = SP_PC_Functions::pcp_metabox_value( 'post_content_type', $post_content_setting );
+		if ( $show_post_content || $show_read_more ) {
 			?>
 		<div class="sp-pcp-post-content">
 			<?php
-			echo wp_kses_post( SP_PC_Functions::pcp_content( $post_content_setting, $pcp_content_type ) );
-			wp_kses(
-				self::pcp_readmore( $post_content_setting, $pcp_content_type, $options ),
-				array(
-					'a'      => array(
-						'href'  => array(),
-						'title' => array(),
-					),
-					'em'     => array(),
-					'strong' => array(),
-				)
-			);
+			if ( $show_post_content ) {
+				echo wp_kses_post( SP_PC_Functions::pcp_content( $post_content_setting, $pcp_content_type ) );
+			}
+			if ( $show_read_more ) {
+				wp_kses(
+					self::pcp_readmore( $post_content_setting, $pcp_content_type, $options ),
+					array(
+						'a'      => array(
+							'href'  => array(),
+							'title' => array(),
+						),
+						'em'     => array(),
+						'strong' => array(),
+					)
+				);
+			}
 			?>
 		</div>
 			<?php

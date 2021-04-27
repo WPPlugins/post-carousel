@@ -73,7 +73,7 @@ class SPS_Display {
 							'mobile'           => '1',
 						),
 						'min'      => '1',
-						'help'     => '<i class="fa fa-television"></i> Large Desktop - is larger than 1200px,<br><i class="fa fa-desktop"></i> Desktop - size is smaller than 992px,<br> <i class="fa fa-tablet"></i> Tablet - Size is larger than 768,<br> <i class="fa fa-mobile"></i> Mobile Landscape- size is larger than 576px.,<br> <i class="fa fa-mobile"></i> Mobile - size is smaller than 576px.',
+						'help'     => '<i class="fa fa-television"></i> Large Desktop - is larger than 1200px,<br><i class="fa fa-desktop"></i> Desktop - size is larger than 992px,<br> <i class="fa fa-tablet"></i> Tablet - Size is larger than 768,<br> <i class="fa fa-mobile"></i> Mobile Landscape- size is larger than 576px.,<br> <i class="fa fa-mobile"></i> Mobile - size is smaller than 576px.',
 					),
 					array(
 						'id'              => 'margin_between_post',
@@ -350,14 +350,14 @@ class SPS_Display {
 												'text_off' => __( 'Hide', 'smart-post-show' ),
 												'default'  => true,
 												'text_width' => 80,
-												'dependency' => array( 'show_post_content|post_content_type', '==|!=', 'true|full_content', true ),
+												'dependency' => array( 'post_content_type', '!=', 'full_content', true ),
 											),
 											array(
 												'id'      => 'pcp_read_label',
 												'type'    => 'text',
 												'title'   => __( 'Read More Label', 'smart-post-show' ),
 												'default' => 'Read More',
-												'dependency' => array( 'show_post_content|post_content_type|show_read_more', '==|!=|==', 'true|full_content|true', true ),
+												'dependency' => array( 'post_content_type|show_read_more', '!=|==', 'full_content|true', true ),
 											),
 											array(
 												'id'      => 'readmore_color_button',
@@ -379,7 +379,7 @@ class SPS_Display {
 													'border' => '#888',
 													'hover_border' => '#e1624b',
 												),
-												'dependency' => array( 'show_post_content|post_content_type|show_read_more', '==|!=|==', 'true|full_content|true', true ),
+												'dependency' => array( 'post_content_type|show_read_more', '!=|==', 'full_content|true', true ),
 											),
 
 										),

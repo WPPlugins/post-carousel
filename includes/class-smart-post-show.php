@@ -213,6 +213,9 @@ class Smart_Post_Show {
 		// Premium Page.
 		$premium_menu = new SPS_Premium();
 		$this->loader->add_action( 'admin_menu', $premium_menu, 'premium_page_menu', 20 );
+
+		// after activated plugin redirect to help page.
+		$this->loader->add_action( 'activated_plugin', $plugin_admin, 'redirect_help_page' );
 	}
 
 	/**

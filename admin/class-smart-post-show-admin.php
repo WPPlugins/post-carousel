@@ -195,7 +195,16 @@ class Smart_Post_Show_Admin {
 		return $messages;
 	}
 
-
+	/**
+	 * Redirect after active
+	 *
+	 * @param $plugin
+	 */
+	function redirect_help_page( $plugin ) {
+		if ( SMART_POST_SHOW_BASENAME === $plugin ) {
+			exit( wp_redirect( admin_url( 'edit.php?post_type=sp_post_carousel&page=pcp_help' ) ) );
+		}
+	}
 	/**
 	 * If it is the plugins page.
 	 *

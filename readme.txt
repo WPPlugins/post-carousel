@@ -1,9 +1,9 @@
-=== Smart Post Show – Post Carousel, Post Grid, & List Category Posts ===
+=== Post Grid, Post Carousel, & List Category Posts – by Smart Post Show ===
 Contributors: shapedplugin, rubel_miah, shamimmiashuhagh, khalilu
 Donate link: https://shapedplugin.com/
 Tags: smart post show, post grid, post carousel, list category post, posts list, query posts, recent posts carousel, popular posts, latest posts, category posts widget, recent posts widget, WordPress post carousel, slider, carousel, grid, post slider, content views, wp post show, wp show posts, display posts, post content carousel, smart post slider, smart slider, featured post slider, custom post carousel, custom post slider, related posts carousel, latest posts slider, category posts slider, display posts from taxonomy, pages carousel, specific post slider, specific post carousel, responsive post slider, best responsive post carousel, show post grid, specific post, post gallery, best post slider, posts rotator, news carousel, best post grid plugin, best best posts carousel plugin
 Requires at least: 4.0
-Tested up to: 5.7
+Tested up to: 5.7.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -184,6 +184,12 @@ Thank you!
 
 
 == Changelog ==
+
+= 2.2.8 - Apr 17, 2021 =
+* Improved: Read More button is independent from Content.
+* Improved: Help tooltip text align and text change for columns.
+* Improved: AutoPlay Speed and Pause on Hover has been hidden when AutoPlay off.
+* Fix: Redirect to help page issue after activating plugin.
 
 = 2.2.7 - Apr 03, 2021 =
 * New: Shortcode field redesigned.
