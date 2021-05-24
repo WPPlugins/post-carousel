@@ -185,6 +185,10 @@ Thank you!
 
 == Changelog ==
 
+= 2.2.9 - Apr 27, 2021 =
+* Fix: Home page pagination issue in Grid layout.
+* Update: Swiper JS latest version.
+
 = 2.2.8 - Apr 17, 2021 =
 * Improved: Read More button is independent from Content.
 * Improved: Help tooltip text align and text change for columns.

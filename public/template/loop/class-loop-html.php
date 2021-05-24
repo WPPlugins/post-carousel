@@ -322,7 +322,13 @@ class SP_PC_HTML {
 		}
 		$big = 999999999; // need an unlikely integer.
 		if ( $pages > 1 ) {
-			$page_current   = max( 1, get_query_var( 'paged' ) );
+			if ( get_query_var( 'paged' ) ) {
+				$page_current = max( 1, get_query_var( 'paged' ) );
+			} elseif ( get_query_var( 'page' ) ) {
+				$page_current = max( 1, get_query_var( 'page' ) );
+			} else {
+				$page_current = 1;
+			}
 				$page_links = paginate_links(
 					array(
 						'base'      => str_replace( $big, '%#%', esc_url( get_pagenum_link( $big ) ) ),
