@@ -9,6 +9,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+$pagination_type = isset( $view_options['post_pagination_type'] ) ? $view_options['post_pagination_type'] : '';
 // Paged argument.
 if ( get_query_var( 'paged' ) ) {
 	$pcp_paged = get_query_var( 'paged' );
@@ -29,7 +30,7 @@ if ( $show_pagination ) {
 			<?php SP_PC_HTML::pcp_pagination_bar( $pcp_query, $pcp_gl_id, $pcp_paged, 'on_mobile' ); ?>
 		</nav>
 			<?php
-}
-?>
+		}
+		?>
 	<?php
 }

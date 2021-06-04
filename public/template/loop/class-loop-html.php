@@ -313,7 +313,6 @@ class SP_PC_HTML {
 		$post_per_page = isset( $view_options['post_per_page'] ) ? $view_options['post_per_page'] : '';
 		$post_per_page = ( $post_per_page > $post_limit ) ? $post_limit : $post_per_page;
 		// Post display settings.
-		$pagination_type = isset( $view_options['post_pagination_type'] ) ? $view_options['post_pagination_type'] : '';
 		$post_limit      = (int) $post_limit;
 		if ( $post_limit < 1 ) {
 			$pages = 0;
