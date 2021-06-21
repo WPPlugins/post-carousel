@@ -185,6 +185,9 @@ Thank you!
 
 == Changelog ==
 
+= 2.2.11 - Jun 04, 2021 =
+* Improved: Shortcode, AutoEmbed, Line break support added to the post content.
+
 = 2.2.10 - May 24, 2021 =
 * Fix: Undefined variable/PHP error notice issue.
 
