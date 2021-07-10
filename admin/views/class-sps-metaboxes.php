@@ -34,7 +34,33 @@ class SPS_Metaboxes {
 		SPS_Layout::section( $prefix );
 
 	}
-
+	/**
+	 * Preview metabox.
+	 *
+	 * @param string $prefix The metabox main Key.
+	 * @return void
+	 */
+	public static function preview_metabox( $prefix ) {
+		SP_PC::createMetabox(
+			$prefix,
+			array(
+				'title'        => __( 'Live Preview', 'smart-post-show' ),
+				'post_type'    => 'sp_post_carousel',
+				'show_restore' => false,
+				'context'      => 'normal',
+			)
+		);
+		SP_PC::createSection(
+			$prefix,
+			array(
+				'fields' => array(
+					array(
+						'type' => 'preview',
+					),
+				),
+			)
+		);
+	}
 	/**
 	 * Option Metabox function
 	 *

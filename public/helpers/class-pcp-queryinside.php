@@ -22,13 +22,14 @@ class SP_PC_QueryInside {
 	 */
 
 	/**
-	 * Filtered content
+	 * Filtered content.
 	 *
-	 * @param integer $pcp_gl_id Shortcode ID.
-	 * @return statement
+	 * @param  mixed $view_options Shortcode options.
+	 * @param  mixed $layout Upper layout based options.
+	 * @return array
 	 */
-	public static function get_filtered_content( $pcp_gl_id ) {
-		$view_options    = get_post_meta( $pcp_gl_id, 'sp_pcp_view_options', true );
+	public static function get_filtered_content( $view_options, $layout ) {
+
 		$pcp_post_type   = isset( $view_options['pcp_select_post_type'] ) && ! empty( $view_options['pcp_select_post_type'] ) ? $view_options['pcp_select_post_type'] : 'any';
 		$post_limit      = isset( $view_options['pcp_post_limit'] ) ? $view_options['pcp_post_limit'] : '';
 		$post_per_page   = isset( $view_options['post_per_page'] ) ? $view_options['post_per_page'] : '';
@@ -49,7 +50,6 @@ class SP_PC_QueryInside {
 			$post_per_page = isset( $view_options['post_per_page'] ) ? $view_options['post_per_page'] : '';
 		}
 			$offset               = (int) $post_per_page * ( $paged - 1 );
-			$layout               = get_post_meta( $pcp_gl_id, 'sp_pcp_layouts', true );
 			$layout_preset        = isset( $layout['pcp_layout_preset'] ) ? $layout['pcp_layout_preset'] : '';
 			$sticky_post_position = 'top_list' === $pcp_sticky_post ? 0 : 1;
 

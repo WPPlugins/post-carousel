@@ -40,6 +40,9 @@
 .sp-pcp-section .swiper-container {
   position: initial;
 }
+.sp-pcp-section .swiper-container.sp-pcp-carousel.top_right{
+  position: relative;
+}
 
 /* Single post */
 
@@ -289,7 +292,7 @@
 }
 
 /* Center outer */
-/* 
+/*
 .pcp-carousel-wrapper .pcp-button-next.vertically_center_outer,
 .pcp-carousel-wrapper .pcp-button-prev.vertically_center_outer {
   top: 50%;

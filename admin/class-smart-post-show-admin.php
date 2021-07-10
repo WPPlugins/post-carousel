@@ -37,6 +37,7 @@ class Smart_Post_Show_Admin {
 	 * @param      string $plugin_name       The name of this plugin.
 	 * @param      string $version    The version of this plugin.
 	 */
+
 	public function __construct( $plugin_name, $version ) {
 
 		$this->suffix      = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG || defined( 'WP_DEBUG' ) && WP_DEBUG ? '' : '.min';
@@ -45,14 +46,16 @@ class Smart_Post_Show_Admin {
 
 		// Autoload system.
 		spl_autoload_register( array( $this, 'autoload' ) );
-
+		SPS_Metaboxes::preview_metabox( 'sp_pcp_display' );
 		SPS_Metaboxes::layout_metabox( 'sp_pcp_layouts' );
+
 		SPS_Metaboxes::option_metabox( 'sp_pcp_view_options' );
 		SPS_Metaboxes::shortcode_metabox( 'sp_pcp_display_shortcode' );
 		SPS_Settings::settings( 'sp_post_carousel_settings' );
 		// Plugin action link Button.
 		add_filter( 'plugin_action_links', array( $this, 'add_plugin_action_links' ), 10, 2 );
 	}
+
 	/**
 	 * Add plugin action menu
 	 *
@@ -71,6 +74,7 @@ class Smart_Post_Show_Admin {
 		}
 		return $links;
 	}
+
 	/**
 	 *  Add plugin row meta link
 	 *
@@ -116,6 +120,8 @@ class Smart_Post_Show_Admin {
 		$the_current_post_type = $current_screen->post_type;
 		if ( 'sp_post_carousel' === $the_current_post_type ) {
 			wp_enqueue_style( 'pcp-font-awesome', SP_PC_URL . 'public/assets/css/font-awesome.min.css', array(), SP_PC_VERSION, 'all' );
+			wp_enqueue_style( 'pcp_swiper', SP_PC_URL . 'public/assets/css/swiper-bundle' . $this->suffix . '.css', array(), SP_PC_VERSION, 'all' );
+			wp_enqueue_style( 'pcp-style', SP_PC_URL . 'public/assets/css/style' . $this->suffix . '.css', array(), SP_PC_VERSION, 'all' );
 		}
 		wp_enqueue_style( 'sp-' . SP_PC_PLUGIN_NAME, SP_PC_URL . 'admin/assets/css/post-carousel-admin' . $this->suffix . '.css', array(), SP_PC_VERSION, 'all' );
 	}
@@ -142,6 +148,8 @@ class Smart_Post_Show_Admin {
 		$the_current_post_type = $current_screen->post_type;
 		if ( 'sp_post_carousel' === $the_current_post_type ) {
 			wp_enqueue_script( SP_PC_PLUGIN_NAME, SP_PC_URL . 'admin/assets/js/post-carousel-admin' . $this->suffix . '.js', array( 'jquery' ), SP_PC_VERSION, true );
+			wp_enqueue_script( 'pcp_swiper', SP_PC_URL . 'public/assets/js/swiper-bundle' . $this->suffix . '.js', array( 'jquery' ), SP_PC_VERSION, true );
+			wp_enqueue_script( 'pcp_script', SP_PC_URL . 'public/assets/js/scripts' . $this->suffix . '.js', array( 'jquery' ), SP_PC_VERSION, true );
 		}
 
 	}

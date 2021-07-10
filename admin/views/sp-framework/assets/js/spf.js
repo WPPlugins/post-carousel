@@ -3154,4 +3154,65 @@
   $('.post_content_sorter .spf--sortable-item:has(div.pcp-pro-only)').find('h4.spf-accordion-title, .spf--sortable-helper').css({"backgroundColor": "#f0f0f0", "color": "#777", "marginLeft": "0", "paddingRight": "0"});
   $('.post_content_sorter .spf--sortable-item:has(div.pcp-pro-only)').find('.spf--sortable-helper .fa').css("color", "#777");
 
+
+
+  var preview_box = $('#spsp-preview-box');
+  var pcp_display = $('#sp_pcp_display').hide();
+
+  // $('#spsp-show-preview:contains(Hide)').
+  $(document).on('click','#spsp-show-preview:contains(Hide)', function (e) {
+    e.preventDefault();
+    var _this = $( this );
+    _this.html('<i class="fa fa-eye" aria-hidden="true"></i> Show Preview');
+    preview_box.html('');
+    pcp_display.hide();
+   });
+  $(document).on('click', '#spsp-show-preview:not(:contains(Hide))', function (e) {
+    e.preventDefault();
+    /// console.log(ajaxurl);
+    var _data = $( 'form#post' ).serialize();
+    var _this = $( this );
+    // console.log(_data);
+    var $sp_id =  $(this).data('id');
+    var data = {
+      action: 'spf_preview_meta_box',
+      id: $sp_id,
+      data: _data,
+      ajax_nonce: $('#spf_pcp_metabox_noncesp_pcp_view_options').val()
+    };
+    $.ajax({
+      type: "POST",
+      url: ajaxurl,
+      data: data,
+      error: function (response) {
+         console.log(response)
+       },
+       success: function (response) {
+        pcp_display.show();
+        preview_box.html(response);
+
+        _this.html('<i class="fa fa-eye-slash" aria-hidden="true"></i> Hide Preview');
+        // console.log(response)
+        $(document).on('change', '#sp_pcp_view_options', function (e) {
+          e.preventDefault();
+          // if(_this.html().indexOf('Hide')){
+            _this.html('<i class="fa fa-refresh" aria-hidden="true"></i> Update Preview');
+          // }
+
+          // console.log(_this+ ':conatain(hide)');
+          // console.log($('#spsp-show-preview:contains(Hide)'));
+        });
+        $(document).on('change', '#spf-section-sp_pcp_layouts_1', function (e) {
+          e.preventDefault();
+        //  if(_this.html().indexOf('Hide')){
+            _this.html('<i class="fa fa-refresh" aria-hidden="true"></i> Update Preview');
+         // }
+
+        });
+        $("html, body").animate({ scrollTop: pcp_display.offset().top - 50 }, "slow");
+       // $("html, body").animate({ scrollTop: 50}, "slow");
+       }
+    })
+    });
+
 })(jQuery, window, document)

@@ -146,12 +146,13 @@ class Smart_Post_Show {
 		 * The class responsible for defining metabox setup that occur in the admin area.
 		 */
 		require_once SP_PC_PATH . '/admin/views/sp-framework/classes/setup.class.php';
-
+		require_once SP_PC_PATH . '/public/helpers/sp-pc-output.php';
 		/**
 		 * The class responsible for defining all actions that occur in the public-facing
 		 * side of the site.
 		 */
 		require_once SP_PC_PATH . 'public/class-smart-post-show-public.php';
+		require_once SP_PC_PATH . 'admin/preview/class-spsp-preview.php';
 
 		/**
 		 * The class responsible for review notice.

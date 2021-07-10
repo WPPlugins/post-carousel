@@ -22,11 +22,11 @@ class SP_PC_HTML {
 	/**
 	 * Section title
 	 *
-	 * @param int $pcp_id Shortcode id.
+	 * @param int $title shortcode title.
 	 * @return void
 	 */
-	public static function pcp_section_title( $pcp_id ) {
-		$section_title_text = apply_filters( 'pcp_section_title_text', get_the_title( $pcp_id ) );
+	public static function pcp_section_title( $title ) {
+		$section_title_text = apply_filters( 'pcp_section_title_text', $title );
 		$section_title      = apply_filters( 'pcp_filter_section_title', sprintf( '<h2 class="pcp-section-title">%1$s</h2>', $section_title_text ), $section_title_text );
 		echo wp_kses_post( $section_title );
 	}
@@ -299,12 +299,12 @@ class SP_PC_HTML {
 	 * Pagination function
 	 *
 	 * @param array $loop Query array.
-	 * @param array $upper_id Fields upper id.
+	 * @param array $view_options shortcode options.
 	 * @param array $paged The pagination type.
 	 * @param array $on_screen screen type.
 	 */
-	public static function pcp_pagination_bar( $loop, $upper_id, $paged = null, $on_screen = null ) {
-		$view_options = get_post_meta( $upper_id, 'sp_pcp_view_options', true );
+	public static function pcp_pagination_bar( $loop, $view_options, $paged = null, $on_screen = null ) {
+		// $view_options = get_post_meta( $upper_id, 'sp_pcp_view_options', true );
 		// $posts_found;
 		$posts_found   = $loop->found_posts;
 		$post_offset   = isset( $view_options['pcp_post_offset'] ) ? $view_options['pcp_post_offset'] : 0;
@@ -313,7 +313,7 @@ class SP_PC_HTML {
 		$post_per_page = isset( $view_options['post_per_page'] ) ? $view_options['post_per_page'] : '';
 		$post_per_page = ( $post_per_page > $post_limit ) ? $post_limit : $post_per_page;
 		// Post display settings.
-		$post_limit      = (int) $post_limit;
+		$post_limit = (int) $post_limit;
 		if ( $post_limit < 1 ) {
 			$pages = 0;
 		} else {

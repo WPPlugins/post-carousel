@@ -20,14 +20,14 @@ if ( get_query_var( 'paged' ) ) {
 }
 if ( $show_pagination ) {
 	?>
-	<span class="sp-pcp-pagination-data" style="display:none;" data-loadmoretext="<?php echo esc_attr( $view_options['load_more_button_text'] ); ?>" data-endingtext="<?php echo esc_attr( $view_options['load_more_ending_message'] ); ?>"></span>
+	<span class="sp-pcp-pagination-data" style="display:none;"></span>
 
-		<nav class="pcp-post-pagination pcp-on-desktop <?php echo esc_attr( $pagination_type ); ?>">
-			<?php SP_PC_HTML::pcp_pagination_bar( $pcp_query, $pcp_gl_id, $pcp_paged ); ?>
+		<nav class="pcp-post-pagination pcp-on-desktop">
+			<?php SP_PC_HTML::pcp_pagination_bar( $pcp_query, $view_options, $pcp_paged ); ?>
 		</nav>
 		<?php if ( 'filter_layout' !== $layout_preset ) { ?>
-			<nav class="pcp-post-pagination pcp-on-mobile <?php echo esc_attr( $pagination_type_mobile ); ?>">
-			<?php SP_PC_HTML::pcp_pagination_bar( $pcp_query, $pcp_gl_id, $pcp_paged, 'on_mobile' ); ?>
+			<nav class="pcp-post-pagination pcp-on-mobile">
+			<?php SP_PC_HTML::pcp_pagination_bar( $pcp_query, $view_options, $pcp_paged, 'on_mobile' ); ?>
 		</nav>
 			<?php
 		}

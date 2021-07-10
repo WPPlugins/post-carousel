@@ -185,6 +185,9 @@ Thank you!
 
 == Changelog ==
 
+= 2.3.0 - Jun 21, 2021 =
+* New: Generator backend live preview option.
+
 = 2.2.11 - Jun 04, 2021 =
 * Improved: Shortcode, AutoEmbed, Line break support added to the post content.
 

@@ -226,7 +226,7 @@ if ( ! class_exists( 'SP_PC_Metabox' ) ) {
 			$errors   = ( is_object( $post ) ) ? get_post_meta( $post->ID, '_spf_errors', true ) : array();
 			$errors   = ( ! empty( $errors ) ) ? $errors : array();
 			$theme    = ( $this->args['theme'] ) ? ' spf-theme-' . $this->args['theme'] : '';
-//$class    = ( $this->args['class'] ) ? ' ' . $this->args['class'] : '';
+			// $class    = ( $this->args['class'] ) ? ' ' . $this->args['class'] : '';
 
 			if ( is_object( $post ) && ! empty( $errors ) ) {
 				delete_post_meta( $post->ID, '_spf_errors' );
@@ -299,7 +299,7 @@ if ( ! class_exists( 'SP_PC_Metabox' ) ) {
 			}
 
 			echo '</div>';
-
+			echo '<a class="btn btn-success" id="spsp-show-preview" data-id="' . $post->ID . '"href=""><i class="fa fa-eye"></i> Show Preview</a>';
 			echo '<div class="clear"></div>';
 
 			if ( ! empty( $this->args['show_restore'] ) ) {

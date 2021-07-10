@@ -10,9 +10,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$view_options = get_post_meta( $pcp_id, 'sp_pcp_view_options', true );
-$layouts      = get_post_meta( $pcp_id, 'sp_pcp_layouts', true );
-$layout = isset( $layouts['pcp_layout_preset'] ) ? $layouts['pcp_layout_preset'] : '';
+
+$layout_preset  = isset( $layouts['pcp_layout_preset'] ) ? $layouts['pcp_layout_preset'] : '';
 // Section Title.
 if ( $view_options['section_title'] ) {
 	$section_title_margin_top    = $view_options['section_title_margin']['top'] > 0 ? $view_options['section_title_margin']['top'] . 'px' : 0;
@@ -42,7 +41,7 @@ if ( $post_sorter['pcp_post_content']['show_post_content'] ) {
 	$custom_css .= ".pcp-wrapper-{$pcp_id} .sp-pcp-post-content{color: {$_post_content_typography['color']}; }";
 }
 
-if ( 'carousel_layout' === $layout ) {
+if ( 'carousel_layout' === $layout_preset   ) {
 	include SP_PC_PATH . '/public/dynamic-css/carousel-css.php';
 }
 
