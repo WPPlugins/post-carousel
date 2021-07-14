@@ -39,40 +39,40 @@ class SPS_Layout {
 						'class'   => 'pcp-layout-preset',
 						'options' => array(
 							'carousel_layout'  => array(
-								'image' => SP_PC_URL . 'admin/assets/img/carousel.png',
+								'image' => SP_PC_URL . 'admin/assets/img/carousel.svg',
 								'text'  => __( 'Carousel', 'smart-post-show' ),
 							),
 							'grid_layout'      => array(
-								'image' => SP_PC_URL . 'admin/assets/img/grid.png',
+								'image' => SP_PC_URL . 'admin/assets/img/grid.svg',
 								'text'  => __( 'Grid', 'smart-post-show' ),
 							),
 							'list_layout'      => array(
-								'image'    => SP_PC_URL . 'admin/assets/img/list.png',
+								'image'    => SP_PC_URL . 'admin/assets/img/list.svg',
 								'text'     => __( 'List', 'smart-post-show' ),
 								'pro_only' => true,
 							),
 							'filter_layout'    => array(
-								'image'    => SP_PC_URL . 'admin/assets/img/filter.png',
+								'image'    => SP_PC_URL . 'admin/assets/img/filter.svg',
 								'text'     => __( 'Isotope', 'smart-post-show' ),
 								'pro_only' => true,
 							),
 							'timeline_layout'  => array(
-								'image'    => SP_PC_URL . 'admin/assets/img/timeline.png',
+								'image'    => SP_PC_URL . 'admin/assets/img/timeline.svg',
 								'text'     => __( 'Timeline', 'smart-post-show' ),
 								'pro_only' => true,
 							),
 							'zigzag_layout'    => array(
-								'image'    => SP_PC_URL . 'admin/assets/img/zigzag.png',
+								'image'    => SP_PC_URL . 'admin/assets/img/zigzag.svg',
 								'text'     => __( 'Zigzag', 'smart-post-show' ),
 								'pro_only' => true,
 							),
 							'accordion_layout' => array(
-								'image'    => SP_PC_URL . 'admin/assets/img/collapsible.png',
+								'image'    => SP_PC_URL . 'admin/assets/img/collapsible.svg',
 								'text'     => __( 'Accordion', 'smart-post-show' ),
 								'pro_only' => true,
 							),
 							'large_with_small' => array(
-								'image'    => SP_PC_URL . 'admin/assets/img/block.png',
+								'image'    => SP_PC_URL . 'admin/assets/img/block.svg',
 								'text'     => __( 'Large with Small', 'smart-post-show' ),
 								'pro_only' => true,
 							),

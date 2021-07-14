@@ -105,7 +105,7 @@ class SPS_FilterPost {
 						'id'       => 'pcp_post_limit',
 						'title'    => __( 'Limit', 'smart-post-show' ),
 						'type'     => 'spinner',
-						'subtitle' => __( 'Number of total items to display.', 'smart-post-show' ),
+						'subtitle' => __( 'Number of total items to display. Leave it empty to show all found items.', 'smart-post-show' ),
 						'default'  => '20',
 						'min'      => 1,
 					),
@@ -189,7 +189,7 @@ class SPS_FilterPost {
 												'id'    => 'add_filter_post',
 												'class' => 'pcp_disabled',
 												'type'  => 'checkbox',
-												'title' => __( 'Add to Live Filter(Pro)', 'smart-post-show' ),
+												'title' => __( 'Add to Ajax Live Filters (Pro)', 'smart-post-show' ),
 											),
 
 										),

@@ -99,31 +99,31 @@ class SPS_Display {
 						'class'    => 'pcp-content-orientation',
 						'options'  => array(
 							'default'     => array(
-								'image' => SP_PC_URL . 'admin/views/sp-framework/assets/img/default.png',
+								'image' => SP_PC_URL . 'admin/views/sp-framework/assets/img/default.svg',
 								'text'  => __( 'Default', 'smart-post-show' ),
 							),
 							'left-thumb'  => array(
-								'image'    => SP_PC_URL . 'admin/views/sp-framework/assets/img/left-image.png',
+								'image'    => SP_PC_URL . 'admin/views/sp-framework/assets/img/left-image.svg',
 								'text'     => __( 'Left Image', 'smart-post-show' ),
 								'pro_only' => true,
 							),
 							'right-thumb' => array(
-								'image'    => SP_PC_URL . 'admin/views/sp-framework/assets/img/right-image.png',
+								'image'    => SP_PC_URL . 'admin/views/sp-framework/assets/img/right-image.svg',
 								'text'     => __( 'Right Image', 'smart-post-show' ),
 								'pro_only' => true,
 							),
 							'overlay'     => array(
-								'image'    => SP_PC_URL . 'admin/views/sp-framework/assets/img/overlay.png',
+								'image'    => SP_PC_URL . 'admin/views/sp-framework/assets/img/overlay.svg',
 								'text'     => __( 'Overlay', 'smart-post-show' ),
 								'pro_only' => true,
 							),
 							'card'        => array(
-								'image'    => SP_PC_URL . 'admin/views/sp-framework/assets/img/card.png',
+								'image'    => SP_PC_URL . 'admin/views/sp-framework/assets/img/card.svg',
 								'text'     => __( 'Card', 'smart-post-show' ),
 								'pro_only' => true,
 							),
 							'overlay-box' => array(
-								'image'    => SP_PC_URL . 'admin/views/sp-framework/assets/img/overlay-box.png',
+								'image'    => SP_PC_URL . 'admin/views/sp-framework/assets/img/overlay-box.svg',
 								'text'     => __( 'Overlay Box', 'smart-post-show' ),
 								'pro_only' => true,
 							),
@@ -420,12 +420,12 @@ class SPS_Display {
 										'fields' => array(
 											// The Group Fields.
 											array(
-												'id'   => 'pcp_custom_meta_icon',
-												'type' => 'icon',
-												'title' => 'Icon Before Name',
+												'id'      => 'pcp_custom_meta_icon',
+												'type'    => 'icon',
+												'title'   => 'Icon Before Name',
 												'default' => 'fa fa-calendar-o',
 											),
-													
+
 										), // End Fields array.
 									),
 								), // Accordion.
@@ -488,17 +488,20 @@ class SPS_Display {
 						'type'       => 'spinner',
 						'title'      => __( 'Items Per Page', 'smart-post-show' ),
 						'subtitle'   => __( 'Set number of items to show per page.', 'smart-post-show' ),
-						'help'   	 => __( 'This value should be lesser than that <strong> Limit </strong> from <strong>Filter Content  </strong> tab.', 'smart-post-show' ),
+						'help'       => __( 'This value should be lesser than that <strong> Limit </strong> from <strong>Filter Content  </strong> tab.', 'smart-post-show' ),
 						'default'    => 12,
 						'dependency' => array( 'pcp_layout_preset|show_post_pagination', '==|==', 'grid_layout|true' ),
 					),
 
 					array(
-						'id'       => 'show_preloader',
-						'type'     => 'switcher',
-						'title'    => __( 'Preloader', 'smart-post-show' ),
-						'subtitle' => __( 'Items will be hidden until page load completed.', 'smart-post-show' ),
-						'default'  => false,
+						'id'         => 'show_preloader',
+						'type'       => 'switcher',
+						'title'      => __( 'Preloader', 'smart-post-show' ),
+						'subtitle'   => __( 'Items will be hidden until page load completed.', 'smart-post-show' ),
+						'text_on'    => __( 'Enabled', 'smart-post-show' ),
+						'text_off'   => __( 'Disabled', 'smart-post-show' ),
+						'text_width' => 94,
+						'default'    => false,
 					),
 				), // End of fields array.
 			)

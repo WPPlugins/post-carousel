@@ -185,6 +185,9 @@ Thank you!
 
 == Changelog ==
 
+= 2.3.1 - Jul 10, 2021 =
+* Improved: Backend options panel and typo.
+
 = 2.3.0 - Jun 21, 2021 =
 * New: Generator backend live preview option.
 

@@ -1937,6 +1937,12 @@ Smart Post Show Custom CSS.
 .spf-field-layout_preset .spf--image img {
     max-width: 100%;
 }
+.spf-field-layout_preset.pcp-layout-preset .spf--image img {
+    width: 110px;
+}
+.spf-field-layout_preset.pcp-content-orientation .spf--image img {
+    width: 70px;
+}
 
 #spf-section-sp_pcp_layouts_1 .spf-field-layout_preset span {
     font-size: 13px;
@@ -5161,7 +5167,7 @@ Smart Post Show Custom CSS.
     max-width: 530px;
 }
 .spf-field.spf-field-sortable.post_content_sorter_sortable .spf--sortable.ui-sortable .spf-field.spf-field-switcher .spf-fieldset{
-    margin-left: 40%;
+    margin-left: 80%;
 }
 
 /*
@@ -5286,4 +5292,34 @@ border-right: 1px solid rgb(190, 190, 190);
     color: #444;
     margin: 0 0 30px 0;
     font-size: 24px;
+}
+/*  Popup settings field style */
+.spf-field-fieldset.pcp_popup_settings_field{
+    padding: 0 13px;
+    opacity: .7;
+    pointer-events: none;
+}
+.spf-field-fieldset.pcp_popup_settings_field .spf-fieldset-content{
+    border: none;
+}
+.spf-field-fieldset.pcp_popup_settings_field .spf-fieldset-content .spf-field-switcher .spf-title{
+    line-height: 24px;
+}
+/* pro field style */
+.pcp_only_pro{
+    opacity: .7;
+    pointer-events: none;
+}
+.spf-field-column.pcp_only_pro .spf--inputs .spf--input:last-child{
+    position: relative;
+}
+.spf-field-column.pcp_only_pro .spf--inputs .spf--input:last-child::after {
+    content: "PRO";
+    background-color: #d4d4d4;
+    padding: 2px 4px;
+    font-size: 8px;
+    border-radius: 2px;
+    height: 11px;
+    margin-left: 5px;
+    margin-top: 7px;
 }
