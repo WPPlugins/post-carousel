@@ -252,7 +252,7 @@ class SPS_DetailSettings {
 					),
 
 				), // End of fields array.
-			),
+			)
 		); // Display settings section end.
 	}
 }
