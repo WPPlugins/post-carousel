@@ -65,34 +65,34 @@ if ( ! class_exists( 'SP_PC_Field_media' ) ) {
 
 			$library     = ( is_array( $args['library'] ) ) ? $args['library'] : array_filter( (array) $args['library'] );
 			$library     = ( ! empty( $library ) ) ? implode( ',', $library ) : '';
-			$preview_src = ( $args['preview_size'] !== 'thumbnail' ) ? $this->value['url'] : $this->value['thumbnail'];
+			$preview_src = ( 'thumbnail' !== $args['preview_size'] ) ? $this->value['url'] : $this->value['thumbnail'];
 			$hidden_url  = ( empty( $args['url'] ) ) ? ' hidden' : '';
 			$hidden_auto = ( empty( $this->value['url'] ) ) ? ' hidden' : '';
 			$placeholder = ( empty( $this->field['placeholder'] ) ) ? ' placeholder="' . esc_html__( 'No media selected', 'smart-post-show' ) . '"' : '';
 
-			echo $this->field_before();
+			echo wp_kses_post( $this->field_before() );
 
 			if ( ! empty( $args['preview'] ) ) {
-				echo '<div class="spf--preview' . $hidden_auto . '">';
-				echo '<div class="spf-image-preview"><a href="#" class="spf--remove fa fa-times"></a><img src="' . $preview_src . '" class="spf--src"/></div>';
+				echo '<div class="spf--preview' . esc_attr( $hidden_auto ) . '">';
+				echo '<div class="spf-image-preview"><a href="#" class="spf--remove fa fa-times"></a><img src="' . esc_url( $preview_src ) . '" class="spf--src"/></div>';
 				echo '</div>';
 			}
 
 			echo '<div class="spf--placeholder">';
-			echo '<input type="text" name="' . $this->field_name( '[url]' ) . '" value="' . $this->value['url'] . '" class="spf--url' . $hidden_url . '" readonly="readonly"' . $this->field_attributes() . $placeholder . ' />';
-			echo '<a href="#" class="button button-primary spf--button" data-library="' . esc_attr( $library ) . '" data-preview-size="' . esc_attr( $args['preview_size'] ) . '">' . $args['button_title'] . '</a>';
-			echo ( empty( $args['preview'] ) ) ? '<a href="#" class="button button-secondary spf-warning-primary spf--remove' . $hidden_auto . '">' . $args['remove_title'] . '</a>' : '';
+			echo '<input type="text" name="' . esc_url( $this->field_name( '[url]' ) ) . '" value="' . esc_url( $this->value['url'] ) . '" class="spf--url' . esc_attr( $hidden_url ) . '" readonly="readonly"' . wp_kses_post( $this->field_attributes() . $placeholder ) . ' />';
+			echo '<a href="#" class="button button-primary spf--button" data-library="' . esc_attr( $library ) . '" data-preview-size="' . esc_attr( $args['preview_size'] ) . '">' . esc_html( $args['button_title'] ) . '</a>';
+			echo ( empty( $args['preview'] ) ) ? '<a href="#" class="button button-secondary spf-warning-primary spf--remove' . esc_attr( $hidden_auto ) . '">' . esc_html( $args['remove_title'] ) . '</a>' : '';
 			echo '</div>';
 
-			echo '<input type="hidden" name="' . $this->field_name( '[id]' ) . '" value="' . $this->value['id'] . '" class="spf--id"/>';
-			echo '<input type="hidden" name="' . $this->field_name( '[width]' ) . '" value="' . $this->value['width'] . '" class="spf--width"/>';
-			echo '<input type="hidden" name="' . $this->field_name( '[height]' ) . '" value="' . $this->value['height'] . '" class="spf--height"/>';
-			echo '<input type="hidden" name="' . $this->field_name( '[thumbnail]' ) . '" value="' . $this->value['thumbnail'] . '" class="spf--thumbnail"/>';
-			echo '<input type="hidden" name="' . $this->field_name( '[alt]' ) . '" value="' . $this->value['alt'] . '" class="spf--alt"/>';
-			echo '<input type="hidden" name="' . $this->field_name( '[title]' ) . '" value="' . $this->value['title'] . '" class="spf--title"/>';
-			echo '<input type="hidden" name="' . $this->field_name( '[description]' ) . '" value="' . $this->value['description'] . '" class="spf--description"/>';
+			echo '<input type="hidden" name="' . esc_attr( $this->field_name( '[id]' ) ) . '" value="' . esc_attr( $this->value['id'] ) . '" class="spf--id"/>';
+			echo '<input type="hidden" name="' . esc_attr( $this->field_name( '[width]' ) ) . '" value="' . esc_attr( $this->value['width'] ) . '" class="spf--width"/>';
+			echo '<input type="hidden" name="' . esc_attr( $this->field_name( '[height]' ) ) . '" value="' . esc_attr( $this->value['height'] ) . '" class="spf--height"/>';
+			echo '<input type="hidden" name="' . esc_attr( $this->field_name( '[thumbnail]' ) ) . '" value="' . esc_attr( $this->value['thumbnail'] ) . '" class="spf--thumbnail"/>';
+			echo '<input type="hidden" name="' . esc_attr( $this->field_name( '[alt]' ) ) . '" value="' . esc_attr( $this->value['alt'] ) . '" class="spf--alt"/>';
+			echo '<input type="hidden" name="' . esc_attr( $this->field_name( '[title]' ) ) . '" value="' . esc_attr( $this->value['title'] ) . '" class="spf--title"/>';
+			echo '<input type="hidden" name="' . esc_attr( $this->field_name( '[description]' ) ) . '" value="' . esc_attr( $this->value['description'] ) . '" class="spf--description"/>';
 
-			echo $this->field_after();
+			echo wp_kses_post( $this->field_after() );
 
 		}
 

@@ -11,18 +11,31 @@
 if ( ! class_exists( 'SP_PC_Field_notice' ) ) {
 	class SP_PC_Field_notice extends SP_PC_Fields {
 
-
+		/**
+		 * Constructor method.
+		 *
+		 * @param [type] $field
+		 * @param string $value
+		 * @param string $unique
+		 * @param string $where
+		 * @param string $parent
+		 */
 		public function __construct( $field, $value = '', $unique = '', $where = '', $parent = '' ) {
 
 			parent::__construct( $field, $value, $unique, $where, $parent );
 		}
 
+		/**
+		 * Render method.
+		 *
+		 * @return void
+		 */
 		public function render() {
-			echo $this->field_before();
+			echo wp_kses_post( $this->field_before() );
 			$style = ( ! empty( $this->field['style'] ) ) ? $this->field['style'] : 'normal';
 
-			echo ( ! empty( $this->field['content'] ) ) ? '<div class="spf-notice spf-notice-' . $style . '">' . $this->field['content'] . '</div>' : '';
-			echo $this->field_after();
+			echo ( ! empty( $this->field['content'] ) ) ? '<div class="spf-notice spf-notice-' . $style . '">' . wp_kses_post( $this->field['content'] ) . '</div>' : '';
+			echo wp_kses_post( $this->field_after() );
 		}
 
 	}

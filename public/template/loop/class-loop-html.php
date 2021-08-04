@@ -36,6 +36,7 @@ class SP_PC_HTML {
 	 *
 	 * @param array  $sorter post content option array.
 	 * @param string $layout layout preset.
+	 * @param array  $options The options array.
 	 * @return void
 	 */
 	public static function pcp_post_title( $sorter, $layout, $options ) {
@@ -45,11 +46,8 @@ class SP_PC_HTML {
 		$show_post_meta     = SP_PC_Functions::pcp_metabox_value( 'show_post_meta', $_meta_settings, true );
 		$pcp_page_link_type = SP_PC_Functions::pcp_metabox_value( 'pcp_page_link_type', $options );
 		$pcp_link_rel       = SP_PC_Functions::pcp_metabox_value( 'pcp_link_rel', $options );
-		$pcp_link_rel_text  = '';
-		if ( $pcp_link_rel ) {
-			$pcp_link_rel_text = "rel='nofollow'";
-		}
-		$pcp_link_target = SP_PC_Functions::pcp_metabox_value( 'pcp_link_target', $options );
+		$pcp_link_rel_text  = $pcp_link_rel ? 'rel="nofollow"' : '';
+		$pcp_link_target    = SP_PC_Functions::pcp_metabox_value( 'pcp_link_target', $options );
 		if ( is_array( $post_meta_fields ) && 'accordion_layout' !== $layout && $show_post_meta ) {
 			foreach ( $post_meta_fields as $each_meta ) {
 				if ( 'taxonomy' === $each_meta['select_post_meta'] ) {
@@ -59,8 +57,8 @@ class SP_PC_HTML {
 						$terms = get_the_term_list( get_the_ID(), $taxonomy, '', ' ' );
 						if ( $terms ) {
 							?>
-						<div class="pcp-category above_title <?php echo $taxonomy; ?>">
-							<?php echo $terms; ?>
+						<div class="pcp-category above_title <?php echo esc_attr( $taxonomy ); ?>">
+							<?php echo wp_kses_post( $terms ); ?>
 						</div>
 							<?php
 						};
@@ -94,9 +92,9 @@ class SP_PC_HTML {
 			?>
 			<<?php echo esc_attr( $post_title_tag ); ?> class="sp-pcp-title">
 				<?php if ( 'none' === $pcp_page_link_type ) { ?>
-					<?php echo sprintf( '<a %2$s>%1$s</a>', wp_kses( trim( $pcp_post_title ), $allowed_html_tags ), esc_attr( $pcp_link_rel_text ) ); ?>
+					<?php echo sprintf( '<a %2$s>%1$s</a>', wp_kses( trim( $pcp_post_title ), $allowed_html_tags ), wp_kses_post( $pcp_link_rel_text ) ); ?>
 			<?php } else { ?>
-					<?php echo sprintf( '<a href="%1$s" %3$s target="%4$s">%2$s</a>', esc_url( get_the_permalink() ), wp_kses( trim( $pcp_post_title ), $allowed_html_tags ), esc_attr( $pcp_link_rel_text ), esc_attr( $pcp_link_target ) ); ?>
+					<?php echo sprintf( '<a href="%1$s" %3$s target="%4$s">%2$s</a>', esc_url( get_the_permalink() ), wp_kses( trim( $pcp_post_title ), $allowed_html_tags ), wp_kses_post( $pcp_link_rel_text ), esc_attr( $pcp_link_target ) ); ?>
 			<?php } ?>
 				</<?php echo esc_attr( $post_title_tag ); ?>>
 				<?php
@@ -153,21 +151,18 @@ class SP_PC_HTML {
 		if ( ! $show_read_more || 'full_content' === $content_type ) {
 			return '';
 		}
-		// $read_more_type     = isset( $view_options['read_more_type'] ) ? $view_options['read_more_type'] : '';
+
 		$pcp_read_label     = isset( $view_options['pcp_read_label'] ) ? $view_options['pcp_read_label'] : '';
 		$pcp_page_link_type = SP_PC_Functions::pcp_metabox_value( 'pcp_page_link_type', $options );
 		$pcp_link_rel       = SP_PC_Functions::pcp_metabox_value( 'pcp_link_rel', $options );
-		$pcp_link_rel_text  = '';
-		if ( $pcp_link_rel ) {
-			$pcp_link_rel_text = "rel='nofollow'";
-		}
-		$readmore_target = SP_PC_Functions::pcp_metabox_value( 'pcp_link_target', $options );
+		$pcp_link_rel_text  = $pcp_link_rel ? 'rel="nofollow"' : '';
+		$readmore_target    = SP_PC_Functions::pcp_metabox_value( 'pcp_link_target', $options );
 		?>
 		<div class="sp-pcp-readmore">
 			<?php if ( 'none' === $pcp_page_link_type ) { ?>
-				<a class="pcp-readmore-link" target="<?php echo esc_attr( $readmore_target ); ?>" <?php echo esc_html( $pcp_link_rel_text ); ?>>
+				<a class="pcp-readmore-link" target="<?php echo esc_attr( $readmore_target ); ?>" <?php echo wp_kses_post( $pcp_link_rel_text ); ?>>
 			<?php } else { ?>
-				<a class="pcp-readmore-link" target="<?php echo esc_attr( $readmore_target ); ?>" href="<?php the_permalink(); ?>" <?php echo esc_html( $pcp_link_rel_text ); ?>>
+				<a class="pcp-readmore-link" target="<?php echo esc_attr( $readmore_target ); ?>" href="<?php the_permalink(); ?>" <?php echo wp_kses_post( $pcp_link_rel_text ); ?>>
 			<?php } ?>
 			<?php echo esc_html( $pcp_read_label ); ?> </a>
 		</div>
@@ -218,21 +213,21 @@ class SP_PC_HTML {
 	 * Post meta HTML
 	 *
 	 * @param array $sorter post content option array.
-	 * @param int   $visitor_count views count.
 	 * @return void
 	 */
 	public static function pcp_post_meta_html( $sorter ) {
 		$_meta_settings   = SP_PC_Functions::pcp_metabox_value( 'pcp_post_meta', $sorter );
 		$post_meta_fields = SP_PC_Functions::pcp_metabox_value( 'pcp_post_meta_group', $_meta_settings );
 		$show_post_meta   = SP_PC_Functions::pcp_metabox_value( 'show_post_meta', $_meta_settings, true );
-		$_meta_separator  = SP_PC_Functions::pcp_metabox_value( 'meta_separator', $_meta_settings );
+		$_meta_separator  = ' ';
+		// $_meta_separator  = SP_PC_Functions::pcp_metabox_value( 'meta_separator', $_meta_settings );
 		if ( $post_meta_fields && $show_post_meta ) {
 			?>
 		<div class="sp-pcp-post-meta">
 			<?php
-			echo apply_filters( 'pcp_post_meta_wrapper_start', '<ul>' );
+			echo wp_kses_post( apply_filters( 'pcp_post_meta_wrapper_start', '<ul>' ) );
 				SP_PC_Functions::pcp_get_post_meta( $post_meta_fields, $_meta_separator );
-			echo apply_filters( 'pcp_post_meta_wrapper_end', '</ul>' );
+			echo wp_kses_post( apply_filters( 'pcp_post_meta_wrapper_end', '</ul>' ) );
 			?>
 		</div>
 			<?php
@@ -246,6 +241,7 @@ class SP_PC_HTML {
 	 * @param string $layout Layout preset.
 	 * @param int    $scode_id The Shortcode ID.
 	 * @param object $post The Post object.
+	 * @param array  $options The options array.
 	 * @return void
 	 */
 	public static function pcp_post_content_with_thumb( $sorter, $layout, $scode_id, $post, $options ) {
@@ -275,6 +271,7 @@ class SP_PC_HTML {
 	 * @param array  $sorter post sorting option.
 	 * @param string $layout Layout preset.
 	 * @param object $post visitor number.
+	 * @param array  $options The options array.
 	 * @return void
 	 */
 	public static function pcp_post_content_without_thumb( $sorter, $layout, $post, $options ) {
@@ -298,13 +295,12 @@ class SP_PC_HTML {
 	/**
 	 * Pagination function
 	 *
-	 * @param array $loop Query array.
-	 * @param array $view_options shortcode options.
-	 * @param array $paged The pagination type.
-	 * @param array $on_screen screen type.
+	 * @param object $loop Query array.
+	 * @param array  $view_options shortcode options.
+	 * @param array  $paged The pagination type.
+	 * @param array  $on_screen screen type.
 	 */
 	public static function pcp_pagination_bar( $loop, $view_options, $paged = null, $on_screen = null ) {
-		// $view_options = get_post_meta( $upper_id, 'sp_pcp_view_options', true );
 		// $posts_found;
 		$posts_found   = $loop->found_posts;
 		$post_offset   = isset( $view_options['pcp_post_offset'] ) ? $view_options['pcp_post_offset'] : 0;
@@ -341,7 +337,7 @@ class SP_PC_HTML {
 						'next_text' => '<i class="fa fa-angle-right"></i>',
 					)
 				);
-				echo implode( $page_links );
+				echo wp_kses_post( implode( $page_links ) );
 		}
 	}
 }

@@ -9,8 +9,15 @@
  * @subpackage Smart_Post_Show/admin/views/notices
  * @author     ShapedPlugin<support@shapedplugin.com>
  */
+
+/**
+ * The admin review notice.
+ */
 class SPS_Review {
 
+	/**
+	 * Initialize the class and set its properties.
+	 */
 	public function __construct() {
 		add_action( 'admin_notices', array( $this, 'display_admin_notice' ) );
 		add_action( 'wp_ajax_smart-post-show-never-show-review-notice', array( $this, 'dismiss_review_notice' ) );
@@ -53,7 +60,7 @@ class SPS_Review {
 		?>
 		<div id="smart-post-show-review-notice" class="smart-post-show-review-notice">
 			<div class="sp-sps-plugin-icon">
-				<img src="<?php echo SP_PC_URL . 'admin/assets/img/images/sps-icon.svg'; ?>" alt="Smart Post Show">
+				<img src="<?php echo esc_url( SP_PC_URL . 'admin/assets/img/images/sps-icon.svg' ); ?>" alt="Smart Post Show">
 			</div>
 			<div class="sp-sps-notice-text">
 				<h3>Enjoying <strong>Smart Post Show</strong>?</h3>
@@ -87,7 +94,8 @@ class SPS_Review {
 
 					$.post( ajaxurl, {
 						action: 'smart-post-show-never-show-review-notice',
-						notice_dismissed_data : notice_dismissed_value
+						notice_dismissed_data : notice_dismissed_value,
+						nonce: '<?php echo esc_attr( wp_create_nonce( 'sps_review_notice' ) ); ?>'
 					});
 
 					$('#smart-post-show-review-notice.smart-post-show-review-notice').hide();
@@ -106,10 +114,17 @@ class SPS_Review {
 	 * @return void
 	 **/
 	public function dismiss_review_notice() {
+		$post_data = wp_unslash( $_POST );
+
+		if ( ! isset( $post_data['nonce'] ) || ! wp_verify_nonce( sanitize_key( $post_data['nonce'] ), 'sps_review_notice' ) ) {
+			return;
+		}
+
+		$review = get_option( 'smart_post_show_review_notice_dismiss' );
 		if ( ! $review ) {
 			$review = array();
 		}
-		switch ( $_POST['notice_dismissed_data'] ) {
+		switch ( isset( $post_data['notice_dismissed_data'] ) ? $post_data['notice_dismissed_data'] : '' ) {
 			case '1':
 				$review['time']      = time();
 				$review['dismissed'] = false;

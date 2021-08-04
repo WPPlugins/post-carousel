@@ -63,9 +63,9 @@ class SPS_Premium {
 	/**
 	 * Happy users.
 	 *
-	 * @param boolean $username
-	 * @param array   $args
-	 * @return void
+	 * @param boolean $username The user name.
+	 * @param array   $args The arguments.
+	 * @return mixed
 	 */
 	public function happy_users( $username = 'shapedplugin', $args = array() ) {
 		if ( $username ) {
@@ -97,9 +97,9 @@ class SPS_Premium {
 	 * Premium Page Callback
 	 */
 	public function premium_page_callback() {
-		wp_enqueue_style( 'sp-sps__admin-premium', SP_PC_URL . 'admin/assets/css/premium-page.min.css', array(), SP_PC_VERSION );
-		wp_enqueue_style( 'sp-sps__admin-premium-modal', SP_PC_URL . 'admin/assets/css/modal-video.min.css', array(), SP_PC_VERSION );
-		wp_enqueue_script( 'sp-sps__admin-premium', SP_PC_URL . 'admin/assets/js/jquery-modal-video.min.js', array( 'jquery' ), SP_PC_VERSION, true );
+		wp_enqueue_style( 'sp-sps__admin-premium', esc_url( SP_PC_URL . 'admin/assets/css/premium-page.min.css' ), array(), SP_PC_VERSION );
+		wp_enqueue_style( 'sp-sps__admin-premium-modal', esc_url( SP_PC_URL . 'admin/assets/css/modal-video.min.css' ), array(), SP_PC_VERSION );
+		wp_enqueue_script( 'sp-sps__admin-premium', esc_url( SP_PC_URL . 'admin/assets/js/jquery-modal-video.min.js' ), array( 'jquery' ), SP_PC_VERSION, true );
 		?>
 		<div class="sp-smart-post-premium-page">
 		<!-- Banner section start -->
@@ -108,11 +108,10 @@ class SPS_Premium {
 				<div class="row">
 					<div class="sp-sps__col-xl-6">
 						<div class="sp-sps__banner-content">
-							<h2 class="sp-sps__font-30 main-color sp-sps__font-weight-500"><?php _e( 'Upgrade To Smart Post Show Pro', 'smart-post-show' ); ?></h2>
-							<h4 class="sp-sps__mt-10 sp-sps__font-18 sp-sps__font-weight-500"><?php _e( 'The Best <strong>Post Grid and Filter</strong> Plugin For WordPress!', 'smart-post-show' ); ?> </h4>
-							<p class="sp-sps__mt-25 text-color-2 line-height-20 sp-sps__font-weight-400"><?php _e( ' Filter and display <strong>posts (any post type), pages, taxonomy, custom taxonomy, custom field,</strong> in beautiful layouts <strong>(carousel, grid, list, filter, timeline, zigzag, accordion, large with small)</strong> easily without coding!', 'smart-post-show' ); ?></p>
-							<p class="sp-sps__mt-20 text-color-2 sp-sps__line-height-20 sp-sps__font-weight-400"><?php _e( 'You can select one, multiple, or all types of post content <strong>(posts, pages, products, events, portfolios, services, properties, and any custom post types)</strong>. Seamlessly work with many WordPress plugins: custom post, custom field, membership, translation, & page builders and supports <strong>ACF, WooCommerce, EDD, CPT UI, The Events Calendar, Events Manager, Pods, Toolset, WPML, Polylang, Membership,</strong> and many more.', 'smart-post-show' ); ?></p>
-							
+							<h2 class="sp-sps__font-30 main-color sp-sps__font-weight-500"><?php esc_html_e( 'Upgrade To Smart Post Show Pro', 'smart-post-show' ); ?></h2>
+							<h4 class="sp-sps__mt-10 sp-sps__font-18 sp-sps__font-weight-500"><?php echo wp_kses_post( 'The Best <strong>Post Grid and Filter</strong> Plugin For WordPress!', 'smart-post-show' ); ?> </h4>
+							<p class="sp-sps__mt-25 text-color-2 line-height-20 sp-sps__font-weight-400"><?php echo wp_kses_post( ' Filter and display <strong>posts (any post type), pages, taxonomy, custom taxonomy, custom field,</strong> in beautiful layouts <strong>(carousel, grid, list, filter, timeline, zigzag, accordion, large with small)</strong> easily without coding!', 'smart-post-show' ); ?></p>
+							<p class="sp-sps__mt-20 text-color-2 sp-sps__line-height-20 sp-sps__font-weight-400"><?php echo wp_kses_post( 'You can select one, multiple, or all types of post content <strong>(posts, pages, products, events, portfolios, services, properties, and any custom post types)</strong>. Seamlessly work with many WordPress plugins: custom post, custom field, membership, translation, & page builders and supports <strong>ACF, WooCommerce, EDD, CPT UI, The Events Calendar, Events Manager, Pods, Toolset, WPML, Polylang, Membership,</strong> and many more.', 'smart-post-show' ); ?></p>
 						</div>
 						<div class="sp-sps__banner-button sp-sps__mt-40">
 							<a class="sp-sps__btn sp-sps__btn-sky" href="https://smartpostshow.com/?ref=1" target="_blank">Upgrade To Pro Now</a>
@@ -121,7 +120,7 @@ class SPS_Premium {
 					</div>
 					<div class="sp-sps__col-xl-6">
 						<div class="sp-sps__banner-img">
-							<img src="<?php echo SP_PC_URL . 'admin/assets/img/images/premium/sps-vect.svg'; ?>" alt="">
+							<img src="<?php echo esc_url( SP_PC_URL . 'admin/assets/img/images/premium/sps-vect.svg' ); ?>" alt="">
 						</div>
 					</div>
 				</div>
@@ -176,7 +175,7 @@ class SPS_Premium {
 					<h4 class="sp-sps__font-16 sp-sps__mt-10 sp-sps__font-weight-400">Learn why Smart Post Show Pro is the best WordPress Content display plugin.</h4>
 				</div>
 				<div class="video-area text-center">
-					<img src="<?php echo SP_PC_URL . 'admin/assets/img/images/premium/wpcp-vector-2.svg'; ?>" alt="">
+					<img src="<?php echo esc_url( SP_PC_URL . 'admin/assets/img/images/premium/wpcp-vector-2.svg' ); ?>" alt="">
 					<div class="video-button">
 						<a class="js-video-button" href="#" data-channel="youtube" data-video-url="//www.youtube.com/embed/R72bq4McAw0">
 							<span><i class="fa fa-play"></i></span>
@@ -198,7 +197,7 @@ class SPS_Premium {
 					<div class="feature-area">
 						<div class="feature-item mr-30">
 							<div class="feature-icon">
-								<img src="<?php echo SP_PC_URL . 'admin/assets/img/images/premium/layout.svg'; ?>" alt="">
+								<img src="<?php echo esc_url( SP_PC_URL . 'admin/assets/img/images/premium/layout.svg' ); ?>" alt="">
 							</div>
 							<div class="feature-content">
 								<h3 class="sp-sps__font-18 sp-sps__font-weight-600">8+ Smart Layout Presets</h3>
@@ -209,7 +208,7 @@ class SPS_Premium {
 						<div class="feature-item ml-30">
 							<div class="feature-icon">
 								<img src="
-								<?php echo SP_PC_URL . 'admin/assets/img/images/premium/advanced-filtering.svg'; ?>
+								<?php echo esc_url( SP_PC_URL . 'admin/assets/img/images/premium/advanced-filtering.svg' ); ?>
 								" alt="">
 							</div>
 							<div class="feature-content">
@@ -222,7 +221,7 @@ class SPS_Premium {
 					<div class="feature-item mr-30">
 							<div class="feature-icon">
 								<img src="
-								<?php echo SP_PC_URL . 'admin/assets/img/images/premium/Content.svg'; ?>
+								<?php echo esc_url( SP_PC_URL . 'admin/assets/img/images/premium/Content.svg' ); ?>
 								" alt="">
 							</div>
 							<div class="feature-content">
@@ -232,7 +231,7 @@ class SPS_Premium {
 						</div>
 						<div class="feature-item ml-30">
 							<div class="feature-icon">
-								<img src="<?php echo SP_PC_URL . 'admin/assets/img/images/premium/control.svg'; ?>" alt="">
+								<img src="<?php echo esc_url( SP_PC_URL . 'admin/assets/img/images/premium/control.svg' ); ?>" alt="">
 							</div>
 							<div class="feature-content">
 								<h3 class="sp-sps__font-18 sp-sps__font-weight-600">Control Which Content Fields To Show</h3>
@@ -243,7 +242,7 @@ class SPS_Premium {
 					<div class="feature-area">
 					<div class="feature-item mr-30">
 							<div class="feature-icon">
-								<img src="<?php echo SP_PC_URL . 'admin/assets/img/images/premium/orientation.svg'; ?>" alt="">
+								<img src="<?php echo esc_url( SP_PC_URL . 'admin/assets/img/images/premium/orientation.svg' ); ?>" alt="">
 							</div>
 							<div class="feature-content">
 								<h3 class="sp-sps__font-18 sp-sps__font-weight-600">6 Content Orientations with 8 Positions</h3>
@@ -252,7 +251,7 @@ class SPS_Premium {
 						</div>
 						<div class="feature-item ml-30">
 							<div class="feature-icon">
-								<img src="<?php echo SP_PC_URL . 'admin/assets/img/images/premium/Custom-Post-Type.svg'; ?>" alt="">
+								<img src="<?php echo esc_url( SP_PC_URL . 'admin/assets/img/images/premium/Custom-Post-Type.svg' ); ?>" alt="">
 							</div>
 							<div class="feature-content">
 								<h3 class="sp-sps__font-18 sp-sps__font-weight-600">Display Any Custom Post Type</h3>
@@ -263,7 +262,7 @@ class SPS_Premium {
 					<div class="feature-area">
 					<div class="feature-item mr-30">
 							<div class="feature-icon">
-								<img src="<?php echo SP_PC_URL . 'admin/assets/img/images/premium/Find.svg'; ?>" alt="">
+								<img src="<?php echo esc_url( SP_PC_URL . 'admin/assets/img/images/premium/Find.svg' ); ?>" alt="">
 							</div>
 							<div class="feature-content">
 								<h3 class="sp-sps__font-18 sp-sps__font-weight-600">Help Your Visitors To Find What They Want</h3>
@@ -272,7 +271,7 @@ class SPS_Premium {
 						</div>
 						<div class="feature-item ml-30">
 							<div class="feature-icon">
-								<img src="<?php echo SP_PC_URL . 'admin/assets/img/images/premium/ajax.svg'; ?>" alt="">
+								<img src="<?php echo esc_url( SP_PC_URL . 'admin/assets/img/images/premium/ajax.svg' ); ?>" alt="">
 							</div>
 							<div class="feature-content">
 								<h3 class="sp-sps__font-18 sp-sps__font-weight-600">4 Ajax-based Pagination Types</h3>
@@ -283,7 +282,7 @@ class SPS_Premium {
 					<div class="feature-area">
 					<div class="feature-item mr-30">
 							<div class="feature-icon">
-								<img src="<?php echo SP_PC_URL . 'admin/assets/img/images/premium/Detail.svg'; ?>" alt="">
+								<img src="<?php echo esc_url( SP_PC_URL . 'admin/assets/img/images/premium/Detail.svg' ); ?>" alt="">
 							</div>
 							<div class="feature-content">
 								<h3 class="sp-sps__font-18 sp-sps__font-weight-600">Detail Page Fields Control</h3>
@@ -292,7 +291,7 @@ class SPS_Premium {
 						</div>
 						<div class="feature-item ml-30">
 							<div class="feature-icon">
-								<img src="<?php echo SP_PC_URL . 'admin/assets/img/images/premium/design.svg'; ?>" alt="">
+								<img src="<?php echo esc_url( SP_PC_URL . 'admin/assets/img/images/premium/design.svg' ); ?>" alt="">
 							</div>
 							<div class="feature-content">
 								<h3 class="sp-sps__font-18 sp-sps__font-weight-600">Design Beyond Limit Without Writing CSS</h3>
@@ -304,7 +303,7 @@ class SPS_Premium {
 					<div class="feature-area">
 						<div class="feature-item mr-30">
 							<div class="feature-icon">
-								<img src="<?php echo SP_PC_URL . 'admin/assets/img/images/premium/page-bilder.svg'; ?>" alt="">
+								<img src="<?php echo esc_url( SP_PC_URL . 'admin/assets/img/images/premium/page-bilder.svg' ); ?>" alt="">
 							</div>
 							<div class="feature-content">
 								<h3 class="sp-sps__font-18 sp-sps__font-weight-600">Page Builders & Countless Theme Compatibility</h3>
@@ -313,7 +312,7 @@ class SPS_Premium {
 						</div>
 						<div class="feature-item ml-30">
 							<div class="feature-icon">
-								<img src="<?php echo SP_PC_URL . 'admin/assets/img/images/premium/Plugins.svg'; ?>" alt="">
+								<img src="<?php echo esc_url( SP_PC_URL . 'admin/assets/img/images/premium/Plugins.svg' ); ?>" alt="">
 							</div>
 							<div class="feature-content">
 								<h3 class="sp-sps__font-18 sp-sps__font-weight-600">Seamlessly Work With Many WordPress Plugins</h3>
@@ -324,7 +323,7 @@ class SPS_Premium {
 					<div class="feature-area">
 						<div class="feature-item mr-30">
 							<div class="feature-icon">
-								<img src="<?php echo SP_PC_URL . 'admin/assets/img/images/premium/Translation-RTL-Ready.svg'; ?>" alt="">
+								<img src="<?php echo esc_url( SP_PC_URL . 'admin/assets/img/images/premium/Translation-RTL-Ready.svg' ); ?>" alt="">
 							</div>
 							<div class="feature-content">
 								<h3 class="sp-sps__font-18 sp-sps__font-weight-600">Multisite, Multilingual, RTL, Accessibility Ready</h3>
@@ -333,7 +332,7 @@ class SPS_Premium {
 						</div>
 						<div class="feature-item ml-30">
 							<div class="feature-icon">
-								<img src="<?php echo SP_PC_URL . 'admin/assets/img/images/premium/support.svg'; ?>" alt="">
+								<img src="<?php echo esc_url( SP_PC_URL . 'admin/assets/img/images/premium/support.svg' ); ?>" alt="">
 							</div>
 							<div class="feature-content">
 								<h3 class="sp-sps__font-18 sp-sps__font-weight-600">Top-notch Support and Frequently Updates</h3>
@@ -360,7 +359,7 @@ class SPS_Premium {
 							}
 							echo esc_attr( $install + '15000' ) . '+';
 							?>
-							 Happy Users in 160+ Countries </h2>
+							Happy Users in 160+ Countries </h2>
 							<p class="sp-sps__font-16 sp-sps__mt-25 sp-sps__line-height-22">98% of customers are happy with <b>ShapedPlugin's</b> products and support. <br>
 								So it’s a great time to join them.</p>
 							<a class="sp-sps__btn sp-sps__btn-buy sp-sps__mt-40" href="https://smartpostshow.com/?ref=1" target="_blank">Get Started for $39 Today!</a>
@@ -383,7 +382,7 @@ class SPS_Premium {
 						</div>
 						<div class="testimonial-info">
 							<div class="img">
-								<img src="<?php echo SP_PC_URL . 'admin/assets/img/images/rainer-ott-min.jpeg'; ?>" alt="">
+								<img src="<?php echo esc_url( SP_PC_URL . 'admin/assets/img/images/rainer-ott-min.jpeg' ); ?>" alt="">
 							</div>
 							<div class="info">
 								<h3>Rainer Ott</h3>
@@ -401,7 +400,7 @@ class SPS_Premium {
 						</div>
 						<div class="testimonial-info">
 							<div class="img">
-								<img src="<?php echo SP_PC_URL . 'admin/assets/img/images/kato-von-essen-min.jpeg'; ?>" alt="">
+								<img src="<?php echo esc_url( SP_PC_URL . 'admin/assets/img/images/kato-von-essen-min.jpeg' ); ?>" alt="">
 							</div>
 							<div class="info">
 								<h3>Kato von Essen</h3>

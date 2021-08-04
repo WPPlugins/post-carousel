@@ -53,7 +53,7 @@ if ( ! class_exists( 'SP_PC_Abstract' ) ) {
 			$this->output_css = apply_filters( "SP_PC_{$this->unique}_output_css", $this->output_css, $this );
 
 			if ( ! empty( $this->output_css ) ) {
-				echo '<style type="text/css">' . $this->output_css . '</style>';
+				echo '<style type="text/css">' . esc_html( $this->output_css ) . '</style>';
 			}
 
 		}

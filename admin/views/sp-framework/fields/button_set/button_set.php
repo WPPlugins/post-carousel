@@ -29,11 +29,11 @@ if ( ! class_exists( 'SP_PC_Field_button_set' ) ) {
 
 			$value = ( is_array( $this->value ) ) ? $this->value : array_filter( (array) $this->value );
 
-			echo $this->field_before();
+			echo wp_kses_post( $this->field_before() );
 
 			if ( ! empty( $args['options'] ) ) {
 
-				echo '<div class="spf-siblings spf--button-group" data-multiple="' . $args['multiple'] . '">';
+				echo '<div class="spf-siblings spf--button-group" data-multiple="' . esc_attr( $args['multiple'] ) . '">';
 
 				foreach ( $args['options'] as $key => $option ) {
 
@@ -43,12 +43,12 @@ if ( ! class_exists( 'SP_PC_Field_button_set' ) ) {
 					$checked            = ( in_array( $key, $value ) ) ? ' checked' : '';
 					$checked            = ( in_array( $key, $value ) || ( empty( $value ) && empty( $key ) ) ) ? ' checked' : '';
 					$pcp_pro_only_class = isset( $option['pro_only'] ) ? ' pcp-pro-only' : '';
-					echo '<div class="spf--sibling spf--button' . $active . $pcp_pro_only_class . '">';
-					echo '<input type="' . $type . '" name="' . $this->field_name( $extra ) . '" value="' . $key . '"' . $this->field_attributes() . $checked . '/>';
+					echo '<div class="spf--sibling spf--button' . esc_attr( $active ) . esc_attr( $pcp_pro_only_class ) . '">';
+					echo '<input type="' . esc_attr( $type ) . '" name="' . esc_attr( $this->field_name( $extra ) ) . '" value="' . esc_attr( $key ) . '"' . wp_kses_post( $this->field_attributes() ) . esc_attr( $checked ) . '/>';
 					if ( isset( $option['text'] ) && ! empty( $option['text'] ) ) {
-						echo $option['text'];
+						echo esc_html( $option['text'] );
 					} else {
-						echo $option;
+						echo wp_kses_post( $option );
 					}
 
 					echo '</div>';
@@ -58,7 +58,7 @@ if ( ! class_exists( 'SP_PC_Field_button_set' ) ) {
 				echo '</div>';
 
 			}
-			echo $this->field_after();
+			echo wp_kses_post( $this->field_after() );
 			echo '<div class="clear"></div>';
 
 		}

@@ -56,7 +56,7 @@ if ( ! class_exists( 'SP_PC_Field_background_adv' ) ) {
 
 			$this->value = wp_parse_args( $this->value, $default_value );
 
-			echo $this->field_before();
+			echo wp_kses_post( $this->field_before() );
 
 			echo '<div class="spf--blocks">';
 			//
@@ -350,18 +350,23 @@ if ( ! class_exists( 'SP_PC_Field_background_adv' ) ) {
 
 			//
 			// Preview.
-			$always_preview = ( $args['preview'] !== 'always' ) ? ' hidden' : '';
+			$always_preview = ( 'always' !== $args['preview'] ) ? ' hidden' : '';
 
 			if ( ! empty( $args['preview'] ) ) {
-				echo '<div class="spf--block spf--block-preview' . $always_preview . '">';
-				echo '<div class="spf--preview">' . $args['preview_text'] . '</div>';
+				echo '<div class="spf--block spf--block-preview' . esc_attr( $always_preview ) . '">';
+				echo '<div class="spf--preview">' . esc_html( $args['preview_text'] ) . '</div>';
 				echo '</div>';
 			}
 			echo '<div class="clear"></div>';
-			echo $this->field_after();
+			echo wp_kses_post( $this->field_after() );
 
 		}
 
+		/**
+		 * The field output.
+		 *
+		 * @return mixedx
+		 */
 		public function output() {
 
 			$output    = '';

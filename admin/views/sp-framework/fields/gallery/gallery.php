@@ -41,8 +41,8 @@ if ( ! class_exists( 'SP_PC_Field_gallery' ) ) {
 
 			$hidden = ( empty( $this->value ) ) ? ' hidden' : '';
 
-			echo $this->field_before();
-			echo '<a href="#" class="button button-primary spf-button"><i class="fa fa-plus-circle"></i>' . $args['add_title'] . '</a>';
+			echo wp_kses_post( $this->field_before() );
+			echo '<a href="#" class="button button-primary spf-button"><i class="fa fa-plus-circle"></i>' . esc_html( $args['add_title'] ) . '</a>';
 			echo '<ul class="sp-gallery-images">';
 			if ( ! empty( $this->value ) ) {
 
@@ -50,19 +50,17 @@ if ( ! class_exists( 'SP_PC_Field_gallery' ) ) {
 
 				foreach ( $values as $id ) {
 					$attachment = wp_get_attachment_image_src( $id, 'thumbnail' );
-					echo '<li><img src="' . $attachment[0] . '"/></li>';
+					echo '<li><img src="' . esc_url( $attachment[0] ) . '"/></li>';
 				}
 			}
 
 			echo '</ul>';
 
-			// echo '<a href="#" class="button spf-edit-gallery' . $hidden . '"><i class="fa fa-pencil-square-o"></i>' . $args['edit_title'] . '</a>';
-			// echo '<a href="#" class="button spf-warning-primary spf-clear-gallery' . $hidden . '"><i class="fa fa-trash"></i>' . $args['clear_title'] . '</a>';
-			echo '<ul><li><a href="#" class="button spf-edit-gallery' . $hidden . '"><i class="fa fa-pencil-square-o"></i>' . $args['edit_title'] . '</a></li></ul>';
-			echo '<ul><li><a href="#" class="button spf-warning-primary spf-clear-gallery' . $hidden . '"><i class="fa fa-trash"></i>' . $args['clear_title'] . '</a></li></ul>';
-			echo '<input type="text" name="' . $this->field_name() . '" value="' . $this->value . '"' . $this->field_attributes() . '/></span>';
+			echo '<ul><li><a href="#" class="button spf-edit-gallery' . esc_attr( $hidden ) . '"><i class="fa fa-pencil-square-o"></i>' . esc_html( $args['edit_title'] ) . '</a></li></ul>';
+			echo '<ul><li><a href="#" class="button spf-warning-primary spf-clear-gallery' . esc_attr( $hidden ) . '"><i class="fa fa-trash"></i>' . esc_html( $args['clear_title'] ) . '</a></li></ul>';
+			echo '<input type="text" name="' . esc_attr( $this->field_name() ) . '" value="' . esc_attr( $this->value ) . '"' . wp_kses_post( $this->field_attributes() ) . '/></span>';
 
-			echo $this->field_after();
+			echo wp_kses_post( $this->field_after() );
 
 		}
 

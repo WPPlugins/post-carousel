@@ -12,15 +12,28 @@
 if ( ! class_exists( 'SP_PC_Field_sortable' ) ) {
 	class SP_PC_Field_sortable extends SP_PC_Fields {
 
-
+		/**
+		 * The constructor.
+		 *
+		 * @param [type] $field
+		 * @param string $value
+		 * @param string $unique
+		 * @param string $where
+		 * @param string $parent
+		 */
 		public function __construct( $field, $value = '', $unique = '', $where = '', $parent = '' ) {
 
 			parent::__construct( $field, $value, $unique, $where, $parent );
 		}
 
+		/**
+		 * Render method.
+		 *
+		 * @return void
+		 */
 		public function render() {
 
-			echo $this->field_before();
+			echo wp_kses_post( $this->field_before() );
 
 			echo '<div class="spf--sortable">';
 
@@ -67,10 +80,15 @@ if ( ! class_exists( 'SP_PC_Field_sortable' ) ) {
 
 			echo '</div>';
 
-			echo $this->field_after();
+			echo wp_kses_post( $this->field_after() );
 
 		}
 
+		/**
+		 * Enqueue UI Sortable.
+		 *
+		 * @return void
+		 */
 		public function enqueue() {
 
 			if ( ! wp_script_is( 'jquery-ui-sortable' ) ) {

@@ -11,14 +11,54 @@
 if ( ! class_exists( 'SP_PC' ) ) {
 	class SP_PC {
 
-		// constants.
+		/**
+		 * Constants.
+		 *
+		 * @var string
+		 */
 		public static $version = '2.0.6';
+
+		/**
+		 * Premium or not.
+		 *
+		 * @var boolean
+		 */
 		public static $premium = true;
-		public static $dir     = null;
-		public static $url     = null;
-		public static $inited  = array();
-		public static $fields  = array();
-		public static $args    = array(
+
+		/**
+		 * Directory.
+		 *
+		 * @var string
+		 */
+		public static $dir = null;
+
+		/**
+		 * URL
+		 *
+		 * @var string
+		 */
+		public static $url = null;
+
+		/**
+		 * Initiated.
+		 *
+		 * @var array
+		 */
+		public static $inited = array();
+
+		/**
+		 * The fields array.
+		 *
+		 * @var array
+		 */
+		public static $fields = array();
+
+		/**
+		 * The arguments.
+		 *
+		 * @var array
+		 */
+		public static $args = array(
 			'options'           => array(),
 			'customize_options' => array(),
 			'metaboxes'         => array(),
@@ -27,10 +67,18 @@ if ( ! class_exists( 'SP_PC' ) ) {
 			'widgets'           => array(),
 		);
 
-		// shortcode instances.
+		/**
+		 * Shortcode instances.
+		 *
+		 * @var array
+		 */
 		public static $shortcode_instances = array();
 
-		// init.
+		/**
+		 * Init.
+		 *
+		 * @return void
+		 */
 		public static function init() {
 
 			// init action.
@@ -49,7 +97,11 @@ if ( ! class_exists( 'SP_PC' ) ) {
 
 		}
 
-		// setup.
+		/**
+		 * Setup.
+		 *
+		 * @return void
+		 */
 		public static function setup() {
 
 			// setup options.
@@ -87,7 +139,7 @@ if ( ! class_exists( 'SP_PC' ) ) {
 				}
 			}
 
-			// create widgets
+			// create widgets.
 			if ( ! empty( self::$args['widgets'] ) && class_exists( 'WP_Widget_Factory' ) ) {
 
 				$wp_widget_factory = new WP_Widget_Factory();
@@ -104,29 +156,57 @@ if ( ! class_exists( 'SP_PC' ) ) {
 
 		}
 
-		// create options.
+		/**
+		 * Create options.
+		 *
+		 * @param string $id The option ID.
+		 * @param array  $args The arguments array.
+		 * @return void
+		 */
 		public static function createOptions( $id, $args = array() ) {
 			self::$args['options'][ $id ] = $args;
 		}
 
-		// create metabox options.
+		/**
+		 * Create metabox options.
+		 *
+		 * @param string $id The option ID.
+		 * @param array  $args The arguments array.
+		 * @return void
+		 */
 		public static function createMetabox( $id, $args = array() ) {
 			self::$args['metaboxes'][ $id ] = $args;
 		}
 
-		// create widget.
+		/**
+		 * Create widget.
+		 *
+		 * @param string $id The option ID.
+		 * @param array  $args The arguments array.
+		 * @return void
+		 */
 		public static function createWidget( $id, $args = array() ) {
 			self::$args['widgets'][ $id ] = $args;
 			self::set_used_fields( $args );
 		}
 
-		// create section.
+		/**
+		 * Create sections.
+		 *
+		 * @param string $id The option ID.
+		 * @param array  $sections The sections array.
+		 * @return void
+		 */
 		public static function createSection( $id, $sections ) {
 			self::$args['sections'][ $id ][] = $sections;
 			self::set_used_fields( $sections );
 		}
 
-		// constants.
+		/**
+		 * Constants.
+		 *
+		 * @return void
+		 */
 		public static function constants() {
 
 			// we need this path-finder code for set URL of framework.
@@ -145,6 +225,14 @@ if ( ! class_exists( 'SP_PC' ) ) {
 
 		}
 
+		/**
+		 * Include plugin files.
+		 *
+		 * @param string  $file Plugin files.
+		 * @param boolean $load Load files.
+		 *
+		 * @return mixed
+		 */
 		public static function include_plugin_file( $file, $load = true ) {
 
 			$path     = '';
@@ -182,21 +270,35 @@ if ( ! class_exists( 'SP_PC' ) ) {
 
 		}
 
+		/**
+		 * Is plugin active.
+		 *
+		 * @param string $file The plugin file.
+		 * @return boolean
+		 */
 		public static function is_active_plugin( $file = '' ) {
 			return in_array( $file, (array) get_option( 'active_plugins', array() ) );
 		}
 
-		// Sanitize dirname.
+		/**
+		 * Sanitize dirname.
+		 *
+		 * @param string $dirname The directory name.
+		 * @return string
+		 */
 		public static function sanitize_dirname( $dirname ) {
 			return preg_replace( '/[^A-Za-z]/', '', $dirname );
 		}
 
-		// General includes.
+		/**
+		 * General includes.
+		 *
+		 * @return void
+		 */
 		public static function includes() {
 
 			// includes helpers.
 			self::include_plugin_file( 'functions/actions.php' );
-			self::include_plugin_file( 'functions/deprecated.php' );
 			self::include_plugin_file( 'functions/helpers.php' );
 			self::include_plugin_file( 'functions/sanitize.php' );
 			self::include_plugin_file( 'functions/validate.php' );
@@ -208,7 +310,6 @@ if ( ! class_exists( 'SP_PC' ) ) {
 
 			// includes premium version classes.
 			if ( self::$premium ) {
-				//self::include_plugin_file( 'classes/customize-options.class.php' );
 				self::include_plugin_file( 'classes/metabox.class.php' );
 
 				self::include_plugin_file( 'classes/widgets.class.php' );
@@ -260,8 +361,11 @@ if ( ! class_exists( 'SP_PC' ) ) {
 
 		}
 
-		//
-		// Enqueue admin and fields styles and scripts.
+		/**
+		 * Enqueue admin and fields styles and scripts.
+		 *
+		 * @return void
+		 */
 		public static function add_admin_enqueue_scripts() {
 			$current_screen        = get_current_screen();
 			$the_current_post_type = $current_screen->post_type;
@@ -327,8 +431,16 @@ if ( ! class_exists( 'SP_PC' ) ) {
 
 		}
 
-		//
-		// Add a new framework field.
+		/**
+		 * Add a new framework field.
+		 *
+		 * @param array  $field The fields array.
+		 * @param string $value The field value.
+		 * @param string $unique The unique string.
+		 * @param string $where The position to show the fields.
+		 * @param string $parent If the fields has parent.
+		 * @return void
+		 */
 		public static function field( $field = array(), $value = '', $unique = '', $where = '', $parent = '' ) {
 
 			// Check for unallow fields.
@@ -380,11 +492,11 @@ if ( ! class_exists( 'SP_PC' ) ) {
 
 			if ( ! empty( $field_type ) ) {
 
-				echo '<div class="spf-field spf-field-' . $field_type . $is_pseudo . $class . $hidden . '"' . $depend . '>';
+				echo '<div class="spf-field spf-field-' . esc_attr( $field_type ) . esc_attr( $is_pseudo ) . esc_attr( $class ) . esc_attr( $hidden ) . '"' . wp_kses_post( $depend ) . '>';
 
 				if ( ! empty( $field['title'] ) ) {
 					$subtitle = ( ! empty( $field['subtitle'] ) ) ? '<p class="spf-text-subtitle">' . $field['subtitle'] . '</p>' : '';
-					echo '<div class="spf-title"><h4>' . $field['title'] . '</h4>' . $subtitle . '</div>';
+					echo '<div class="spf-title"><h4>' . esc_html( $field['title'] ) . '</h4>' . wp_kses_post( $subtitle ) . '</div>';
 				}
 
 				echo ( ! empty( $field['title'] ) ) ? '<div class="spf-fieldset">' : '';

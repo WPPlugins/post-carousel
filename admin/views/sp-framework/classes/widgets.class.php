@@ -30,12 +30,12 @@ if ( ! class_exists( 'SP_PC_Widget' ) ) {
 			$this->unique = $key;
 			$this->args   = apply_filters( "spf_{$this->unique}_args", wp_parse_args( $params, $this->args ), $this );
 
-			// Set control options
+			// Set control options.
 			if ( ! empty( $this->args['width'] ) ) {
 				$control_ops['width'] = $this->args['width'];
 			}
 
-			// Set widget options
+			// Set widget options.
 			if ( ! empty( $this->args['description'] ) ) {
 				$widget_ops['description'] = $this->args['description'];
 			}
@@ -44,7 +44,7 @@ if ( ! class_exists( 'SP_PC_Widget' ) ) {
 				$widget_ops['classname'] = $this->args['classname'];
 			}
 
-			// Set filters
+			// Set filters.
 			$widget_ops  = apply_filters( "spf_{$this->unique}_widget_ops", $widget_ops, $this );
 			$control_ops = apply_filters( "spf_{$this->unique}_control_ops", $control_ops, $this );
 
@@ -95,8 +95,8 @@ if ( ! class_exists( 'SP_PC_Widget' ) ) {
 
 			if ( ! empty( $this->args['fields'] ) ) {
 
-				$class = ( $this->args['class'] ) ? ' '. $this->args['class'] : '';
-				echo '<div class="spf spf-widgets spf-fields'. $class .'">';
+				$class = ( $this->args['class'] ) ? ' ' . $this->args['class'] : '';
+				echo '<div class="spf spf-widgets spf-fields' . esc_attr( $class ) . '">';
 
 				foreach ( $this->args['fields'] as $field ) {
 
@@ -108,7 +108,7 @@ if ( ! class_exists( 'SP_PC_Widget' ) ) {
 						$field_value  = $this->get_default( $field, $instance );
 						$field_unique = 'widget-' . $this->unique . '[' . $this->number . ']';
 
-						if ( $field['id'] === 'title' ) {
+						if ( 'title' === $field['id'] ) {
 							$field['attributes']['id'] = 'widget-' . $this->unique . '-' . $this->number . '-title';
 						}
 					}

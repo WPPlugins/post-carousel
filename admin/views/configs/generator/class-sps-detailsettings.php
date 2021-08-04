@@ -58,7 +58,7 @@ class SPS_DetailSettings {
 						'id'      => 'pcp_link_rel',
 						'type'    => 'checkbox',
 						'title'   => __( 'Add rel="nofollow" to item links', 'smart-post-show' ),
-						'default' => 'false',
+						'default' => false,
 					),
 					array(
 						'type'    => 'notice',

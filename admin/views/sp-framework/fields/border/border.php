@@ -14,6 +14,11 @@ if ( ! class_exists( 'SP_PC_Field_border' ) ) {
 			parent::__construct( $field, $value, $unique, $where, $parent );
 		}
 
+		/**
+		 * Render method.
+		 *
+		 * @return void
+		 */
 		public function render() {
 
 			$args = wp_parse_args(
@@ -68,7 +73,7 @@ if ( ! class_exists( 'SP_PC_Field_border' ) ) {
 
 			$value = wp_parse_args( $this->value, $default_value );
 
-			echo $this->field_before();
+			echo wp_kses_post( $this->field_before() );
 
 			echo '<div class="spf--inputs">';
 			$min = ( isset( $args['min'] ) ) ? ' min="' . $args['min'] . '"' : '';
@@ -78,9 +83,9 @@ if ( ! class_exists( 'SP_PC_Field_border' ) ) {
 				$placeholder = ( ! empty( $args['all_placeholder'] ) ) ? ' placeholder="' . $args['all_placeholder'] . '"' : '';
 
 				echo '<div class="spf--input">';
-				echo ( ! empty( $args['all_icon'] ) ) ? '<span class="spf--label spf--icon">' . $args['all_icon'] . '</span>' : '';
-				echo '<input type="number" name="' . $this->field_name( '[all]' ) . '" value="' . $value['all'] . '"' . $placeholder . $min . ' class="spf-input-number spf--is-unit" />';
-				echo ( ! empty( $args['unit'] ) ) ? '<span class="spf--label spf--unit">' . $args['unit'] . '</span>' : '';
+				echo ( ! empty( $args['all_icon'] ) ) ? '<span class="spf--label spf--icon">' . wp_kses_post( $args['all_icon'] ) . '</span>' : '';
+				echo '<input type="number" name="' . esc_attr( $this->field_name( '[all]' ) ) . '" value="' . esc_attr( $value['all'] ) . '"' . wp_kses_post( $placeholder ) . wp_kses_post( $min ) . ' class="spf-input-number spf--is-unit" />';
+				echo ( ! empty( $args['unit'] ) ) ? '<span class="spf--label spf--unit">' . esc_html( $args['unit'] ) . '</span>' : '';
 				echo '</div>';
 
 			} else {
@@ -93,16 +98,16 @@ if ( ! class_exists( 'SP_PC_Field_border' ) ) {
 					}
 				}
 
-				$properties = ( $properties === array( 'right', 'left' ) ) ? array_reverse( $properties ) : $properties;
+				$properties = ( array( 'right', 'left' ) === $properties ) ? array_reverse( $properties ) : $properties;
 
 				foreach ( $properties as $property ) {
 
 					$placeholder = ( ! empty( $args[ $property . '_placeholder' ] ) ) ? ' placeholder="' . $args[ $property . '_placeholder' ] . '"' : '';
 
 					echo '<div class="spf--input">';
-					echo ( ! empty( $args[ $property . '_icon' ] ) ) ? '<span class="spf--label spf--icon">' . $args[ $property . '_icon' ] . '</span>' : '';
-					echo '<input type="number" name="' . $this->field_name( '[' . $property . ']' ) . '" value="' . $value[ $property ] . '"' . $placeholder . $min . ' class="spf-input-number spf--is-unit" />';
-					echo ( ! empty( $args['unit'] ) ) ? '<span class="spf--label spf--unit">' . $args['unit'] . '</span>' : '';
+					echo ( ! empty( $args[ $property . '_icon' ] ) ) ? '<span class="spf--label spf--icon">' . wp_kses_post( $args[ $property . '_icon' ] ) . '</span>' : '';
+					echo '<input type="number" name="' . esc_attr( $this->field_name( '[' . $property . ']' ) ) . '" value="' . esc_attr( $value[ $property ] ) . '"' . wp_kses_post( $placeholder . $min ) . ' class="spf-input-number spf--is-unit" />';
+					echo ( ! empty( $args['unit'] ) ) ? '<span class="spf--label spf--unit">' . esc_html( $args['unit'] ) . '</span>' : '';
 					echo '</div>';
 
 				}
@@ -110,10 +115,10 @@ if ( ! class_exists( 'SP_PC_Field_border' ) ) {
 
 			if ( ! empty( $args['style'] ) ) {
 				echo '<div class="spf--input">';
-				echo '<select name="' . $this->field_name( '[style]' ) . '">';
+				echo '<select name="' . esc_attr( $this->field_name( '[style]' ) ) . '">';
 				foreach ( $border_props as $border_prop_key => $border_prop_value ) {
 					$selected = ( $value['style'] === $border_prop_key ) ? ' selected' : '';
-					echo '<option value="' . $border_prop_key . '"' . $selected . '>' . $border_prop_value . '</option>';
+					echo '<option value="' . esc_attr( $border_prop_key ) . '"' . esc_attr( $selected ) . '>' . esc_html( $border_prop_value ) . '</option>';
 				}
 				echo '</select>';
 				echo '</div>';
@@ -123,17 +128,22 @@ if ( ! class_exists( 'SP_PC_Field_border' ) ) {
 				$default_color_attr = ( ! empty( $default_value['color'] ) ) ? ' data-default-color="' . $default_value['color'] . '"' : '';
 				echo '<div class="spf--color">';
 				echo '<div class="spf-field-color">';
-				echo '<input type="text" name="' . $this->field_name( '[color]' ) . '" value="' . $value['color'] . '" class="spf-color"' . $default_color_attr . ' />';
+				echo '<input type="text" name="' . esc_attr( $this->field_name( '[color]' ) ) . '" value="' . esc_attr( $value['color'] ) . '" class="spf-color"' . wp_kses_post( $default_color_attr ) . ' />';
 				echo '</div>';
 				echo '</div>';
 			}
 
 			echo '<div class="clear"></div>';
 
-			echo $this->field_after();
+			echo wp_kses_post( $this->field_after() );
 
 		}
 
+		/**
+		 * Output method.
+		 *
+		 * @return mixed
+		 */
 		public function output() {
 
 			$output    = '';
@@ -141,32 +151,32 @@ if ( ! class_exists( 'SP_PC_Field_border' ) ) {
 			$important = ( ! empty( $this->field['output_important'] ) ) ? '!important' : '';
 			$element   = ( is_array( $this->field['output'] ) ) ? join( ',', $this->field['output'] ) : $this->field['output'];
 
-			// properties
-			$top    = ( isset( $this->value['top'] ) && $this->value['top'] !== '' ) ? $this->value['top'] : '';
-			$right  = ( isset( $this->value['right'] ) && $this->value['right'] !== '' ) ? $this->value['right'] : '';
-			$bottom = ( isset( $this->value['bottom'] ) && $this->value['bottom'] !== '' ) ? $this->value['bottom'] : '';
-			$left   = ( isset( $this->value['left'] ) && $this->value['left'] !== '' ) ? $this->value['left'] : '';
-			$style  = ( isset( $this->value['style'] ) && $this->value['style'] !== '' ) ? $this->value['style'] : '';
-			$color  = ( isset( $this->value['color'] ) && $this->value['color'] !== '' ) ? $this->value['color'] : '';
-			$all    = ( isset( $this->value['all'] ) && $this->value['all'] !== '' ) ? $this->value['all'] : '';
+			// properties.
+			$top    = ( isset( $this->value['top'] ) && $this->value['top'] ) ? $this->value['top'] : '';
+			$right  = ( isset( $this->value['right'] ) && $this->value['right'] ) ? $this->value['right'] : '';
+			$bottom = ( isset( $this->value['bottom'] ) && $this->value['bottom'] ) ? $this->value['bottom'] : '';
+			$left   = ( isset( $this->value['left'] ) && $this->value['left'] ) ? $this->value['left'] : '';
+			$style  = ( isset( $this->value['style'] ) && $this->value['style'] ) ? $this->value['style'] : '';
+			$color  = ( isset( $this->value['color'] ) && $this->value['color'] ) ? $this->value['color'] : '';
+			$all    = ( isset( $this->value['all'] ) && $this->value['all'] ) ? $this->value['all'] : '';
 
-			if ( ! empty( $this->field['all'] ) && ( $all !== '' || $color !== '' ) ) {
+			if ( ! empty( $this->field['all'] ) && ( $all || $color ) ) {
 
 				$output  = $element . '{';
-				$output .= ( $all !== '' ) ? 'border-width:' . $all . $unit . $important . ';' : '';
-				$output .= ( $color !== '' ) ? 'border-color:' . $color . $important . ';' : '';
-				$output .= ( $style !== '' ) ? 'border-style:' . $style . $important . ';' : '';
+				$output .= ( '' !== $all ) ? 'border-width:' . $all . $unit . $important . ';' : '';
+				$output .= ( '' !== $color ) ? 'border-color:' . $color . $important . ';' : '';
+				$output .= ( '' !== $style ) ? 'border-style:' . $style . $important . ';' : '';
 				$output .= '}';
 
-			} elseif ( $top !== '' || $right !== '' || $bottom !== '' || $left !== '' || $color !== '' ) {
+			} elseif ( '' !== $top || '' !== $right || '' !== $bottom || '' !== $left || '' !== $color ) {
 
 				$output  = $element . '{';
-				$output .= ( $top !== '' ) ? 'border-top-width:' . $top . $unit . $important . ';' : '';
-				$output .= ( $right !== '' ) ? 'border-right-width:' . $right . $unit . $important . ';' : '';
-				$output .= ( $bottom !== '' ) ? 'border-bottom-width:' . $bottom . $unit . $important . ';' : '';
-				$output .= ( $left !== '' ) ? 'border-left-width:' . $left . $unit . $important . ';' : '';
-				$output .= ( $color !== '' ) ? 'border-color:' . $color . $important . ';' : '';
-				$output .= ( $style !== '' ) ? 'border-style:' . $style . $important . ';' : '';
+				$output .= ( '' !== $top ) ? 'border-top-width:' . $top . $unit . $important . ';' : '';
+				$output .= ( '' !== $right ) ? 'border-right-width:' . $right . $unit . $important . ';' : '';
+				$output .= ( '' !== $bottom ) ? 'border-bottom-width:' . $bottom . $unit . $important . ';' : '';
+				$output .= ( '' !== $left ) ? 'border-left-width:' . $left . $unit . $important . ';' : '';
+				$output .= ( '' !== $color ) ? 'border-color:' . $color . $important . ';' : '';
+				$output .= ( '' !== $style ) ? 'border-style:' . $style . $important . ';' : '';
 				$output .= '}';
 
 			}

@@ -185,6 +185,11 @@ Thank you!
 
 == Changelog ==
 
+= 2.3.3 - Jul 30, 2021 =
+* Improved: Nonce verification for ajax requests have been improved.
+* Fix: Plugin security issues have been fixed.	
+* Fix: Disabling Nofollow attribute on the Title and Readmore fixed.
+
 = 2.3.2 - Jul 14, 2021 =
 * Fix: PHP old version compatibility issue.
 * Tested: WordPress 5.8 compatibility.

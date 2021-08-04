@@ -26,12 +26,17 @@ if ( ! class_exists( 'SP_PC_Field_spinner' ) ) {
 				)
 			);
 
-			echo $this->field_before();
-			echo '<div class="spf--spin"><input type="number" name="'. $this->field_name() .'" value="'. $this->value .'"'. $this->field_attributes( array( 'class' => 'spf-input-number' ) ) .' data-max="'. $args['max'] .'" data-min="'. $args['min'] .'" data-step="'. $args['step'] .'" data-unit="'. $args['unit'] .'"/></div>';
-			echo $this->field_after();
+			echo wp_kses_post( $this->field_before() );
+			echo '<div class="spf--spin"><input type="number" name="' . esc_attr( $this->field_name() ) . '" value="' . esc_attr( $this->value ) . '"' . wp_kses_post( $this->field_attributes( array( 'class' => 'spf-input-number' ) ) ) . ' data-max="' . esc_attr( $args['max'] ) . '" data-min="' . esc_attr( $args['min'] ) . '" data-step="' . esc_attr( $args['step'] ) . '" data-unit="' . esc_attr( $args['unit'] ) . '"/></div>';
+			echo wp_kses_post( $this->field_after() );
 
 		}
 
+		/**
+		 * Enqueue jQuery UI Spinner.
+		 *
+		 * @return void
+		 */
 		public function enqueue() {
 
 			if ( ! wp_script_is( 'jquery-ui-spinner' ) ) {
@@ -40,6 +45,11 @@ if ( ! class_exists( 'SP_PC_Field_spinner' ) ) {
 
 		}
 
+		/**
+		 * The output method.
+		 *
+		 * @return mixed
+		 */
 		public function output() {
 
 			$output    = '';
@@ -48,7 +58,7 @@ if ( ! class_exists( 'SP_PC_Field_spinner' ) ) {
 			$mode      = ( ! empty( $this->field['output_mode'] ) ) ? $this->field['output_mode'] : 'width';
 			$unit      = ( ! empty( $this->field['unit'] ) ) ? $this->field['unit'] : 'px';
 
-			if ( ! empty( $elements ) && isset( $this->value ) && $this->value !== '' ) {
+			if ( ! empty( $elements ) && isset( $this->value ) && '' !== $this->value ) {
 				foreach ( $elements as $key_property => $element ) {
 					if ( is_numeric( $key_property ) ) {
 						if ( $mode ) {

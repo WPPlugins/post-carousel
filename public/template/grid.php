@@ -5,6 +5,7 @@
  * @package    Smart_Post_Show
  * @subpackage Smart_Post_Show/public/template
  */
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }

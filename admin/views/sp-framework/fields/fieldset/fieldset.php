@@ -10,13 +10,27 @@
 if ( ! class_exists( 'SP_PC_Field_fieldset' ) ) {
 	class SP_PC_Field_fieldset extends SP_PC_Fields {
 
+		/**
+		 * The Constructor.
+		 *
+		 * @param [type] $field
+		 * @param string $value
+		 * @param string $unique
+		 * @param string $where
+		 * @param string $parent
+		 */
 		public function __construct( $field, $value = '', $unique = '', $where = '', $parent = '' ) {
 			parent::__construct( $field, $value, $unique, $where, $parent );
 		}
 
+		/**
+		 * The render method.
+		 *
+		 * @return void
+		 */
 		public function render() {
 
-			echo $this->field_before();
+			echo wp_kses_post( $this->field_before() );
 
 			echo '<div class="spf-fieldset-content">';
 
@@ -33,7 +47,7 @@ if ( ! class_exists( 'SP_PC_Field_fieldset' ) ) {
 
 			echo '</div>';
 
-			echo $this->field_after();
+			echo wp_kses_post( $this->field_after() );
 
 		}
 

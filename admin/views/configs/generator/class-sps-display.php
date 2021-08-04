@@ -286,15 +286,6 @@ class SPS_Display {
 															'reading_time'     => __( 'Reading Time (Pro)', 'smart-post-show' ),
 														),
 													),
-													array(
-														'id'      => 'select_meta_icon',
-														'type'    => 'icon',
-														'title'   => __( 'Meta Icon', 'smart-post-show' ),
-														'default' => 'fa fa-folder-o',
-														'dependency' => array( 'select_post_meta', '!=', '', true ),
-
-													),
-
 												),
 												'default' => array(
 													array(

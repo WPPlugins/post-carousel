@@ -69,7 +69,7 @@ if ( ! class_exists( 'SP_PC_Field_spacing' ) ) {
 			$unit    = ( count( $args['units'] ) === 1 && ! empty( $args['unit'] ) ) ? $args['units'][0] : '';
 			$is_unit = ( ! empty( $unit ) ) ? ' spf--is-unit' : '';
 
-			echo $this->field_before();
+			echo wp_kses_post( $this->field_before() );
 
 			$min = ( isset( $args['min'] ) ) ? ' min="' . $args['min'] . '"' : '';
 
@@ -80,9 +80,9 @@ if ( ! class_exists( 'SP_PC_Field_spacing' ) ) {
 				$placeholder = ( ! empty( $args['all_placeholder'] ) ) ? ' placeholder="' . $args['all_placeholder'] . '"' : '';
 
 				echo '<div class="spf--input">';
-				echo ( ! empty( $args['all_icon'] ) ) ? '<span class="spf--label spf--icon">' . $args['all_icon'] . '</span>' : '';
-				echo '<input type="number" name="' . $this->field_name( '[all]' ) . '" value="' . $value['all'] . '"' . $placeholder . $min . ' class="spf-input-number' . $is_unit . '" />';
-				echo ( $unit ) ? '<span class="spf--label spf--unit">' . $args['units'][0] . '</span>' : '';
+				echo ( ! empty( $args['all_icon'] ) ) ? '<span class="spf--label spf--icon">' . wp_kses_post( $args['all_icon'] ) . '</span>' : '';
+				echo '<input type="number" name="' . esc_attr( $this->field_name( '[all]' ) ) . '" value="' . esc_attr( $value['all'] ) . '"' . wp_kses_post( $placeholder . $min ) . ' class="spf-input-number' . esc_attr( $is_unit ) . '" />';
+				echo ( $unit ) ? '<span class="spf--label spf--unit">' . wp_kses_post( $args['units'][0] ) . '</span>' : '';
 				echo '</div>';
 
 			} else {
@@ -95,16 +95,16 @@ if ( ! class_exists( 'SP_PC_Field_spacing' ) ) {
 					}
 				}
 
-				$properties = ( $properties === array( 'right', 'left' ) ) ? array_reverse( $properties ) : $properties;
+				$properties = ( array( 'right', 'left' ) === $properties ) ? array_reverse( $properties ) : $properties;
 
 				foreach ( $properties as $property ) {
 
 					$placeholder = ( ! empty( $args[ $property . '_placeholder' ] ) ) ? ' placeholder="' . $args[ $property . '_placeholder' ] . '"' : '';
 
 					echo '<div class="spf--input">';
-					echo ( ! empty( $args[ $property . '_icon' ] ) ) ? '<span class="spf--label spf--icon">' . $args[ $property . '_icon' ] . '</span>' : '';
-					echo '<input type="number" name="' . $this->field_name( '[' . $property . ']' ) . '" value="' . $value[ $property ] . '"' . $placeholder . $min . ' class="spf-input-number' . $is_unit . '" />';
-					echo ( $unit ) ? '<span class="spf--label spf--unit">' . $args['units'][0] . '</span>' : '';
+					echo ( ! empty( $args[ $property . '_icon' ] ) ) ? '<span class="spf--label spf--icon">' . wp_kses_post( $args[ $property . '_icon' ] ) . '</span>' : '';
+					echo '<input type="number" name="' . esc_attr( $this->field_name( '[' . $property . ']' ) ) . '" value="' . esc_attr( $value[ $property ] ) . '"' . wp_kses_post( $placeholder . $min ) . ' class="spf-input-number' . esc_attr( $is_unit ) . '" />';
+					echo ( $unit ) ? '<span class="spf--label spf--unit">' . wp_kses_post( $args['units'][0] ) . '</span>' : '';
 					echo '</div>';
 
 				}
@@ -112,10 +112,10 @@ if ( ! class_exists( 'SP_PC_Field_spacing' ) ) {
 
 			if ( ! empty( $args['unit'] ) && ! empty( $args['show_units'] ) && count( $args['units'] ) > 1 ) {
 				echo '<div class="spf--input">';
-				echo '<select name="' . $this->field_name( '[unit]' ) . '">';
+				echo '<select name="' . esc_attr( $this->field_name( '[unit]' ) ) . '">';
 				foreach ( $args['units'] as $unit ) {
 					$selected = ( $value['unit'] === $unit ) ? ' selected' : '';
-					echo '<option value="' . $unit . '"' . $selected . '>' . $unit . '</option>';
+					echo '<option value="' . esc_attr( $unit ) . '"' . esc_attr( $selected ) . '>' . esc_html( $unit ) . '</option>';
 				}
 				echo '</select>';
 				echo '</div>';
@@ -123,10 +123,15 @@ if ( ! class_exists( 'SP_PC_Field_spacing' ) ) {
 
 			echo '</div>';
 
-			echo $this->field_after();
+			echo wp_kses_post( $this->field_after() );
 
 		}
 
+		/**
+		 * The output.
+		 *
+		 * @return mixed
+		 */
 		public function output() {
 
 			$output    = '';
@@ -135,10 +140,10 @@ if ( ! class_exists( 'SP_PC_Field_spacing' ) ) {
 			$unit      = ( ! empty( $this->value['unit'] ) ) ? $this->value['unit'] : 'px';
 
 			$mode = ( ! empty( $this->field['output_mode'] ) ) ? $this->field['output_mode'] : 'padding';
-			$mode = ( $mode === 'relative' || $mode === 'absolute' || $mode === 'none' ) ? '' : $mode;
+			$mode = ( 'relative' === $mode || 'absolute' === $mode || 'none' === $mode ) ? '' : $mode;
 			$mode = ( ! empty( $mode ) ) ? $mode . '-' : '';
 
-			if ( ! empty( $this->field['all'] ) && isset( $this->value['all'] ) && $this->value['all'] !== '' ) {
+			if ( ! empty( $this->field['all'] ) && isset( $this->value['all'] ) && '' !== $this->value['all'] ) {
 
 				$output  = $element . '{';
 				$output .= $mode . 'top:' . $this->value['all'] . $unit . $important . ';';
@@ -149,12 +154,12 @@ if ( ! class_exists( 'SP_PC_Field_spacing' ) ) {
 
 			} else {
 
-				$top    = ( isset( $this->value['top'] ) && $this->value['top'] !== '' ) ? $mode . 'top:' . $this->value['top'] . $unit . $important . ';' : '';
-				$right  = ( isset( $this->value['right'] ) && $this->value['right'] !== '' ) ? $mode . 'right:' . $this->value['right'] . $unit . $important . ';' : '';
-				$bottom = ( isset( $this->value['bottom'] ) && $this->value['bottom'] !== '' ) ? $mode . 'bottom:' . $this->value['bottom'] . $unit . $important . ';' : '';
-				$left   = ( isset( $this->value['left'] ) && $this->value['left'] !== '' ) ? $mode . 'left:' . $this->value['left'] . $unit . $important . ';' : '';
+				$top    = ( isset( $this->value['top'] ) && '' !== $this->value['top'] ) ? $mode . 'top:' . $this->value['top'] . $unit . $important . ';' : '';
+				$right  = ( isset( $this->value['right'] ) && '' !== $this->value['right'] ) ? $mode . 'right:' . $this->value['right'] . $unit . $important . ';' : '';
+				$bottom = ( isset( $this->value['bottom'] ) && '' !== $this->value['bottom'] ) ? $mode . 'bottom:' . $this->value['bottom'] . $unit . $important . ';' : '';
+				$left   = ( isset( $this->value['left'] ) && '' !== $this->value['left'] ) ? $mode . 'left:' . $this->value['left'] . $unit . $important . ';' : '';
 
-				if ( $top !== '' || $right !== '' || $bottom !== '' || $left !== '' ) {
+				if ( '' !== $top || '' !== $right || '' !== $bottom || '' !== $left ) {
 					$output = $element . '{' . $top . $right . $bottom . $left . '}';
 				}
 			}

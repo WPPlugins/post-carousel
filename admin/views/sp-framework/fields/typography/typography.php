@@ -18,9 +18,12 @@ if ( ! class_exists( 'SP_PC_Field_typography' ) ) {
 			parent::__construct( $field, $value, $unique, $where, $parent );
 		}
 
+		/**
+		 * Render method.
+		 */
 		public function render() {
 
-			echo $this->field_before();
+			echo wp_kses_post( $this->field_before() );
 
 			$args = wp_parse_args(
 				$this->field,
@@ -85,7 +88,7 @@ if ( ! class_exists( 'SP_PC_Field_typography' ) ) {
 			$this->chosen  = $args['chosen'];
 			$chosen_class  = ( $this->chosen ) ? ' spf--chosen' : '';
 
-			echo '<div class="spf--typography' . $chosen_class . '" data-unit="' . $args['unit'] . '" data-exclude="' . $args['exclude'] . '">';
+			echo '<div class="spf--typography' . esc_attr( $chosen_class ) . '" data-unit="' . esc_attr( $args['unit'] ) . '" data-exclude="' . esc_attr( $args['exclude'] ) . '">';
 
 			echo '<div class="spf--blocks spf--blocks-selects">';
 
@@ -136,13 +139,13 @@ if ( ! class_exists( 'SP_PC_Field_typography' ) ) {
 				echo '<div class="spf--block spf--block-font-style hidden">';
 				echo '<div class="spf--title">' . esc_html__( 'Font Style', 'smart-post-show' ) . '</div>';
 				echo '<select class="spf--font-style-select" data-placeholder="Default">';
-				echo '<option value="">' . ( ! $this->chosen ? esc_html__( 'Default', 'smart-post-show' ) : '' ) . '</option>';
+				echo '<option value="">' . ( wp_kses_post( ! $this->chosen ) ? esc_html__( 'Default', 'smart-post-show' ) : '' ) . '</option>';
 				if ( ! empty( $this->value['font-weight'] ) || ! empty( $this->value['font-style'] ) ) {
-					echo '<option value="' . strtolower( $this->value['font-weight'] . $this->value['font-style'] ) . '" selected></option>';
+					echo '<option value="' . esc_attr( strtolower( $this->value['font-weight'] . $this->value['font-style'] ) ) . '" selected></option>';
 				}
 				echo '</select>';
-				echo '<input type="hidden" name="' . $this->field_name( '[font-weight]' ) . '" class="spf--font-weight" value="' . $this->value['font-weight'] . '" />';
-				echo '<input type="hidden" name="' . $this->field_name( '[font-style]' ) . '" class="spf--font-style" value="' . $this->value['font-style'] . '" />';
+				echo '<input type="hidden" name="' . esc_attr( $this->field_name( '[font-weight]' ) ) . '" class="spf--font-weight" value="' . esc_attr( $this->value['font-weight'] ) . '" />';
+				echo '<input type="hidden" name="' . esc_attr( $this->field_name( '[font-style]' ) ) . '" class="spf--font-style" value="' . esc_attr( $this->value['font-style'] ) . '" />';
 
 				//
 				// Extra Font Style Select.
@@ -193,14 +196,16 @@ if ( ! class_exists( 'SP_PC_Field_typography' ) ) {
 			if ( ! empty( $args['font_variant'] ) ) {
 				echo '<div class="spf--block">';
 				echo '<div class="spf--title">' . esc_html__( 'Font Variant', 'smart-post-show' ) . '</div>';
-				echo $this->create_select(
-					array(
-						'normal'         => esc_html__( 'Normal', 'smart-post-show' ),
-						'small-caps'     => esc_html__( 'Small Caps', 'smart-post-show' ),
-						'all-small-caps' => esc_html__( 'All Small Caps', 'smart-post-show' ),
-					),
-					'font-variant',
-					esc_html__( 'Default', 'smart-post-show' )
+				echo wp_kses_post(
+					$this->create_select(
+						array(
+							'normal'         => esc_html__( 'Normal', 'smart-post-show' ),
+							'small-caps'     => esc_html__( 'Small Caps', 'smart-post-show' ),
+							'all-small-caps' => esc_html__( 'All Small Caps', 'smart-post-show' ),
+						),
+						'font-variant',
+						esc_html__( 'Default', 'smart-post-show' )
+					)
 				);
 				echo '</div>';
 			}
@@ -228,19 +233,21 @@ if ( ! class_exists( 'SP_PC_Field_typography' ) ) {
 			if ( ! empty( $args['text_decoration'] ) ) {
 				echo '<div class="spf--block">';
 				echo '<div class="spf--title">' . esc_html__( 'Text Decoration', 'smart-post-show' ) . '</div>';
-				echo $this->create_select(
-					array(
-						'none'               => esc_html__( 'None', 'smart-post-show' ),
-						'underline'          => esc_html__( 'Solid', 'smart-post-show' ),
-						'underline double'   => esc_html__( 'Double', 'smart-post-show' ),
-						'underline dotted'   => esc_html__( 'Dotted', 'smart-post-show' ),
-						'underline dashed'   => esc_html__( 'Dashed', 'smart-post-show' ),
-						'underline wavy'     => esc_html__( 'Wavy', 'smart-post-show' ),
-						'underline overline' => esc_html__( 'Overline', 'smart-post-show' ),
-						'line-through'       => esc_html__( 'Line-through', 'smart-post-show' ),
-					),
-					'text-decoration',
-					esc_html__( 'Default', 'smart-post-show' )
+				echo wp_kses_post(
+					$this->create_select(
+						array(
+							'none'               => esc_html__( 'None', 'smart-post-show' ),
+							'underline'          => esc_html__( 'Solid', 'smart-post-show' ),
+							'underline double'   => esc_html__( 'Double', 'smart-post-show' ),
+							'underline dotted'   => esc_html__( 'Dotted', 'smart-post-show' ),
+							'underline dashed'   => esc_html__( 'Dashed', 'smart-post-show' ),
+							'underline wavy'     => esc_html__( 'Wavy', 'smart-post-show' ),
+							'underline overline' => esc_html__( 'Overline', 'smart-post-show' ),
+							'line-through'       => esc_html__( 'Line-through', 'smart-post-show' ),
+						),
+						'text-decoration',
+						esc_html__( 'Default', 'smart-post-show' )
+					)
 				);
 				echo '</div>';
 			}
@@ -255,8 +262,8 @@ if ( ! class_exists( 'SP_PC_Field_typography' ) ) {
 				echo '<div class="spf--block">';
 				echo '<div class="spf--title">' . esc_html__( 'Font Size', 'smart-post-show' ) . '</div>';
 				echo '<div class="spf--input-wrap">';
-				echo '<input type="number" disabled="disabled" name="' . $this->field_name( '[font-size]' ) . '" class="spf--font-size spf--input spf-input-number" value="' . $this->value['font-size'] . '" />';
-				echo '<span class="spf--unit">' . $args['unit'] . '</span>';
+				echo '<input type="number" disabled="disabled" name="' . esc_attr( $this->field_name( '[font-size]' ) ) . '" class="spf--font-size spf--input spf-input-number" value="' . esc_attr( $this->value['font-size'] ) . '" />';
+				echo '<span class="spf--unit">' . esc_attr( $args['unit'] ) . '</span>';
 				echo '</div>';
 				echo '</div>';
 			}
@@ -264,8 +271,8 @@ if ( ! class_exists( 'SP_PC_Field_typography' ) ) {
 				echo '<div class="spf--block">';
 				echo '<div class="spf--title">' . esc_html__( 'Line Height', 'smart-post-show' ) . '</div>';
 				echo '<div class="spf--input-wrap">';
-				echo '<input type="number" disabled="disabled" name="' . $this->field_name( '[line-height]' ) . '" class="spf--line-height spf--input spf-input-number" value="' . $this->value['line-height'] . '" />';
-				echo '<span class="spf--unit">' . $args['unit'] . '</span>';
+				echo '<input type="number" disabled="disabled" name="' . esc_attr( $this->field_name( '[line-height]' ) ) . '" class="spf--line-height spf--input spf-input-number" value="' . esc_attr( $this->value['line-height'] ) . '" />';
+				echo '<span class="spf--unit">' . esc_attr( $args['unit'] ) . '</span>';
 				echo '</div>';
 				echo '</div>';
 			}
@@ -273,8 +280,8 @@ if ( ! class_exists( 'SP_PC_Field_typography' ) ) {
 				echo '<div class="spf--block">';
 				echo '<div class="spf--title">' . esc_html__( 'Font Size (Tablet)', 'smart-post-show' ) . '</div>';
 				echo '<div class="spf--input-wrap">';
-				echo '<input type="number" disabled="disabled" name="' . $this->field_name( '[tablet-font-size]' ) . '" class="spf--font-size spf--input spf-input-number" value="' . $this->value['tablet-font-size'] . '" />';
-				echo '<span class="spf--unit">' . $args['unit'] . '</span>';
+				echo '<input type="number" disabled="disabled" name="' . esc_attr( $this->field_name( '[tablet-font-size]' ) ) . '" class="spf--font-size spf--input spf-input-number" value="' . esc_attr( $this->value['tablet-font-size'] ) . '" />';
+				echo '<span class="spf--unit">' . esc_attr( $args['unit'] ) . '</span>';
 				echo '</div>';
 				echo '</div>';
 			}
@@ -282,8 +289,8 @@ if ( ! class_exists( 'SP_PC_Field_typography' ) ) {
 				echo '<div class="spf--block">';
 				echo '<div class="spf--title">' . esc_html__( 'Line Height (Tablet)', 'smart-post-show' ) . '</div>';
 				echo '<div class="spf--input-wrap">';
-				echo '<input type="number" disabled="disabled" name="' . $this->field_name( '[tablet-line-height]' ) . '" class="spf--line-height spf--input spf-input-number" value="' . $this->value['tablet-line-height'] . '" />';
-				echo '<span class="spf--unit">' . $args['unit'] . '</span>';
+				echo '<input type="number" disabled="disabled" name="' . esc_attr( $this->field_name( '[tablet-line-height]' ) ) . '" class="spf--line-height spf--input spf-input-number" value="' . esc_attr( $this->value['tablet-line-height'] ) . '" />';
+				echo '<span class="spf--unit">' . esc_attr( $args['unit'] ) . '</span>';
 				echo '</div>';
 				echo '</div>';
 			}
@@ -291,8 +298,8 @@ if ( ! class_exists( 'SP_PC_Field_typography' ) ) {
 				echo '<div class="spf--block">';
 				echo '<div class="spf--title">' . esc_html__( 'Font Size (Mobile)', 'smart-post-show' ) . '</div>';
 				echo '<div class="spf--input-wrap">';
-				echo '<input type="number" disabled="disabled" name="' . $this->field_name( '[mobile-font-size]' ) . '" class="spf--font-size spf--input spf-input-number" value="' . $this->value['mobile-font-size'] . '" />';
-				echo '<span class="spf--unit">' . $args['unit'] . '</span>';
+				echo '<input type="number" disabled="disabled" name="' . esc_attr( $this->field_name( '[mobile-font-size]' ) ) . '" class="spf--font-size spf--input spf-input-number" value="' . esc_attr( $this->value['mobile-font-size'] ) . '" />';
+				echo '<span class="spf--unit">' . esc_attr( $args['unit'] ) . '</span>';
 				echo '</div>';
 				echo '</div>';
 			}
@@ -300,8 +307,8 @@ if ( ! class_exists( 'SP_PC_Field_typography' ) ) {
 				echo '<div class="spf--block">';
 				echo '<div class="spf--title">' . esc_html__( 'Line Height (Mobile)', 'smart-post-show' ) . '</div>';
 				echo '<div class="spf--input-wrap">';
-				echo '<input type="number" disabled="disabled" name="' . $this->field_name( '[mobile-line-height]' ) . '" class="spf--line-height spf--input spf-input-number" disabled="disabled" value="' . $this->value['mobile-line-height'] . '" />';
-				echo '<span class="spf--unit">' . $args['unit'] . '</span>';
+				echo '<input type="number" disabled="disabled" name="' . esc_attr( $this->field_name( '[mobile-line-height]' ) ) . '" class="spf--line-height spf--input spf-input-number" disabled="disabled" value="' . esc_attr( $this->value['mobile-line-height'] ) . '" />';
+				echo '<span class="spf--unit">' . esc_attr( $args['unit'] ) . '</span>';
 				echo '</div>';
 				echo '</div>';
 			}
@@ -312,8 +319,8 @@ if ( ! class_exists( 'SP_PC_Field_typography' ) ) {
 				echo '<div class="spf--block">';
 				echo '<div class="spf--title">' . esc_html__( 'Letter Spacing', 'smart-post-show' ) . '</div>';
 				echo '<div class="spf--input-wrap">';
-				echo '<input type="number" disabled="disabled" name="' . $this->field_name( '[letter-spacing]' ) . '" class="spf--letter-spacing spf--input spf-input-number" value="' . $this->value['letter-spacing'] . '" />';
-				echo '<span class="spf--unit">' . $args['unit'] . '</span>';
+				echo '<input type="number" disabled="disabled" name="' . esc_attr( $this->field_name( '[letter-spacing]' ) ) . '" class="spf--letter-spacing spf--input spf-input-number" value="' . esc_attr( $this->value['letter-spacing'] ) . '" />';
+				echo '<span class="spf--unit">' . esc_attr( $args['unit'] ) . '</span>';
 				echo '</div>';
 				echo '</div>';
 			}
@@ -324,8 +331,8 @@ if ( ! class_exists( 'SP_PC_Field_typography' ) ) {
 				echo '<div class="spf--block">';
 				echo '<div class="spf--title">' . esc_html__( 'Word Spacing', 'smart-post-show' ) . '</div>';
 				echo '<div class="spf--input-wrap">';
-				echo '<input type="number" disabled="disabled" name="' . $this->field_name( '[word-spacing]' ) . '" class="spf--word-spacing spf--input spf-input-number" value="' . $this->value['word-spacing'] . '" />';
-				echo '<span class="spf--unit">' . $args['unit'] . '</span>';
+				echo '<input type="number" disabled="disabled" name="' . esc_attr( $this->field_name( '[word-spacing]' ) ) . '" class="spf--word-spacing spf--input spf-input-number" value="' . esc_attr( $this->value['word-spacing'] ) . '" />';
+				echo '<span class="spf--unit">' . esc_attr( $args['unit'] ) . '</span>';
 				echo '</div>';
 				echo '</div>';
 			}
@@ -340,7 +347,7 @@ if ( ! class_exists( 'SP_PC_Field_typography' ) ) {
 				echo '<div class="spf--block spf--block-font-color">';
 				echo '<div class="spf--title">' . esc_html__( 'Font Color', 'smart-post-show' ) . '</div>';
 				echo '<div class="spf-field-color">';
-				echo '<input type="text" name="' . $this->field_name( '[color]' ) . '" class="spf-color spf--color" value="' . $this->value['color'] . '"' . $default_color_attr . ' />';
+				echo '<input type="text" name="' . esc_attr( $this->field_name( '[color]' ) ) . '" class="spf-color spf--color" value="' . esc_attr( $this->value['color'] ) . '"' . wp_kses_post( $default_color_attr ) . ' />';
 				echo '</div>';
 				echo '</div>';
 
@@ -351,11 +358,11 @@ if ( ! class_exists( 'SP_PC_Field_typography' ) ) {
 					echo '<div class="spf--block spf--block-font-color">';
 					echo '<div class="spf--title">' . esc_html__( 'Hover Color', 'smart-post-show' ) . '</div>';
 					echo '<div class="spf-field-color">';
-					echo '<input type="text" name="' . $this->field_name( '[hover_color]' ) . '" class="spf-color spf--color" value="' . $this->value['hover_color'] . '"' . $default_hover_color_attr . ' />';
+					echo '<input type="text" name="' . esc_attr( $this->field_name( '[hover_color]' ) ) . '" class="spf-color spf--color" value="' . esc_attr( $this->value['hover_color'] ) . '"' . wp_kses_post( $default_hover_color_attr ) . ' />';
 					echo '</div>';
 					echo '</div>';
 				}
-				echo '</div>'; // End of spf--blocks-color
+				echo '</div>'; // End of spf--blocks-color.
 			}
 
 			//
@@ -363,30 +370,39 @@ if ( ! class_exists( 'SP_PC_Field_typography' ) ) {
 			if ( ! empty( $args['custom_style'] ) ) {
 				echo '<div class="spf--block spf--block-custom-style">';
 				echo '<div class="spf--title">' . esc_html__( 'Custom Style', 'smart-post-show' ) . '</div>';
-				echo '<textarea  disabled="disabled" name="' . $this->field_name( '[custom-style]' ) . '" class="spf--custom-style">' . $this->value['custom-style'] . '</textarea>';
+				echo '<textarea  disabled="disabled" name="' . esc_attr( $this->field_name( '[custom-style]' ) ) . '" class="spf--custom-style">' . esc_html( $this->value['custom-style'] ) . '</textarea>';
 				echo '</div>';
 			}
 
 			//
 			// Preview.
-			$always_preview = ( $args['preview'] !== 'always' ) ? ' hidden' : '';
+			$always_preview = ( 'always' !== $args['preview'] ) ? ' hidden' : '';
 
 			if ( ! empty( $args['preview'] ) ) {
-				echo '<div class="spf--block spf--block-preview' . $always_preview . '">';
+				echo '<div class="spf--block spf--block-preview' . esc_attr( $always_preview ) . '">';
 				echo '<div class="spf--toggle fa fa-toggle-off"></div>';
-				echo '<div class="spf--preview">' . $args['preview_text'] . '</div>';
+				echo '<div class="spf--preview">' . esc_html( $args['preview_text'] ) . '</div>';
 				echo '</div>';
 			}
 
-			echo '<input type="hidden" name="' . $this->field_name( '[type]' ) . '" class="spf--type" value="' . $this->value['type'] . '" />';
-			echo '<input type="hidden" name="' . $this->field_name( '[unit]' ) . '" class="spf--unit-save" value="' . $args['unit'] . '" />';
+			echo '<input type="hidden" name="' . esc_attr( $this->field_name( '[type]' ) ) . '" class="spf--type" value="' . esc_attr( $this->value['type'] ) . '" />';
+			echo '<input type="hidden" name="' . esc_attr( $this->field_name( '[unit]' ) ) . '" class="spf--unit-save" value="' . esc_attr( $args['unit'] ) . '" />';
 
 			echo '</div>';
 
-			echo $this->field_after();
+			echo wp_kses_post( $this->field_after() );
 
 		}
 
+		/**
+		 * Create select field.
+		 *
+		 * @param [type]  $options
+		 * @param [type]  $name
+		 * @param string  $placeholder
+		 * @param boolean $is_multiple
+		 * @return mixed
+		 */
 		public function create_select( $options, $name, $placeholder = '', $is_multiple = false ) {
 
 			$multiple_name = ( $is_multiple ) ? '[]' : '';
@@ -400,11 +416,11 @@ if ( ! class_exists( 'SP_PC_Field_typography' ) ) {
 				foreach ( $options as $option_key => $pcp_metabox_value ) {
 					if ( $is_multiple ) {
 						$selected = ( in_array( $pcp_metabox_value, $this->value[ $name ] ) ) ? ' selected' : '';
-						$output  .= '<option value="' . $pcp_metabox_value . '"' . $selected . '>' . $pcp_metabox_value . '</option>';
+						$output  .= '<option value="' . esc_attr( $pcp_metabox_value ) . '"' . $selected . '>' . $pcp_metabox_value . '</option>';
 					} else {
 						$option_key = ( is_numeric( $option_key ) ) ? $pcp_metabox_value : $option_key;
 						$selected   = ( $option_key === $this->value[ $name ] ) ? ' selected' : '';
-						$output    .= '<option value="' . $option_key . '"' . $selected . '>' . $pcp_metabox_value . '</option>';
+						$output    .= '<option value="' . esc_attr( $option_key ) . '"' . $selected . '>' . $pcp_metabox_value . '</option>';
 					}
 				}
 			}
@@ -415,6 +431,11 @@ if ( ! class_exists( 'SP_PC_Field_typography' ) ) {
 
 		}
 
+		/**
+		 * Enqueue fonts.
+		 *
+		 * @return void
+		 */
 		public function enqueue() {
 
 			if ( ! wp_style_is( 'spf-webfont-loader' ) ) {
@@ -507,6 +528,11 @@ if ( ! class_exists( 'SP_PC_Field_typography' ) ) {
 
 		}
 
+		/**
+		 * Enqueue Google fonts.
+		 *
+		 * @return mixed
+		 */
 		public function enqueue_google_fonts() {
 
 			$value     = $this->value;
@@ -514,7 +540,7 @@ if ( ! class_exists( 'SP_PC_Field_typography' ) ) {
 			$is_google = false;
 
 			if ( ! empty( $this->value['type'] ) ) {
-				$is_google = ( $this->value['type'] === 'google' ) ? true : false;
+				$is_google = ( 'google' === $this->value['type'] ) ? true : false;
 			} else {
 				SP_PC::include_plugin_file( 'fields/typography/google-fonts.php' );
 				$is_google = ( array_key_exists( $this->value['font-family'], spf_get_google_fonts() ) ) ? true : false;
@@ -522,7 +548,7 @@ if ( ! class_exists( 'SP_PC_Field_typography' ) ) {
 
 			if ( $is_google ) {
 
-				// set style
+				// set style.
 				$font_weight = ( ! empty( $value['font-weight'] ) ) ? $value['font-weight'] : '';
 				$font_style  = ( ! empty( $value['font-style'] ) ) ? $value['font-style'] : '';
 
@@ -531,14 +557,14 @@ if ( ! class_exists( 'SP_PC_Field_typography' ) ) {
 					$families['style'][ $style ] = $style;
 				}
 
-				// set extra styles
+				// set extra styles.
 				if ( ! empty( $value['extra-styles'] ) ) {
 					foreach ( $value['extra-styles'] as $extra_style ) {
 						$families['style'][ $extra_style ] = $extra_style;
 					}
 				}
 
-				// set subsets
+				// set subsets.
 				if ( ! empty( $value['subset'] ) ) {
 					$value['subset'] = ( is_array( $value['subset'] ) ) ? $value['subset'] : array_filter( (array) $value['subset'] );
 					foreach ( $value['subset'] as $subset ) {
@@ -561,6 +587,11 @@ if ( ! class_exists( 'SP_PC_Field_typography' ) ) {
 
 		}
 
+		/**
+		 * Output method.
+		 *
+		 * @return mixed
+		 */
 		public function output() {
 
 			$output    = '';
@@ -575,7 +606,7 @@ if ( ! class_exists( 'SP_PC_Field_typography' ) ) {
 				$output .= 'font-family:"' . $font_family . '"' . $backup_family . $important . ';';
 			}
 
-			// Common font properties
+			// Common font properties.
 			$properties = array(
 				'color',
 				'hover_color',
@@ -588,7 +619,7 @@ if ( ! class_exists( 'SP_PC_Field_typography' ) ) {
 			);
 
 			foreach ( $properties as $property ) {
-				if ( isset( $this->value[ $property ] ) && $this->value[ $property ] !== '' ) {
+				if ( isset( $this->value[ $property ] ) && '' !== $this->value[ $property ] ) {
 					$output .= $property . ':' . $this->value[ $property ] . $important . ';';
 				}
 			}
@@ -603,7 +634,7 @@ if ( ! class_exists( 'SP_PC_Field_typography' ) ) {
 			$unit = ( ! empty( $this->value['unit'] ) ) ? $this->value['unit'] : '';
 
 			foreach ( $properties as $property ) {
-				if ( isset( $this->value[ $property ] ) && $this->value[ $property ] !== '' ) {
+				if ( isset( $this->value[ $property ] ) && '' !== $this->value[ $property ] ) {
 					$output .= $property . ':' . $this->value[ $property ] . $unit . $important . ';';
 				}
 			}

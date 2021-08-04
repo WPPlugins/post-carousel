@@ -1,13 +1,14 @@
 <?php if ( ! defined( 'ABSPATH' ) ) {
 	die; } // Cannot access directly.
-/**
- *
- * Array search key & value
- *
- * @since 1.0.0
- * @version 1.0.0
- */
+
 if ( ! function_exists( 'spf_array_search' ) ) {
+	/**
+	 *
+	 * Array search key & value
+	 *
+	 * @since 1.0.0
+	 * @version 1.0.0
+	 */
 	function spf_array_search( $array, $key, $value ) {
 
 		$results = array();
@@ -27,60 +28,13 @@ if ( ! function_exists( 'spf_array_search' ) ) {
 	}
 }
 
-/**
- *
- * Getting POST Var
- *
- * @since 1.0.0
- * @version 1.0.0
- */
-if ( ! function_exists( 'spf_get_var' ) ) {
-	function spf_get_var( $var, $default = '' ) {
-
-		if ( isset( $_POST[ $var ] ) ) {
-			return $_POST[ $var ];
-		}
-
-		if ( isset( $_GET[ $var ] ) ) {
-			return $_GET[ $var ];
-		}
-
-		return $default;
-
-	}
-}
-
-/**
- *
- * Getting POST Vars
- *
- * @since 1.0.0
- * @version 1.0.0
- */
-if ( ! function_exists( 'spf_get_vars' ) ) {
-	function spf_get_vars( $var, $depth, $default = '' ) {
-
-		if ( isset( $_POST[ $var ][ $depth ] ) ) {
-			return $_POST[ $var ][ $depth ];
-		}
-
-		if ( isset( $_GET[ $var ][ $depth ] ) ) {
-			return $_GET[ $var ][ $depth ];
-		}
-
-		return $default;
-
-	}
-}
-
-/**
- *
- * Between Microtime
- *
- * @since 1.0.0
- * @version 1.0.0
- */
 if ( ! function_exists( 'spf_pcp_microtime' ) ) {
+	/**
+	 * Between Microtime
+	 *
+	 * @since 1.0.0
+	 * @version 1.0.0
+	 */
 	function sps_pcp_timeout( $timenow, $starttime, $timeout = 30 ) {
 
 		return ( ( $timenow - $starttime ) < $timeout ) ? true : false;
@@ -88,14 +42,14 @@ if ( ! function_exists( 'spf_pcp_microtime' ) ) {
 	}
 }
 
-/**
- *
- * Check for wp editor api
- *
- * @since 1.0.0
- * @version 1.0.0
- */
 if ( ! function_exists( 'spf_wp_editor_api' ) ) {
+	/**
+	 *
+	 * Check for wp editor api
+	 *
+	 * @since 1.0.0
+	 * @version 1.0.0
+	 */
 	function spf_wp_editor_api() {
 
 		global $wp_version;

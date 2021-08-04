@@ -10,7 +10,7 @@
 if ( ! class_exists( 'SP_PC_Options' ) ) {
 	class SP_PC_Options extends SP_PC_Abstract {
 
-		// constans.
+		// constants.
 		public $unique       = '';
 		public $notice       = '';
 		public $abstract     = 'options';
@@ -32,7 +32,7 @@ if ( ! class_exists( 'SP_PC_Options' ) ) {
 			'menu_title'              => '',
 			'menu_slug'               => '',
 			'menu_type'               => 'menu',
-			'menu_capability'         => 'manage_options',
+			// 'menu_capability'         => 'manage_options', It's implemented in add_admin_menu()
 			'menu_icon'               => null,
 			'menu_position'           => null,
 			'menu_hidden'             => false,
@@ -87,7 +87,12 @@ if ( ! class_exists( 'SP_PC_Options' ) ) {
 
 		);
 
-		// run framework construct.
+		/**
+		 * Run framework construct.
+		 *
+		 * @param string $key The filter unique key.
+		 * @param array  $params The parameters.
+		 */
 		public function __construct( $key, $params = array() ) {
 
 			$this->unique   = $key;
@@ -116,11 +121,22 @@ if ( ! class_exists( 'SP_PC_Options' ) ) {
 
 		}
 
-		// instance.
+		/**
+		 * Instance.
+		 *
+		 * @param object $key The instance key.
+		 * @param array  $params All the parameters.
+		 * @return mixed
+		 */
 		public static function instance( $key, $params = array() ) {
 			return new self( $key, $params );
 		}
-
+		/**
+		 * Pre tabs.
+		 *
+		 * @param array $sections All the sections.
+		 * @return mixed
+		 */
 		public function pre_tabs( $sections ) {
 
 			$result  = array();
@@ -163,6 +179,12 @@ if ( ! class_exists( 'SP_PC_Options' ) ) {
 			return $result;
 		}
 
+		/**
+		 * The pre sections.
+		 *
+		 * @param array $sections The sections.
+		 * @return mixed
+		 */
 		public function pre_sections( $sections ) {
 
 			$result = array();
@@ -181,7 +203,12 @@ if ( ! class_exists( 'SP_PC_Options' ) ) {
 			return $result;
 		}
 
-		// add admin bar menu.
+		/**
+		 * Add admin bar menu.
+		 *
+		 * @param object $wp_admin_bar The admin bar.
+		 * @return void
+		 */
 		public function add_admin_bar_menu( $wp_admin_bar ) {
 
 			if ( ! empty( $this->args['show_bar_menu'] ) && empty( $this->args['menu_hidden'] ) ) {
@@ -226,41 +253,43 @@ if ( ! class_exists( 'SP_PC_Options' ) ) {
 
 		}
 
+		/**
+		 * Ajax save method.
+		 *
+		 * @return void
+		 */
 		public function ajax_save() {
 
-			if ( ! empty( $_POST['data'] ) ) {
+			$result = $this->set_options( true );
+			if ( ! $result ) {
+				wp_send_json_error(
+					array(
+						'success' => false,
+						'error'   => esc_html__(
+							'Error while saving.',
+							'smart-post-show'
+						),
+					)
+				);
 
-				$_POST = json_decode( stripslashes( $_POST['data'] ), true );
-
-				// if ( ! empty( $_POST['spf_options_nonce'] ) && wp_verify_nonce( $_POST['spf_options_nonce'], 'spf_options_nonce' ) ) {
-				if ( wp_verify_nonce( spf_get_var( 'spf_options_nonce' . $this->unique ), 'spf_options_nonce' ) ) {
-
-					$this->set_options();
-
-					wp_send_json_success(
-						array(
-							'success' => true,
-							'notice'  => $this->notice,
-							'errors'  => $this->errors,
-						)
-					);
-
-				}
+			} else {
+				wp_send_json_success(
+					array(
+						'success' => true,
+						'notice'  => $this->notice,
+						'errors'  => $this->errors,
+					)
+				);
 			}
-
-			wp_send_json_error(
-				array(
-					'success' => false,
-					'error'   => esc_html__(
-						'Error while saving.',
-						'smart-post-show'
-					),
-				)
-			);
-
 		}
 
-		// get default value
+		/**
+		 * Get default value.
+		 *
+		 * @param array $field The field array.
+		 * @param array $options The options array.
+		 * @return mixed
+		 */
 		public function get_default( $field, $options = array() ) {
 
 			$default = ( isset( $this->args['defaults'][ $field['id'] ] ) ) ? $this->args['defaults'][ $field['id'] ] : '';
@@ -271,7 +300,11 @@ if ( ! class_exists( 'SP_PC_Options' ) ) {
 
 		}
 
-		// save defaults and set new fields value to main options.
+		/**
+		 * Save defaults and set new fields value to main options.
+		 *
+		 * @return void
+		 */
 		public function save_defaults() {
 
 			$tmp_options = $this->options;
@@ -288,28 +321,48 @@ if ( ! class_exists( 'SP_PC_Options' ) ) {
 
 		}
 
-		// set options.
-		public function set_options() {
+		/**
+		 * Set options.
+		 *
+		 * @param boolean $ajax The ajax save.
+		 *
+		 * @return mixed
+		 */
+		public function set_options( $ajax = false ) {
 
-			if ( wp_verify_nonce( spf_get_var( 'spf_options_nonce' . $this->unique ), 'spf_options_nonce' ) ) {
+			// XSS ok.
+			// No worries, This "POST" requests is sanitizing in the below foreach. see #L380 - #L384
+			$response = ( $ajax && ! empty( $_POST['data'] ) ) ? json_decode( wp_unslash( trim( $_POST['data'] ) ), true ) : $_POST;
 
-				$request    = spf_get_var( $this->unique, array() );
-				$transient  = spf_get_var( 'spf_transient' );
+			// Set variables.
+			$data      = array();
+			$noncekey  = 'spf_options_nonce' . $this->unique;
+			$nonce     = ( ! empty( $response[ $noncekey ] ) ) ? $response[ $noncekey ] : '';
+			$options   = ( ! empty( $response[ $this->unique ] ) ) ? $response[ $this->unique ] : array();
+			$transient = ( ! empty( $response['spf_transient'] ) ) ? $response['spf_transient'] : array();
+
+			if ( wp_verify_nonce( $nonce, 'spf_options_nonce' ) ) {
+
+				$importing  = false;
 				$section_id = ( ! empty( $transient['section'] ) ) ? $transient['section'] : '';
 
 				// import data.
-				if ( ! empty( $transient['spf_import_data'] ) ) {
+				if ( ! $ajax && ! empty( $response['spf_import_data'] ) ) {
 
-					$import_data = json_decode( stripslashes( trim( $transient['spf_import_data'] ) ), true );
-					$request     = ( is_array( $import_data ) ) ? $import_data : array();
+					// XSS ok.
+					// No worries, This "POST" requests is sanitizing in the below foreach. see #L380 - #L384.
+					$import_data  = json_decode( wp_unslash( trim( $response['spf_import_data'] ) ), true );
+					$options      = ( is_array( $import_data ) && ! empty( $import_data ) ) ? $import_data : array();
+					$importing    = true;
+					$this->notice = esc_html__( 'Settings successfully imported.', 'smart-post-show' );
 
-					$this->notice = esc_html__( 'Success. Imported backup options.', 'smart-post-show' );
+				}
 
-				} elseif ( ! empty( $transient['reset'] ) ) {
+				if ( ! empty( $transient['reset'] ) ) {
 
 					foreach ( $this->pre_fields as $field ) {
 						if ( ! empty( $field['id'] ) ) {
-							$request[ $field['id'] ] = $this->get_default( $field );
+							$data[ $field['id'] ] = $this->get_default( $field );
 						}
 					}
 
@@ -321,11 +374,12 @@ if ( ! class_exists( 'SP_PC_Options' ) ) {
 
 						foreach ( $this->pre_sections[ $section_id - 1 ]['fields'] as $field ) {
 							if ( ! empty( $field['id'] ) ) {
-								$request[ $field['id'] ] = $this->get_default( $field );
+								$data[ $field['id'] ] = $this->get_default( $field );
 							}
 						}
 					}
 
+					$data         = wp_parse_args( $data, $this->options );
 					$this->notice = esc_html__( 'Default options restored for only this section.', 'smart-post-show' );
 
 				} else {
@@ -335,85 +389,102 @@ if ( ! class_exists( 'SP_PC_Options' ) ) {
 
 						if ( ! empty( $field['id'] ) ) {
 
-							// sanitize.
-							if ( ! empty( $field['sanitize'] ) ) {
+							$field_id    = $field['id'];
+							$field_value = isset( $options[ $field_id ] ) ? $options[ $field_id ] : '';
 
-								$sanitize                = $field['sanitize'];
-								$value_sanitize          = isset( $request[ $field['id'] ] ) ? $request[ $field['id'] ] : '';
-								$request[ $field['id'] ] = call_user_func( $sanitize, $value_sanitize );
+							// Ajax and Importing doing wp_unslash already.
+							if ( ! $ajax && ! $importing ) {
+								$field_value = wp_unslash( $field_value );
+							}
+
+							// sanitize.
+							if ( ! isset( $field['sanitize'] ) ) {
+								if ( is_array( $field_value ) ) {
+
+									$data[ $field_id ] = wp_kses_post_deep( $field_value );
+
+								} else {
+
+									$data[ $field_id ] = wp_kses_post( $field_value );
+								}
+							} elseif ( isset( $field['sanitize'] ) && is_callable( $field['sanitize'] ) ) {
+
+								$data[ $field_id ] = call_user_func( $field['sanitize'], $field_value );
+
+							} else {
+								$data[ $field_id ] = $field_value;
 
 							}
 
-							// validate.
-							if ( ! empty( $field['validate'] ) ) {
+							// Validate "post" request of field.
+							if ( isset( $field['validate'] ) && is_callable( $field['validate'] ) ) {
 
-								$value_validate = isset( $request[ $field['id'] ] ) ? $request[ $field['id'] ] : '';
-								$has_validated  = call_user_func( $field['validate'], $value_validate );
+								$has_validated = call_user_func( $field['validate'], $field_value );
 
 								if ( ! empty( $has_validated ) ) {
-									$request[ $field['id'] ]      = ( isset( $this->options[ $field['id'] ] ) ) ? $this->options[ $field['id'] ] : '';
-									$this->errors[ $field['id'] ] = $has_validated;
+									$data[ $field_id ]         = ( isset( $this->options[ $field_id ] ) ) ? $this->options[ $field_id ] : '';
+									$this->errors[ $field_id ] = $has_validated;
 								}
-							}
-
-							// auto sanitize.
-							if ( ! isset( $request[ $field['id'] ] ) || is_null( $request[ $field['id'] ] ) ) {
-								$request[ $field['id'] ] = '';
 							}
 						}
 					}
 				}
 
-				// ignore nonce requests.
-				if ( isset( $request['_nonce'] ) ) {
-					unset( $request['_nonce'] ); }
+				$data = apply_filters( "spf_{$this->unique}_save", $data, $this );
 
-				$request = wp_unslash( $request );
+				do_action( "spf_{$this->unique}_save_before", $data, $this );
 
-				$request = apply_filters( "spf_{$this->unique}_save", $request, $this );
+				$this->options = $data;
 
-				do_action( "spf_{$this->unique}_save_before", $request, $this );
+				$this->save_options( $data );
 
-				$this->options = $request;
-
-				$this->save_options( $request );
-
-				do_action( "spf_{$this->unique}_save_after", $request, $this );
+				do_action( "spf_{$this->unique}_save_after", $data, $this );
 
 				if ( empty( $this->notice ) ) {
 					$this->notice = esc_html__( 'Settings saved.', 'smart-post-show' );
 				}
+
+				return true;
 			}
 
-			return true;
+			return false;
 
 		}
 
-		// save options database.
-		public function save_options( $request ) {
+		/**
+		 * Save options database.
+		 *
+		 * @param array $data The options values.
+		 * @return void
+		 */
+		public function save_options( $data ) {
 
-			if ( $this->args['database'] === 'transient' ) {
-				set_transient( $this->unique, $request, $this->args['transient_time'] );
-			} elseif ( $this->args['database'] === 'theme_mod' ) {
-				set_theme_mod( $this->unique, $request );
-			} elseif ( $this->args['database'] === 'network' ) {
-				update_site_option( $this->unique, $request );
+			if ( 'transient' === $this->args['database'] ) {
+				set_transient( $this->unique, $data, $this->args['transient_time'] );
+			} elseif ( 'theme_mod' === $this->args['database'] ) {
+				set_theme_mod( $this->unique, $data );
+			} elseif ( 'network' === $this->args['database'] ) {
+				update_site_option( $this->unique, $data );
 			} else {
-				update_option( $this->unique, $request );
+				update_option( $this->unique, $data );
 			}
 
-			do_action( "spf_{$this->unique}_saved", $request, $this );
+			do_action( "spf_{$this->unique}_saved", $data, $this );
 
 		}
 
-		// get options from database.
+		/**
+		 * Get options from database.
+		 *
+		 * @return mixed
+		 */
 		public function get_options() {
 
-			if ( $this->args['database'] === 'transient' ) {
+			if ( 'transient' === $this->args['database'] ) {
 				$this->options = get_transient( $this->unique );
-			} elseif ( $this->args['database'] === 'theme_mod' ) {
+			} elseif ( 'theme_mod' === $this->args['database'] ) {
 				$this->options = get_theme_mod( $this->unique );
-			} elseif ( $this->args['database'] === 'network' ) {
+			} elseif ( 'network' === $this->args['database'] ) {
 				$this->options = get_site_option( $this->unique );
 			} else {
 				$this->options = get_option( $this->unique );
@@ -428,13 +499,15 @@ if ( ! class_exists( 'SP_PC_Options' ) ) {
 		}
 
 		/**
-		 * wp api: admin menu.
+		 * WP api – admin menu.
 		 */
 		public function add_admin_menu() {
-
+			// Show plugin setting menu as per user role. – ShapedPlugin
+			// Use the hook 'sp_pc_dashboard_capability' to change user capability.
+			$menu_capability = apply_filters( 'sp_pc_dashboard_capability', 'manage_options' );
 			extract( $this->args );
 
-			if ( $menu_type === 'submenu' ) {
+			if ( 'submenu' === $menu_type ) {
 
 				$menu_page = call_user_func( 'add_submenu_page', $menu_parent, $menu_title, $menu_title, $menu_capability, $menu_slug, array( &$this, 'add_options_html' ) );
 
@@ -544,20 +617,20 @@ if ( ! class_exists( 'SP_PC_Options' ) ) {
 			$theme         = ( $this->args['theme'] ) ? ' spf-theme-' . $this->args['theme'] : '';
 			$class         = ( $this->args['class'] ) ? ' ' . $this->args['class'] : '';
 
-			echo '<div class="wrap"><h1>' . $this->args['menu_title'] . '</h1></div>';
-			echo '<div class="spf spf-options' . $theme . $class . $wrapper_class . '" data-slug="' . $this->args['menu_slug'] . '" data-unique="' . $this->unique . '">';
+			echo '<div class="wrap"><h1>' . esc_html( $this->args['menu_title'] ) . '</h1></div>';
+			echo '<div class="spf spf-options' . esc_attr( $theme ) . esc_attr( $class ) . esc_attr( $wrapper_class ) . '" data-slug="' . esc_attr( $this->args['menu_slug'] ) . '" data-unique="' . esc_attr( $this->unique ) . '">';
 
 			$notice_class = ( ! empty( $this->notice ) ) ? ' spf-form-show' : '';
 			$notice_text  = ( ! empty( $this->notice ) ) ? $this->notice : '';
 
-			echo '<div class="spf-form-result spf-form-success' . $notice_class . '">' . $notice_text . '</div>';
+			echo '<div class="spf-form-result spf-form-success' . esc_attr( $notice_class ) . '">' . esc_html( $notice_text ) . '</div>';
 
 			$error_class = ( ! empty( $this->errors ) ) ? ' spf-form-show' : '';
 
-			echo '<div class="spf-form-result spf-form-error' . $error_class . '">';
+			echo '<div class="spf-form-result spf-form-error' . esc_attr( $error_class ) . '">';
 			if ( ! empty( $this->errors ) ) {
 				foreach ( $this->errors as $error ) {
-					echo '<i class="spf-label-error">!</i> ' . $error . '<br />';
+					echo '<i class="spf-label-error">!</i> ' . esc_html( $error ) . '<br />';
 				}
 			}
 			echo '</div>';
@@ -583,7 +656,7 @@ if ( ! class_exists( 'SP_PC_Options' ) ) {
 			echo ( $this->args['show_search'] ) ? '<div class="spf-search"><input type="text" name="spf-search" placeholder="' . esc_html__( 'Search option(s)', 'smart-post-show' ) . '" autocomplete="off" /></div>' : '';
 
 			echo '<div class="spf-buttons">';
-			echo '<input type="submit" name="' . $this->unique . '[_nonce][save]" class="button button-primary spf-save' . $ajax_class . '" value="' . esc_html__( 'Save', 'smart-post-show' ) . '" data-save="' . esc_html__( 'Saving...', 'smart-post-show' ) . '">';
+			echo '<input type="submit" name="' . esc_attr( $this->unique ) . '[_nonce][save]" class="button button-primary spf-save' . esc_attr( $ajax_class ) . '" value="' . esc_html__( 'Save', 'smart-post-show' ) . '" data-save="' . esc_html__( 'Saving...', 'smart-post-show' ) . '">';
 			echo ( $this->args['show_reset_section'] ) ? '<input type="submit" name="spf_transient[reset_section]" class="button button-secondary spf-reset-section spf-confirm" value="' . esc_html__( 'Reset Section', 'smart-post-show' ) . '" data-confirm="' . esc_html__( 'Are you sure to reset this section options?', 'smart-post-show' ) . '">' : '';
 			echo ( $this->args['show_reset_all'] ) ? '<input type="submit" name="spf_transient[reset]" class="button spf-reset-all spf-confirm" value="' . esc_html__( 'Reset All', 'smart-post-show' ) . '" data-confirm="' . esc_html__( 'Are you sure to reset all options?', 'smart-post-show' ) . '">' : '';
 			echo '</div>';
@@ -594,7 +667,7 @@ if ( ! class_exists( 'SP_PC_Options' ) ) {
 			echo '</div>';
 			echo '</div>';
 
-			echo '<div class="spf-wrapper' . $show_all . '">';
+			echo '<div class="spf-wrapper' . esc_attr( $show_all ) . '">';
 
 			if ( $has_nav ) {
 				echo '<div class="spf-nav spf-nav-options">';
@@ -612,7 +685,7 @@ if ( ! class_exists( 'SP_PC_Options' ) ) {
 
 						echo '<li class="spf-tab-depth-0">';
 
-						echo '<a href="#tab=' . $tab_key . '" class="spf-arrow">' . $tab_icon . $tab['title'] . $tab_error . '</a>';
+						echo '<a href="#tab=' . esc_attr( $tab_key ) . '" class="spf-arrow">' . wp_kses_post( $tab_icon ) . esc_html( $tab['title'] ) . esc_html( $tab_error ) . '</a>';
 
 						echo '<ul>';
 
@@ -621,7 +694,7 @@ if ( ! class_exists( 'SP_PC_Options' ) ) {
 							$sub_error = $this->error_check( $sub );
 							$sub_icon  = ( ! empty( $sub['icon'] ) ) ? '<i class="' . $sub['icon'] . '"></i>' : '';
 
-							echo '<li class="spf-tab-depth-1"><a id="spf-tab-link-' . $tab_key . '" href="#tab=' . $tab_key . '">' . $sub_icon . $sub['title'] . $sub_error . '</a></li>';
+							echo '<li class="spf-tab-depth-1"><a id="spf-tab-link-' . esc_attr( $tab_key ) . '" href="#tab=' . esc_attr( $tab_key ) . '">' . wp_kses_post( $sub_icon ) . esc_html( $sub['title'] ) . esc_html( $sub_error ) . '</a></li>';
 
 							$tab_key++;
 						}
@@ -632,7 +705,7 @@ if ( ! class_exists( 'SP_PC_Options' ) ) {
 
 					} else {
 
-						echo '<li class="spf-tab-depth-0"><a id="spf-tab-link-' . $tab_key . '" href="#tab=' . $tab_key . '">' . $tab_icon . $tab['title'] . $tab_error . '</a></li>';
+						echo '<li class="spf-tab-depth-0"><a id="spf-tab-link-' . esc_attr( $tab_key ) . '" href="#tab=' . esc_attr( $tab_key ) . '">' . wp_kses_post( $tab_icon ) . esc_html( $tab['title'] ) . esc_html( $tab_error ) . '</a></li>';
 
 						$tab_key++;
 					}
@@ -655,9 +728,9 @@ if ( ! class_exists( 'SP_PC_Options' ) ) {
 				$onload       = ( ! $has_nav ) ? ' spf-onload' : '';
 				$section_icon = ( ! empty( $section['icon'] ) ) ? '<i class="spf-icon ' . $section['icon'] . '"></i>' : '';
 
-				echo '<div id="spf-section-' . $section_key . '" class="spf-section' . $onload . '">';
-				echo ( $has_nav ) ? '<div class="spf-section-title"><h3>' . $section_icon . $section['title'] . '</h3></div>' : '';
-				echo ( ! empty( $section['description'] ) ) ? '<div class="spf-field spf-section-description">' . $section['description'] . '</div>' : '';
+				echo '<div id="spf-section-' . esc_attr( $section_key ) . '" class="spf-section' . esc_attr( $onload ) . '">';
+				echo ( $has_nav ) ? '<div class="spf-section-title"><h3>' . wp_kses_post( $section_icon ) . esc_html( $section['title'] ) . '</h3></div>' : '';
+				echo ( ! empty( $section['description'] ) ) ? '<div class="spf-field spf-section-description">' . esc_html( $section['description'] ) . '</div>' : '';
 
 				if ( ! empty( $section['fields'] ) ) {
 
@@ -700,12 +773,12 @@ if ( ! class_exists( 'SP_PC_Options' ) ) {
 				echo '<div class="spf-footer">';
 
 				echo '<div class="spf-buttons">';
-				echo '<input type="submit" name="spf_transient[save]" class="button button-primary spf-save' . $ajax_class . '" value="' . esc_html__( 'Save', 'smart-post-show' ) . '" data-save="' . esc_html__( 'Saving...', 'smart-post-show' ) . '">';
+				echo '<input type="submit" name="spf_transient[save]" class="button button-primary spf-save' . esc_attr( $ajax_class ) . '" value="' . esc_html__( 'Save', 'smart-post-show' ) . '" data-save="' . esc_html__( 'Saving...', 'smart-post-show' ) . '">';
 				echo ( $this->args['show_reset_section'] ) ? '<input type="submit" name="spf_transient[reset_section]" class="button button-secondary spf-reset-section spf-confirm" value="' . esc_html__( 'Reset Section', 'smart-post-show' ) . '" data-confirm="' . esc_html__( 'Are you sure to reset this section options?', 'smart-post-show' ) . '">' : '';
 				echo ( $this->args['show_reset_all'] ) ? '<input type="submit" name="spf_transient[reset]" class="button spf-reset-all spf-confirm" value="' . esc_html__( 'Reset All', 'smart-post-show' ) . '" data-confirm="' . esc_html__( 'Are you sure to reset all options?', 'smart-post-show' ) . '">' : '';
 				echo '</div>';
 
-				echo ( ! empty( $this->args['footer_text'] ) ) ? '<div class="spf-copyright">' . $this->args['footer_text'] . '</div>' : '';
+				echo ( ! empty( $this->args['footer_text'] ) ) ? '<div class="spf-copyright">' . esc_html( $this->args['footer_text'] ) . '</div>' : '';
 
 				echo '<div class="clear"></div>';
 				echo '</div>';
@@ -718,7 +791,7 @@ if ( ! class_exists( 'SP_PC_Options' ) ) {
 
 			echo '<div class="clear"></div>';
 
-			echo ( ! empty( $this->args['footer_after'] ) ) ? $this->args['footer_after'] : '';
+			echo ( ! empty( $this->args['footer_after'] ) ) ? wp_kses_post( $this->args['footer_after'] ) : '';
 
 			echo '</div>';
 

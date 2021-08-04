@@ -11,12 +11,23 @@
 if ( ! class_exists( 'SP_PC_Field_date' ) ) {
 	class SP_PC_Field_date extends SP_PC_Fields {
 
-
+		/**
+		 * The constructor.
+		 *
+		 * @param attributes $field The fields array.
+		 * @param string $value
+		 * @param string $unique
+		 * @param string $where
+		 * @param string $parent
+		 */
 		public function __construct( $field, $value = '', $unique = '', $where = '', $parent = '' ) {
-
-			 parent::__construct( $field, $value, $unique, $where, $parent );
+			parent::__construct( $field, $value, $unique, $where, $parent );
 		}
-
+		/**
+		 * The render method.
+		 *
+		 * @return void
+		 */
 		public function render() {
 
 			$default_settings = array(
@@ -26,7 +37,7 @@ if ( ! class_exists( 'SP_PC_Field_date' ) ) {
 			$view_options = ( ! empty( $this->field['settings'] ) ) ? $this->field['settings'] : array();
 			$view_options = wp_parse_args( $view_options, $default_settings );
 
-			echo $this->field_before();
+			echo wp_kses_post( $this->field_before() );
 
 			if ( ! empty( $this->field['from_to'] ) ) {
 
@@ -46,21 +57,26 @@ if ( ! class_exists( 'SP_PC_Field_date' ) ) {
 					)
 				);
 
-				echo '<label class="spf--from">' . $args['text_from'] . ' <input type="text" name="' . $this->field_name( '[from]' ) . '" value="' . $value['from'] . '"' . $this->field_attributes() . '/></label>';
-				echo '<label class="spf--to">' . $args['text_to'] . ' <input type="text" name="' . $this->field_name( '[to]' ) . '" value="' . $value['to'] . '"' . $this->field_attributes() . '/></label>';
+				echo '<label class="spf--from">' . esc_html( $args['text_from'] ) . ' <input type="text" name="' . esc_attr( $this->field_name( '[from]' ) ) . '" value="' . esc_attr( $value['from'] ) . '"' . wp_kses_post( $this->field_attributes() ) . '/></label>';
+				echo '<label class="spf--to">' . esc_html( $args['text_to'] ) . ' <input type="text" name="' . esc_attr( $this->field_name( '[to]' ) ) . '" value="' . esc_attr( $value['to'] ) . '"' . wp_kses_post( $this->field_attributes() ) . '/></label>';
 
 			} else {
 
-				echo '<input type="text" name="' . $this->field_name() . '" value="' . $this->value . '"' . $this->field_attributes() . '/>';
+				echo '<input type="text" name="' . esc_attr( $this->field_name() ) . '" value="' . esc_attr( $this->value ) . '"' . wp_kses_post( $this->field_attributes() ) . '/>';
 
 			}
 
 			echo '<div class="spf-date-settings" data-settings="' . esc_attr( json_encode( $view_options ) ) . '"></div>';
 
-			echo $this->field_after();
+			echo wp_kses_post( $this->field_after() );
 
 		}
 
+		/**
+		 * Enqueue Date Picker.
+		 *
+		 * @return void
+		 */
 		public function enqueue() {
 
 			if ( ! wp_script_is( 'jquery-ui-datepicker' ) ) {

@@ -52,7 +52,7 @@ if ( ! class_exists( 'SP_PC_Fields' ) ) {
 
 			if ( ! empty( $attributes ) ) {
 				foreach ( $attributes as $key => $value ) {
-					if ( $value === 'only-key' ) {
+					if ( 'only-key' === $value ) {
 						$atts .= ' ' . $key;
 					} else {
 						$atts .= ' ' . $key . '="' . $value . '"';
@@ -85,6 +85,7 @@ if ( ! class_exists( 'SP_PC_Fields' ) ) {
 		 * @param array   $type       post types.
 		 * @param boolean $term      post term.
 		 * @param array   $query_args post term.
+		 * @param array   $field_unique unique id.
 		 *
 		 * @return statement
 		 */

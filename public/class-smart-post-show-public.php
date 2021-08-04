@@ -110,111 +110,13 @@ class Smart_Post_Show_Public {
 	}
 
 	/**
-	 * PCP shortcode markup wrapper classes.
-	 *
-	 * @param string $layout_preset The selected layout name.
-	 * @param int    $shortcode_id The shortcode ID.
-	 */
-	// public static function pcp_wrapper_classes( $layout_preset, $shortcode_id ) {
-	// $wrapper_class = "sp-pcp-section sp-pcp-container pcp-wrapper-{$shortcode_id}";
-	// switch ( $layout_preset ) {
-	// case 'carousel_layout':
-	// $wrapper_class .= ' pcp-carousel-wrapper';
-	// break;
-	// }
-	// echo esc_attr( $wrapper_class );
-	// }
-
-	/**
-	 * Shortcode Wrapper data attributes.
-	 *
-	 * @param int $shortcode_id The shortcode ID.
-	 * @return void
-	 */
-	// public static function wrapper_data( $shortcode_id ) {
-	// $wrapper_data = " data-pagination= 'no_ajax'";
-
-	// if ( $shortcode_id ) {
-	// $wrapper_data .= " data-sid={$shortcode_id}";
-	// }
-	// echo esc_html( $wrapper_data );
-	// }
-
-	/**
-	 * HTML classes for Post.
-	 *
-	 * @return string
-	 */
-	// public static function pcp_alt_post_class() {
-	// $pcp_alt_post_class = 'sp-pcp-post';
-	// return apply_filters( 'post_post_class_name', $pcp_alt_post_class );
-	// }
-
-	/**
-	 * Post responsive columns class.
-	 *
-	 * @param string $layout Layout preset.
-	 * @param string $columns Columns number.
-	 * @return string
-	 */
-	// public static function pcp_post_responsive_columns( $layout, $columns ) {
-	// $pcp_post_columns = '';
-	// if ( 'carousel_layout' === $layout ) {
-	// $pcp_post_columns .= ' swiper-slide swiper-lazy';
-	// } else {
-	// $pcp_post_columns .= " sp-pcp-col-xs-$columns[mobile] sp-pcp-col-sm-$columns[mobile_landscape] sp-pcp-col-md-$columns[tablet] sp-pcp-col-lg-$columns[desktop] sp-pcp-col-xl-$columns[lg_desktop]";
-	// }
-	// return $pcp_post_columns;
-	// }
-
-	/**
-	 * Post Loop.
-	 *
-	 * @param array  $options Views options.
-	 * @param string $layout Layout preset.
-	 * @param array  $sorter Post sorting options.
-	 * @param int    $scode_id Shortcode ID.
-	 * @return void
-	 */
-	public static function ppcp_post_loop( $options, $layout, $sorter, $scode_id ) {
-		global $post;
-		$number_of_columns = SP_PC_Functions::pcp_metabox_value( 'pcp_number_of_columns', $options );
-		?>
-		<!-- <div class="<?php echo esc_attr( self::pcp_post_responsive_columns( $layout, $number_of_columns ) ); ?>">
-			<div class="sp-pcp-post pcp-item-<?php echo esc_attr( $post->ID ); ?>" data-id="<?php echo esc_attr( $post->ID ); ?>">
-				<?php
-					SP_PC_HTML::pcp_post_content_with_thumb( $sorter, $layout, $scode_id, $post, $options );
-				?>
-			</div>
-		</div> -->
-		<?php
-	}
-
-	/**
-	 * Get all query posts.
-	 *
-	 * @param array  $options Views options.
-	 * @param array  $layout Layout preset.
-	 * @param array  $sorter  Post sorting options.
-	 * @param object $pcp_query post query.
-	 * @param int    $view_id Shortcode ID.
-	 * @return void
-	 */
-	// public static function pcp_get_posts( $options, $layout, $sorter, $pcp_query, $view_id ) {
-	// $pcp_count = 1;
-	// while ( $pcp_query->have_posts() ) {
-	// $pcp_query->the_post();
-	// self::pcp_post_loop( $options, $layout, $sorter, $view_id );
-	// $pcp_count++;
-	// }
-	// wp_reset_postdata();
-	// }
-	/**
 	 * Full html show.
 	 *
 	 * @param array $view_options all options.
 	 * @param array $layout show layout.
 	 * @param array $pcp_gl_id Shortcode ID.
+	 * @param array $section_title Shortcode section title.
+	 * @return mixed
 	 */
 	public static function pc_html_show( $view_options, $layout, $pcp_gl_id, $section_title ) {
 		$pcp_settings         = get_option( 'sp_post_carousel_settings' );
@@ -252,16 +154,13 @@ class Smart_Post_Show_Public {
 			return;
 		}
 		$pcp_gl_id = $attribute['id']; // Smart Post Show global ID for Shortcode metaboxes.
-		// Setting options.
-		// $pcp_settings = get_option( 'sp_post_carousel_settings' );
+
 		// Preset Layouts.
 		$layout = get_post_meta( $pcp_gl_id, 'sp_pcp_layouts', true );
 
 		// All the visible options for the Shortcode like – Global, Filter, Display, Popup, Typography etc.
-
 		$view_options  = get_post_meta( $pcp_gl_id, 'sp_pcp_view_options', true );
 		$section_title = get_the_title( $pcp_gl_id );
-		// $options       = $view_options;
 		ob_start();
 		SP_PC_Output::pc_html_show( $view_options, $layout, $pcp_gl_id, $section_title );
 		return ob_get_clean();

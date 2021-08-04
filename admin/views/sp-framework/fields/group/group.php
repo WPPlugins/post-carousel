@@ -9,11 +9,24 @@
  */
 if ( ! class_exists( 'SP_PC_Field_group' ) ) {
 	class SP_PC_Field_group extends SP_PC_Fields {
-
+		/**
+		 * The constructor.
+		 *
+		 * @param [type] $field
+		 * @param string $value
+		 * @param string $unique
+		 * @param string $where
+		 * @param string $parent
+		 */
 		public function __construct( $field, $value = '', $unique = '', $where = '', $parent = '' ) {
 			parent::__construct( $field, $value, $unique, $where, $parent );
 		}
 
+		/**
+		 * The render method.
+		 *
+		 * @return void
+		 */
 		public function render() {
 
 			$args = wp_parse_args(
@@ -39,7 +52,7 @@ if ( ! class_exists( 'SP_PC_Field_group' ) ) {
 
 			} else {
 
-				echo $this->field_before();
+				echo wp_kses_post( $this->field_before() );
 
 				echo '<div class="spf-cloneable-item spf-cloneable-hidden">';
 
@@ -52,7 +65,7 @@ if ( ! class_exists( 'SP_PC_Field_group' ) ) {
 				echo '<h4 class="spf-cloneable-title">';
 				echo '<span class="spf-cloneable-text">';
 				echo ( $title_number ) ? '<span class="spf-cloneable-title-number"></span>' : '';
-				echo ( $title_prefix ) ? '<span class="spf-cloneable-title-prefix">' . $title_prefix . '</span>' : '';
+				echo ( $title_prefix ) ? '<span class="spf-cloneable-title-prefix">' . esc_html( $title_prefix ) . '</span>' : '';
 				echo ( $title_auto ) ? '<span class="spf-cloneable-value"><span class="spf-cloneable-placeholder"></span></span>' : '';
 				echo '</span>';
 				echo '</h4>';
@@ -70,7 +83,7 @@ if ( ! class_exists( 'SP_PC_Field_group' ) ) {
 
 				echo '</div>';
 
-				echo '<div class="spf-cloneable-wrapper spf-data-wrapper" data-title-number="' . $title_number . '" data-unique-id="' . $this->unique . '" data-field-id="[' . $this->field['id'] . ']" data-max="' . $args['max'] . '" data-min="' . $args['min'] . '">';
+				echo '<div class="spf-cloneable-wrapper spf-data-wrapper" data-title-number="' . esc_attr( $title_number ) . '" data-unique-id="' . esc_attr( $this->unique ) . '" data-field-id="[' . esc_attr( $this->field['id'] ) . ']" data-max="' . esc_attr( $args['max'] ) . '" data-min="' . esc_attr( $args['min'] ) . '">';
 
 				if ( ! empty( $this->value ) ) {
 
@@ -78,7 +91,7 @@ if ( ! class_exists( 'SP_PC_Field_group' ) ) {
 
 					foreach ( $this->value as $value ) {
 
-						$first_id    = ( isset( $this->field['fields'][0]['id'] ) ) ? $this->field['fields'][0]['id'] : '';
+						$first_id = ( isset( $this->field['fields'][0]['id'] ) ) ? $this->field['fields'][0]['id'] : '';
 
 						$first_value = ( isset( $value[ $first_id ] ) ) ? $value[ $first_id ] : '';
 
@@ -92,9 +105,9 @@ if ( ! class_exists( 'SP_PC_Field_group' ) ) {
 
 						echo '<h4 class="spf-cloneable-title">';
 						echo '<span class="spf-cloneable-text">';
-						echo ( $title_number ) ? '<span class="spf-cloneable-title-number">' . ( $num + 1 ) . ' . </span>' : '';
-						echo ( $title_prefix ) ? '<span class="spf-cloneable-title-prefix">' . $title_prefix . '</span>' : '';
-						echo ( $title_auto ) ? '<span class="spf-cloneable-value">' . $first_value . '</span>' : '';
+						echo ( $title_number ) ? '<span class="spf-cloneable-title-number">' . esc_html( ( $num + 1 ) ) . ' . </span>' : '';
+						echo ( $title_prefix ) ? '<span class="spf-cloneable-title-prefix">' . esc_html( $title_prefix ) . '</span>' : '';
+						echo ( $title_auto ) ? '<span class="spf-cloneable-value">' . esc_html( $first_value ) . '</span>' : '';
 						echo '</span>';
 						echo '</h4>';
 
@@ -121,17 +134,22 @@ if ( ! class_exists( 'SP_PC_Field_group' ) ) {
 
 				echo '</div>';
 
-				echo '<div class="spf-cloneable-alert spf-cloneable-max">' . esc_html__( 'You can not add more than', 'smart-post-show' ) . ' ' . $args['max'] . '</div>';
-				echo '<div class="spf-cloneable-alert spf-cloneable-min">' . esc_html__( 'You can not remove less than', 'smart-post-show' ) . ' ' . $args['min'] . '</div>';
+				echo '<div class="spf-cloneable-alert spf-cloneable-max">' . esc_html__( 'You can not add more than', 'smart-post-show' ) . ' ' . esc_html( $args['max'] ) . '</div>';
+				echo '<div class="spf-cloneable-alert spf-cloneable-min">' . esc_html__( 'You can not remove less than', 'smart-post-show' ) . ' ' . esc_html( $args['min'] ) . '</div>';
 
-				echo '<a href="#" class="button button-primary spf-cloneable-add">' . $args['button_title'] . '</a>';
+				echo '<a href="#" class="button button-primary spf-cloneable-add">' . esc_html( $args['button_title'] ) . '</a>';
 
-				echo $this->field_after();
+				echo wp_kses_post( $this->field_after() );
 
 			}
 
 		}
 
+		/**
+		 * Enqueue Accordion UI.
+		 *
+		 * @return void
+		 */
 		public function enqueue() {
 
 			if ( ! wp_script_is( 'jquery-ui-accordion' ) ) {

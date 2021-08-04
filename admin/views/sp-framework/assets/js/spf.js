@@ -3034,36 +3034,43 @@
     var data = {
       action: 'sps_get_taxonomies',
       pcp_post_types: $(this).val(),
-      ajax_nonce: $('#spf_pcp_metabox_noncesp_pcp_view_options').val()
+      nonce: $('#spf_pcp_metabox_noncesp_pcp_view_options').val()
     }
-    $.post(ajaxurl, data, function (resp) {
-      $('.sp_pcp_post_taxonomy select').html(resp)
+    $.post(ajaxurl, data, function (response) {
+      $('.sp_pcp_post_taxonomy select').html(response)
       $('.sp_pcp_post_taxonomy select').trigger('chosen:updated')
     })
   })
-
   // Update terms list on the change of post taxonomy.
-  $('.sp_pcp_post_taxonomy select').change(function (event) {
-    event.preventDefault()
+  $(document).on('change', '.sp_pcp_post_taxonomy select', function (e) {
+    e.preventDefault();
     var taxSelector = $(this)
     var data = {
       action: 'sps_get_terms', // Callback function.
       pcp_post_taxonomy: $(this).val(),
-      ajax_nonce: $('#spf_pcp_metabox_noncesp_pcp_view_options').val()
+      nonce: $('#spf_pcp_metabox_noncesp_pcp_view_options').val()
     }
-    $.post(ajaxurl, data, function (resp) {
+    $.ajax({
+      type: "POST",
+      url: ajaxurl,
+      data: data,
+      error: function (response) {
+        console.log(response)
+      },
+      success: function (response) {
       $(taxSelector)
         .parent()
         .parent('.sp_pcp_post_taxonomy')
         .next('.sp_pcp_taxonomy_terms')
         .find('select')
-        .html(resp)
+        .html(response)
       $(taxSelector)
         .parent()
         .parent('.sp_pcp_post_taxonomy')
         .next('.sp_pcp_taxonomy_terms')
         .find('select')
         .trigger('chosen:updated')
+       }
     })
   })
 

@@ -14,6 +14,11 @@ if ( ! class_exists( 'SP_PC_Field_image_sizes' ) ) {
 			parent::__construct( $field, $value, $unique, $where, $parent );
 		}
 
+		/**
+		 * Render method.
+		 *
+		 * @return void
+		 */
 		public function render() {
 
 			$args = wp_parse_args(
@@ -27,7 +32,7 @@ if ( ! class_exists( 'SP_PC_Field_image_sizes' ) ) {
 
 			$this->value = ( is_array( $this->value ) ) ? $this->value : array_filter( (array) $this->value );
 
-			echo $this->field_before();
+			echo wp_kses_post( $this->field_before() );
 
 			// Get the image sizes.
 			global $_wp_additional_image_sizes;
@@ -59,10 +64,8 @@ if ( ! class_exists( 'SP_PC_Field_image_sizes' ) ) {
 				)
 			);
 
-			// if ( ! empty( $this->field['options'] ) ) {
 			if ( ! empty( $sizes ) ) {
 
-				// $options          = ( is_array( $this->field['options'] ) ) ? $this->field['options'] : $this->field_data( $this->field['options'] );
 				$multiple_name    = ( $args['multiple'] ) ? '[]' : '';
 				$multiple_attr    = ( $args['multiple'] ) ? ' multiple="multiple"' : '';
 				$chosen_rtl       = ( is_rtl() ) ? ' chosen-rtl' : '';
@@ -71,13 +74,13 @@ if ( ! class_exists( 'SP_PC_Field_image_sizes' ) ) {
 
 				if ( ! empty( $sizes ) ) {
 
-					echo '<select name="' . $this->field_name( $multiple_name ) . '"' . $multiple_attr . $chosen_attr . $placeholder_attr . $this->field_attributes() . '>';
+					echo '<select name="' . esc_attr( $this->field_name( $multiple_name ) ) . '"' . esc_attr( $multiple_attr . $chosen_attr ) . wp_kses_post( $placeholder_attr . $this->field_attributes() ) . '>';
 
 					if ( $args['placeholder'] && empty( $args['multiple'] ) ) {
 						if ( ! empty( $args['chosen'] ) ) {
 							echo '<option value=""></option>';
 						} else {
-							echo '<option value="">' . $args['placeholder'] . '</option>';
+							echo '<option value="">' . esc_html( $args['placeholder'] ) . '</option>';
 						}
 					}
 
@@ -85,18 +88,18 @@ if ( ! class_exists( 'SP_PC_Field_image_sizes' ) ) {
 
 						if ( is_array( $option ) && ! empty( $option ) ) {
 
-							echo '<optgroup label="' . $option_key . '">';
+							echo '<optgroup label="' . esc_attr( $option_key ) . '">';
 
 							foreach ( $option as $sub_key => $sub_value ) {
 								$selected = ( in_array( $sub_key, $this->value ) ) ? ' selected' : '';
-								echo '<option value="' . $sub_key . '" ' . $selected . '>' . $sub_value . '</option>';
+								echo '<option value="' . esc_attr( $sub_key ) . '" ' . esc_attr( $selected ) . '>' . wp_kses_post( $sub_value ) . '</option>';
 							}
 
 							echo '</optgroup>';
 
 						} else {
 							$selected = ( in_array( $option_key, $this->value ) ) ? ' selected' : '';
-							echo '<option value="' . $option_key . '" ' . $selected . '>' . $option . '</option>';
+							echo '<option value="' . esc_attr( $option_key ) . '" ' . esc_attr( $selected ) . '>' . wp_kses_post( $option ) . '</option>';
 						}
 					}
 
@@ -104,12 +107,12 @@ if ( ! class_exists( 'SP_PC_Field_image_sizes' ) ) {
 
 				} else {
 
-					echo ( ! empty( $this->field['empty_message'] ) ) ? $this->field['empty_message'] : esc_html__( 'No image sizes found.', 'smart-post-show' );
+					echo ( esc_attr( ! empty( $this->field['empty_message'] ) ) ) ? esc_attr( $this->field['empty_message'] ) : esc_html__( 'No image sizes found.', 'smart-post-show' );
 
 				}
 			}
 
-			echo $this->field_after();
+			echo wp_kses_post( $this->field_after() );
 
 		}
 

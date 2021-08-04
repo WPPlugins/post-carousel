@@ -16,24 +16,33 @@ if ( ! function_exists( 'pcp_get_option' ) ) {
 }
 
 /**
- * Populate the taxonomy name list to he select option.
+ * Populate the taxonomy name list to the select option.
  *
  * @return void
  */
 function sps_get_taxonomies() {
 	// Check for nonce security.
-	check_ajax_referer( 'spf_pcp_metabox_nonce', wp_unslash( $_POST['ajax_nonce'] ), false );
-	$the_pcp_post_types = wp_unslash( $_POST['pcp_post_types'] );
-	$sp_post_types      = $the_pcp_post_types ? $the_pcp_post_types : get_post_types( [], 'names' );
+	$nonce = ( ! empty( $_POST['nonce'] ) ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
+	// Check for nonce security.
+	if ( wp_verify_nonce( $nonce, 'spf_pcp_metabox_nonce' ) ) {
+		$capability = apply_filters( 'sp_pc_dashboard_capability', 'manage_options' );
+		if ( current_user_can( $capability ) ) {
+			$the_pcp_post_types = ( ! empty( $_POST['pcp_post_types'] ) ) ? sanitize_text_field( wp_unslash( $_POST['pcp_post_types'] ) ) : '';
+			$sp_post_types      = $the_pcp_post_types ? $the_pcp_post_types : get_post_types( array(), 'names' );
 
-	$taxonomy_names = get_object_taxonomies( $sp_post_types, 'names' );
-	if ( ! is_wp_error( $taxonomy_names ) && ! empty( $taxonomy_names ) ) {
-		echo '<option value="">' . __( 'Select Taxonomy', 'smart-post-show' ) . '</option>';
-		foreach ( $taxonomy_names as $taxonomy => $label ) {
-			echo '<option value="' . $label . '">' . $label . '</option>';
+			$taxonomy_names = get_object_taxonomies( $sp_post_types, 'names' );
+			if ( ! is_wp_error( $taxonomy_names ) && ! empty( $taxonomy_names ) ) {
+				echo '<option value="">' . esc_html__( 'Select Taxonomy', 'smart-post-show' ) . '</option>';
+				foreach ( $taxonomy_names as $taxonomy => $label ) {
+					echo '<option value="' . esc_attr( $label ) . '">' . esc_html( $label ) . '</option>';
+				}
+			}
+		} else {
+				wp_send_json_error( array( 'error' => esc_html__( 'You do not have required permissions to access.', 'smart-post-show' ) ) );
 		}
+	} else {
+		wp_send_json_error( array( 'error' => esc_html__( 'Error: Nonce verification has failed. Please try again.', 'smart-post-show' ) ) );
 	}
-	die( 0 );
 }
 add_action( 'wp_ajax_sps_get_taxonomies', 'sps_get_taxonomies' );
 
@@ -43,119 +52,32 @@ add_action( 'wp_ajax_sps_get_taxonomies', 'sps_get_taxonomies' );
  * @return void
  */
 function sps_get_terms() {
+	$nonce = ( ! empty( $_POST['nonce'] ) ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
 	// Check for nonce security.
-	check_ajax_referer( 'spf_pcp_metabox_nonce', wp_unslash( $_POST['ajax_nonce'] ), false );
-	$the_pcp_taxonomy = wp_unslash( $_POST['pcp_post_taxonomy'] );
-	$sp_post_types    = get_post_types( [], 'names' );
-	$pcp_taxonomy     = $the_pcp_taxonomy ? $the_pcp_taxonomy : get_object_taxonomies( $sp_post_types, 'names' );
-	if ( version_compare( get_bloginfo( 'version' ), '4.5', '>=' ) ) {
-		$terms = get_terms( array( 'taxonomy' => $pcp_taxonomy ) );
-	} else {
-		$terms = get_terms( array( $pcp_taxonomy ) );
-	}
-
-	foreach ( $terms as $key => $value ) {
-		echo '<option value="' . $value->term_id . '">' . $value->name . '</option>';
-	}
-	wp_die();
-}
-add_action( 'wp_ajax_sps_get_terms', 'sps_get_terms' );
-
-
-if ( ! function_exists( 'sps_get_icons' ) ) {
-	/**
-	 *
-	 * Get icons from admin ajax
-	 *
-	 * @since 1.0.0
-	 * @version 1.0.0
-	 */
-	function sps_get_icons() {
-
-		if ( ! empty( $_POST['nonce'] ) && wp_verify_nonce( $_POST['nonce'], 'spf_icon_nonce' ) ) {
-
-			ob_start();
-
-			SP_PC::include_plugin_file( 'fields/icon/default-icons.php' );
-
-			$icon_lists = apply_filters( 'spf_field_icon_add_icons', spf_get_default_icons() );
-
-			if ( ! empty( $icon_lists ) ) {
-
-				foreach ( $icon_lists as $list ) {
-
-					echo ( count( $icon_lists ) >= 2 ) ? '<div class="spf-icon-title">' . $list['title'] . '</div>' : '';
-
-					foreach ( $list['icons'] as $icon ) {
-						echo '<a class="spf-icon-tooltip" data-spf-icon="' . $icon . '" title="' . $icon . '"><span class="spf-icon spf-selector"><i class="' . $icon . '"></i></span></a>';
-					}
-				}
+	if ( wp_verify_nonce( $nonce, 'spf_pcp_metabox_nonce' ) ) {
+		$capability = apply_filters( 'sp_pc_dashboard_capability', 'manage_options' );
+		if ( current_user_can( $capability ) ) {
+			$the_pcp_taxonomy = ( ! empty( $_POST['pcp_post_taxonomy'] ) ) ? sanitize_text_field( wp_unslash( $_POST['pcp_post_taxonomy'] ) ) : '';
+			$sp_post_types    = get_post_types( array(), 'names' );
+			$pcp_taxonomy     = $the_pcp_taxonomy ? $the_pcp_taxonomy : get_object_taxonomies( $sp_post_types, 'names' );
+			if ( version_compare( get_bloginfo( 'version' ), '4.5', '>=' ) ) {
+				$terms = get_terms( array( 'taxonomy' => $pcp_taxonomy ) );
 			} else {
-				echo '<div class="spf-text-error">' . esc_html__( 'No data provided by developer', 'smart-post-show' ) . '</div>';
+				$terms = get_terms( array( $pcp_taxonomy ) );
 			}
 
-			wp_send_json_success( array( 'content' => ob_get_clean() ) );
-
+			foreach ( $terms as $key => $value ) {
+				echo '<option value="' . esc_attr( $value->term_id ) . '">' . esc_html( $value->name ) . '</option>';
+			}
 		} else {
-
-			wp_send_json_error( array( 'error' => esc_html__( 'Error: Nonce verification has failed. Please try again.', 'smart-post-show' ) ) );
-
+				wp_send_json_error( array( 'error' => esc_html__( 'You do not have required permissions to access.', 'smart-post-show' ) ) );
 		}
-
-	}
-	add_action( 'wp_ajax_spf-get-icons', 'sps_get_icons' );
-}
-
-if ( ! function_exists( 'spf_export' ) ) {
-
-	/**
-	 *
-	 * Export
-	 *
-	 * @since 1.0.0
-	 * @version 1.0.0
-	 */
-	function spf_export() {
-
-		if ( ! empty( $_GET['export'] ) && ! empty( $_GET['nonce'] ) && wp_verify_nonce( $_GET['nonce'], 'spf_backup_nonce' ) ) {
-			header( 'Content-Type: application/json' );
-			header( 'Content-disposition: attachment; filename=backup-' . gmdate( 'd-m-Y' ) . '.json' );
-			header( 'Content-Transfer-Encoding: binary' );
-			header( 'Pragma: no-cache' );
-			header( 'Expires: 0' );
-			echo json_encode( get_option( wp_unslash( $_GET['export'] ) ) );
-		}
-		die();
-	}
-	add_action( 'wp_ajax_spf-export', 'spf_export' );
-}
-
-if ( ! function_exists( 'spf_import_ajax' ) ) {
-	/**
-	 *
-	 * Import Ajax
-	 *
-	 * @since 1.0.0
-	 * @version 1.0.0
-	 */
-	function spf_import_ajax() {
-
-		if ( ! empty( $_POST['import_data'] ) && ! empty( $_POST['unique'] ) && ! empty( $_POST['nonce'] ) && wp_verify_nonce( $_POST['nonce'], 'spf_backup_nonce' ) ) {
-			$import_data = json_decode( wp_unslash( trim( $_POST['import_data'] ) ), true );
-
-			if ( is_array( $import_data ) ) {
-
-				update_option( wp_unslash( $_POST['unique'] ), wp_unslash( $import_data ) );
-				wp_send_json_success();
-
-			}
-		}
-
+	} else {
 		wp_send_json_error( array( 'error' => esc_html__( 'Error: Nonce verification has failed. Please try again.', 'smart-post-show' ) ) );
-
 	}
-	add_action( 'wp_ajax_spf-import', 'spf_import_ajax' );
 }
+
+	add_action( 'wp_ajax_sps_get_terms', 'sps_get_terms' );
 
 if ( ! function_exists( 'spf_reset_ajax' ) ) {
 
@@ -167,14 +89,16 @@ if ( ! function_exists( 'spf_reset_ajax' ) ) {
 	 * @version 1.0.0
 	 */
 	function spf_reset_ajax() {
-
-		if ( ! empty( $_POST['unique'] ) && ! empty( $_POST['nonce'] ) && wp_verify_nonce( $_POST['nonce'], 'spf_backup_nonce' ) ) {
-			delete_option( wp_unslash( $_POST['unique'] ) );
-			wp_send_json_success();
+		$nonce  = ( ! empty( $_POST['nonce'] ) ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
+		$unique = ( ! empty( $_POST['unique'] ) ) ? sanitize_text_field( wp_unslash( $_POST['unique'] ) ) : '';
+		if ( ! wp_verify_nonce( $nonce, 'spf_backup_nonce' ) ) {
+			wp_send_json_error( array( 'error' => esc_html__( 'Error: Nonce verification has failed. Please try again.', 'smart-post-show' ) ) );
 		}
 
-		wp_send_json_error( array( 'error' => esc_html__( 'Error: Nonce verification has failed. Please try again.', 'smart-post-show' ) ) );
+		// Success.
+			delete_option( $unique );
 
+			wp_send_json_success();
 	}
 	add_action( 'wp_ajax_spf-reset', 'spf_reset_ajax' );
 }
@@ -188,13 +112,15 @@ if ( ! function_exists( 'spf_chosen_ajax' ) ) {
 	 * @version 1.0.0
 	 */
 	function spf_chosen_ajax() {
-		if ( ! empty( $_POST['term'] ) && ! empty( $_POST['type'] ) && ! empty( $_POST['nonce'] ) && wp_verify_nonce( $_POST['nonce'], 'spf_chosen_ajax_nonce' ) ) {
+
+		$nonce = ( ! empty( $_POST['nonce'] ) ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
+		$type  = ( ! empty( $_POST['type'] ) ) ? sanitize_text_field( wp_unslash( $_POST['type'] ) ) : '';
+		$term  = ( ! empty( $_POST['term'] ) ) ? sanitize_text_field( wp_unslash( $_POST['term'] ) ) : '';
+		$query = ( ! empty( $_POST['query_args'] ) ) ? wp_kses_post_deep( wp_unslash( $_POST['query_args'] ) ) : array();
+		if ( wp_verify_nonce( $nonce, 'spf_chosen_ajax_nonce' ) ) {
 			$capability = apply_filters( 'spf_chosen_ajax_capability', 'manage_options' );
 			if ( current_user_can( $capability ) ) {
-				$type       = $_POST['type'];
-				$term       = $_POST['term'];
-				$query_args = ( ! empty( $_POST['query_args'] ) ) ? $_POST['query_args'] : array();
-				$options    = SP_PC_Fields::field_data( $type, $term, $query_args );
+				$options = SP_PC_Fields::field_data( $type, $term, $query );
 				wp_send_json_success( $options );
 			} else {
 				wp_send_json_error( array( 'error' => esc_html__( 'You do not have required permissions to access.', 'smart-post-show' ) ) );

@@ -40,7 +40,7 @@ if ( ! class_exists( 'SP_PC_Field_radio' ) ) {
 
 			$inline_class = ( $args['inline'] ) ? ' class="spf--inline-list"' : '';
 
-			echo $this->field_before();
+			echo wp_kses_post( $this->field_before() );
 
 			if ( isset( $this->field['options'] ) ) {
 
@@ -49,17 +49,17 @@ if ( ! class_exists( 'SP_PC_Field_radio' ) ) {
 
 				if ( is_array( $options ) && ! empty( $options ) ) {
 
-					echo '<ul' . $inline_class . '>';
+					echo '<ul' . wp_kses_post( $inline_class ) . '>';
 					foreach ( $options as $option_key => $pcp_metabox_value ) {
 
 						if ( is_array( $pcp_metabox_value ) && ! empty( $pcp_metabox_value ) ) {
 
 							echo '<li>';
 							echo '<ul>';
-							echo '<li><strong>' . $option_key . '</strong></li>';
+							echo '<li><strong>' . esc_html( $option_key ) . '</strong></li>';
 							foreach ( $pcp_metabox_value as $sub_key => $sub_value ) {
 								$checked = ( $sub_key == $this->value ) ? ' checked' : '';
-								echo '<li><label><input type="radio" name="' . $this->field_name() . '" value="' . $sub_key . '"' . $this->field_attributes() . $checked . '/> ' . $sub_value . '</label></li>';
+								echo '<li><label><input type="radio" name="' . esc_attr( $this->field_name() ) . '" value="' . esc_attr( $sub_key ) . '"' . wp_kses_post( $this->field_attributes() ) . esc_attr( $checked ) . '/> ' . wp_kses_post( $sub_value ) . '</label></li>';
 							}
 							echo '</ul>';
 							echo '</li>';
@@ -67,7 +67,7 @@ if ( ! class_exists( 'SP_PC_Field_radio' ) ) {
 						} else {
 
 							$checked = ( $option_key == $this->value ) ? ' checked' : '';
-							echo '<li><label><input type="radio" name="' . $this->field_name() . '" value="' . $option_key . '"' . $this->field_attributes() . $checked . '/> ' . $pcp_metabox_value . '</label></li>';
+							echo '<li><label><input type="radio" name="' . esc_attr( $this->field_name() ) . '" value="' . esc_attr( $option_key ) . '"' . wp_kses_post( $this->field_attributes() ) . esc_attr( $checked ) . '/> ' . esc_html( $pcp_metabox_value ) . '</label></li>';
 
 						}
 					}
@@ -75,15 +75,15 @@ if ( ! class_exists( 'SP_PC_Field_radio' ) ) {
 
 				} else {
 
-					echo ( ! empty( $this->field['empty_message'] ) ) ? $this->field['empty_message'] : esc_html__( 'No data provided for this option type.', 'smart-post-show' );
+					echo ( esc_html( ! empty( $this->field['empty_message'] ) ) ) ? esc_html( $this->field['empty_message'] ) : esc_html__( 'No data provided for this option type.', 'smart-post-show' );
 
 				}
 			} else {
 					$label = ( isset( $this->field['label'] ) ) ? $this->field['label'] : '';
-					echo '<label><input type="radio" name="' . $this->field_name() . '" value="1"' . $this->field_attributes() . checked( $this->value, 1, false ) . '/> ' . $label . '</label>';
+					echo '<label><input type="radio" name="' . esc_attr( $this->field_name() ) . '" value="1"' . wp_kses_post( $this->field_attributes() . checked( $this->value, 1, false ) ) . '/> ' . esc_html( $label ) . '</label>';
 			}
 
-			echo $this->field_after();
+			echo wp_kses_post( $this->field_after() );
 
 		}
 

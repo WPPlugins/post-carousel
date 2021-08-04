@@ -22,7 +22,7 @@ class SPS_Settings {
 	 */
 	public static function settings( $prefix ) {
 
-		$capability = sp_pc_dashboard_capability(); // TODO: filter is not working.
+		//// $capability = sp_pc_dashboard_capability(); // TODO: filter is not working.
 
 		SP_PC::createOptions(
 			$prefix,
@@ -38,7 +38,7 @@ class SPS_Settings {
 				'show_bar_menu'           => false,
 				'class'            => 'sp-pc-settings',
 				'framework_title'  => __( 'Smart Post Show', 'smart-post-show' ),
-				'menu_capability'  => $capability,
+				// 'menu_capability'  => $capability,
 			)
 		);
 

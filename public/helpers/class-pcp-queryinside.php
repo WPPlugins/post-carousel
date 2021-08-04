@@ -123,7 +123,7 @@ class SP_PC_QueryInside {
 							if ( $taxonomy ) {
 								if ( $terms ) {
 									$operator = isset( $tax_type['pcp_taxonomy_term_operator'] ) ? $tax_type['pcp_taxonomy_term_operator'] : '';
-									if ( 'AND' === $operator && 1 == count( $terms ) ) {
+									if ( 'AND' === $operator && 1 === count( $terms ) ) {
 										$operator = 'IN';
 									}
 									$tax_settings[] = array(

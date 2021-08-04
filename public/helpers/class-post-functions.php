@@ -16,6 +16,10 @@
 class SP_PC_Functions {
 	/**
 	 * WP Version compare
+	 *
+	 * @param int    $version_to_compare The WP version.
+	 * @param string $operator Compare operator.
+	 * @return mixed
 	 */
 	public static function wp_version_compare( $version_to_compare, $operator = '>=' ) {
 		if ( empty( $version_to_compare ) ) {
@@ -28,22 +32,10 @@ class SP_PC_Functions {
 	}
 
 	/**
-	 * Post title character limit.
-	 *
-	 * @param string  $pcp_title The post title.
-	 * @param integer $limit_length The length for the title.
-	 * @param string  $pcp_after_string The string after title.
-	 * @return statement
-	 */
-	// public static function limit_post_title( $pcp_title, $limit_length, $pcp_after_string = '...' ) {
-	// 	return mb_strimwidth( $pcp_title, 0, $limit_length, apply_filters( 'pcp_post_title_ellipsis', $pcp_after_string ) );
-	// }
-
-	/**
 	 * Tag name to full tag conversion.
 	 *
-	 * @param string $meta_tag Tag option.
-	 * @return return
+	 * @param array $meta_tag Tag option.
+	 * @return string
 	 */
 	public static function short_tag_to_html( $meta_tag ) {
 		$exclude_tag_string = '';
@@ -61,16 +53,15 @@ class SP_PC_Functions {
 	 * @return return
 	 */
 	public static function pcp_content( $view_options, $type ) {
-		// $post_content_length   = isset( $view_options['pcp_content_limit'] ) ? $view_options['pcp_content_limit'] : '';
 		global $wp_embed;
 		$post_content_ellipsis = isset( $view_options['post_content_ellipsis'] ) ? $view_options['post_content_ellipsis'] : '';
 		$pcp_strip_tags        = isset( $view_options['pcp_strip_tags'] ) ? $view_options['pcp_strip_tags'] : '';
 		$pcp_allow_tag_name    = isset( $view_options['pcp_allow_tag_name'] ) ? $view_options['pcp_allow_tag_name'] : '';
 		$allowed_tags          = explode( ',', $pcp_allow_tag_name );
-		if ( 'excerpt' === $type ) {
-			$pcp_post_content = get_the_excerpt();
-		} elseif ( 'full_content' === $type ) {
+		if ( 'full_content' === $type ) {
 			$pcp_post_content = get_the_content();
+		} else {
+			$pcp_post_content = get_the_excerpt();
 		}
 		$pcp_post_content = do_shortcode( $wp_embed->autoembed( wpautop( trim( $pcp_post_content ) ) ) );
 		return $pcp_post_content;
@@ -111,8 +102,8 @@ class SP_PC_Functions {
 		}
 
 		if ( ! empty( $thumb_id ) ) {
-			$image_sizes = isset( $post_thumb_setting['pcp_thumb_sizes'] ) ? $post_thumb_setting['pcp_thumb_sizes'] : '';
-			$image_src = wp_get_attachment_image_src( $thumb_id, $image_sizes );
+			$image_sizes  = isset( $post_thumb_setting['pcp_thumb_sizes'] ) ? $post_thumb_setting['pcp_thumb_sizes'] : '';
+			$image_src    = wp_get_attachment_image_src( $thumb_id, $image_sizes );
 			$image        = $image_src[0];
 			$image_width  = $image_src[1];
 			$image_height = $image_src[2];
@@ -139,47 +130,47 @@ class SP_PC_Functions {
 	public static function pcp_get_post_meta( $post_meta_fields, $meta_separator ) {
 		$i = 0;
 		foreach ( $post_meta_fields as $each_meta ) {
-			$selected_meta = $each_meta['select_post_meta'];
-			$meta_icon = ! empty( $each_meta['select_meta_icon'] ) ? sprintf( '<i class="' . $each_meta['select_meta_icon'] . '"></i>' ) : '';
+			$selected_meta  = $each_meta['select_post_meta'];
+			$meta_icon      = ! empty( $each_meta['select_meta_icon'] ) ? sprintf( '<i class="' . $each_meta['select_meta_icon'] . '"></i>' ) : '';
 			$meta_tag_start = apply_filters( 'pcp_post_meta_html_tag_start', '<li>' );
 			$meta_tag_end   = apply_filters( 'pcp_post_meta_html_tag_end', '</li>' );
 
 			switch ( $selected_meta ) {
 				case 'author':
 					if ( 0 < $i ) {
-						echo $meta_separator;
+						echo esc_html( $meta_separator );
 					}
-					echo $meta_tag_start;
+					echo wp_kses_post( $meta_tag_start );
 					?>
 					<i class="fa fa-user"></i>
-<a href="<?php echo esc_url( get_author_posts_url( get_the_author_meta( 'ID' ) ) ); ?>"
-	rel="author"><?php echo esc_html( get_the_author() ); ?></a>
+					<a href="<?php echo esc_url( get_author_posts_url( get_the_author_meta( 'ID' ) ) ); ?>"
+						rel="author"><?php echo esc_html( get_the_author() ); ?></a>
 					<?php
-					echo $meta_tag_end;
+					echo wp_kses_post( $meta_tag_end );
 					break;
 				case 'date':
 					if ( 0 < $i ) {
-						echo $meta_separator;
+						echo esc_html( $meta_separator );
 					}
-					echo $meta_tag_start;
+					echo wp_kses_post( $meta_tag_start );
 					?>
 					<i class="fa fa-calendar"></i>
 
 <time class="entry-date published updated"><?php echo esc_html( get_the_date() ); ?></time>
 					<?php
-					echo $meta_tag_end;
+					echo wp_kses_post( $meta_tag_end );
 					break;
 				case 'comment_count':
 					if ( ! post_password_required() && ( comments_open() || get_comments_number() ) ) {
 						if ( 0 < $i ) {
-							echo $meta_separator;
+							echo esc_html( $meta_separator );
 						}
-						echo $meta_tag_start;
+						echo wp_kses_post( $meta_tag_start );
 						?>
 						<i class="fa fa-comments-o"></i>
 							<a href="<?php the_permalink(); ?>"><?php echo esc_html( get_comments_number() ); ?></a>
 						<?php
-						echo $meta_tag_end;
+						echo wp_kses_post( $meta_tag_end );
 					}
 					break;
 			}
@@ -213,7 +204,7 @@ class SP_PC_Functions {
 	 * @return int
 	 */
 	public static function pcp_post_per_page( $limit, $post_per_page, $page ) {
-		$limit               = ( empty( $limit ) || $limit === '-1' ) ? 10000000 : $limit;
+		$limit               = ( empty( $limit ) || '-1' === $limit ) ? 1000000 : $limit;
 		$offset              = (int) $post_per_page * ( $page - 1 );
 		$final_post_per_page = $post_per_page;
 		if ( intval( $post_per_page ) > $limit - $offset ) {
@@ -225,14 +216,14 @@ class SP_PC_Functions {
 	/**
 	 * Pagination last page post
 	 *
-	 * @param [type] $limit total post limit.
-	 * @param [type] $post_per_page post per page.
-	 * @param [type] $total_page last post page.
+	 * @param int $limit total post limit.
+	 * @param int $post_per_page post per page.
+	 * @param int $total_page last post page.
 	 *
 	 * @return int.
 	 */
 	public static function pcp_last_page_post( $limit, $post_per_page, $total_page ) {
-		$limit              = ( empty( $limit ) || $limit === '-1' ) ? 10000000 : $limit;
+		$limit              = ( empty( $limit ) || '-1' === $limit ) ? 10000000 : $limit;
 		$offset             = $post_per_page * ( $total_page - 1 );
 		$pcp_last_page_post = $limit - $offset;
 		return $pcp_last_page_post;
