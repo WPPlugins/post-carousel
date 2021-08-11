@@ -65,12 +65,15 @@ class Class_SPSPS_Preview {
 		// All the visible options for the Shortcode like – Global, Filter, Display, Popup, Typography etc.
 		$view_options  = $settings['sp_pcp_view_options'];
 		$section_title = $settings['post_title'];
-		echo '<style>';
+		?><style>
+		<?php
 		$pcp_id     = $pcp_gl_id;
 		$custom_css = '';
 		include SP_PC_PATH . 'public/dynamic-css/dynamic-css.php';
-		echo $custom_css;
-		echo '</style>';
+		echo esc_html( $custom_css );
+		?>
+		</style>
+		<?php
 		SP_PC_Output::pc_html_show( $view_options, $layout, $pcp_gl_id, $section_title );
 		?>
 		<script src="<?php echo esc_url( SP_PC_URL ); ?>/admin/assets/js/preview.js"></script>

@@ -10,8 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-
-$layout_preset  = isset( $layouts['pcp_layout_preset'] ) ? $layouts['pcp_layout_preset'] : '';
+$layout_preset = isset( $layouts['pcp_layout_preset'] ) ? $layouts['pcp_layout_preset'] : '';
 // Section Title.
 if ( $view_options['section_title'] ) {
 	$section_title_margin_top    = $view_options['section_title_margin']['top'] > 0 ? $view_options['section_title_margin']['top'] . 'px' : 0;
@@ -38,15 +37,15 @@ if ( $post_sorter['pcp_post_title']['show_post_title'] ) {
 // Post Content.
 if ( $post_sorter['pcp_post_content']['show_post_content'] ) {
 	$_post_content_typography = $view_options['post_content_typography'];
-	$custom_css .= ".pcp-wrapper-{$pcp_id} .sp-pcp-post-content{color: {$_post_content_typography['color']}; }";
+	$custom_css              .= ".pcp-wrapper-{$pcp_id} .sp-pcp-post-content{color: {$_post_content_typography['color']}; }";
 }
 
-if ( 'carousel_layout' === $layout_preset   ) {
+if ( 'carousel_layout' === $layout_preset ) {
 	include SP_PC_PATH . '/public/dynamic-css/carousel-css.php';
 }
 
 // Post inner padding.
-$post_content_orientation   = $view_options['post_content_orientation'];
+$post_content_orientation = $view_options['post_content_orientation'];
 if ( 'overlay' !== $post_content_orientation ) {
 	$_post_inner_padding       = SP_PC_Functions::pcp_metabox_value( 'post_inner_padding_property', $view_options );
 	$post_inner_padding_unit   = $_post_inner_padding['unit'];
@@ -67,9 +66,9 @@ if ( 'none' !== $post_border_style ) {
 }
 
 // Post background color.
-$post_background_property = SP_PC_Functions::pcp_metabox_value( 'post_background_property', $view_options );
+$post_background_property    = SP_PC_Functions::pcp_metabox_value( 'post_background_property', $view_options );
 $post_border_radius_property = SP_PC_Functions::pcp_metabox_value( 'post_border_radius_property', $view_options );
-$custom_css              .= "#pcp_wrapper-{$pcp_id} .sp-pcp-post {border-radius: {$post_border_radius_property['all']};}";
+$custom_css                 .= "#pcp_wrapper-{$pcp_id} .sp-pcp-post {border-radius: {$post_border_radius_property['all']};}";
 if ( ! in_array( $post_content_orientation, array( 'overlay', 'overlay-box' ), true ) ) {
 	$custom_css .= "#pcp_wrapper-{$pcp_id} .sp-pcp-post{background-color: {$post_background_property};}";
 }
@@ -81,19 +80,19 @@ $post_thumb_css = $post_sorter['pcp_post_thumb'];
 
 // Post Meta.
 $_post_meta_typography = $view_options['post_meta_typography'];
-$custom_css .= ".pcp-wrapper-{$pcp_id} .sp-pcp-post-meta li,.pcp-wrapper-{$pcp_id} .sp-pcp-post-meta ul,.pcp-wrapper-{$pcp_id} .sp-pcp-post-meta li a{color: {$_post_meta_typography['color']};}";
-$custom_css .= ".pcp-wrapper-{$pcp_id} .sp-pcp-post-meta li a:hover{color: {$_post_meta_typography['hover_color']};}";
+$custom_css           .= ".pcp-wrapper-{$pcp_id} .sp-pcp-post-meta li,.pcp-wrapper-{$pcp_id} .sp-pcp-post-meta ul,.pcp-wrapper-{$pcp_id} .sp-pcp-post-meta li a{color: {$_post_meta_typography['color']};}";
+$custom_css           .= ".pcp-wrapper-{$pcp_id} .sp-pcp-post-meta li a:hover{color: {$_post_meta_typography['hover_color']};}";
 
 // Post ReadMore Settings.
 $post_content_settings = $post_sorter['pcp_post_content'];
 if ( $post_content_settings['show_read_more'] ) {
 		$_button_color = $post_content_settings['readmore_color_button'];
-		$custom_css .= "#pcp_wrapper-{$pcp_id} .pcp-readmore-link{ background: {$_button_color['bg']}; color: {$_button_color['standard']}; border-color: {$_button_color['border']}; } #pcp_wrapper-{$pcp_id} .pcp-readmore-link:hover { background: {$_button_color['hover_bg']}; color: {$_button_color['hover']}; border-color: {$_button_color['hover_border']}; }";
+		$custom_css   .= "#pcp_wrapper-{$pcp_id} .pcp-readmore-link{ background: {$_button_color['bg']}; color: {$_button_color['standard']}; border-color: {$_button_color['border']}; } #pcp_wrapper-{$pcp_id} .pcp-readmore-link:hover { background: {$_button_color['hover_bg']}; color: {$_button_color['hover']}; border-color: {$_button_color['hover_border']}; }";
 }
 
 // Pagination CSS and Live filter CSS.
 $show_pagination = isset( $view_options['show_post_pagination'] ) ? $view_options['show_post_pagination'] : '';
 if ( $show_pagination ) {
 	$pagination_btn_color = $view_options['pcp_pagination_btn_color'];
-	$custom_css .= "#pcp_wrapper-{$pcp_id} .pcp-post-pagination .page-numbers.current, #pcp_wrapper-{$pcp_id} .pcp-post-pagination a.active , #pcp_wrapper-{$pcp_id} .pcp-post-pagination a:hover{ color: {$pagination_btn_color['text_acolor']}; background: {$pagination_btn_color['active_background']}; border-color: {$pagination_btn_color['border_acolor']}; }#pcp_wrapper-{$pcp_id} .pcp-post-pagination .page-numbers, .pcp-post-pagination a{ background: {$pagination_btn_color['background']}; color:{$pagination_btn_color['text_color']}; border-color: {$pagination_btn_color['border_color']}; }";
+	$custom_css          .= "#pcp_wrapper-{$pcp_id} .pcp-post-pagination .page-numbers.current, #pcp_wrapper-{$pcp_id} .pcp-post-pagination a.active , #pcp_wrapper-{$pcp_id} .pcp-post-pagination a:hover{ color: {$pagination_btn_color['text_acolor']}; background: {$pagination_btn_color['active_background']}; border-color: {$pagination_btn_color['border_acolor']}; }#pcp_wrapper-{$pcp_id} .pcp-post-pagination .page-numbers, .pcp-post-pagination a{ background: {$pagination_btn_color['background']}; color:{$pagination_btn_color['text_color']}; border-color: {$pagination_btn_color['border_color']}; }";
 }
