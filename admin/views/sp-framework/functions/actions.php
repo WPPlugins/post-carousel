@@ -79,30 +79,6 @@ function sps_get_terms() {
 
 	add_action( 'wp_ajax_sps_get_terms', 'sps_get_terms' );
 
-if ( ! function_exists( 'spf_reset_ajax' ) ) {
-
-	/**
-	 *
-	 * Reset Ajax
-	 *
-	 * @since 1.0.0
-	 * @version 1.0.0
-	 */
-	function spf_reset_ajax() {
-		$nonce  = ( ! empty( $_POST['nonce'] ) ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
-		$unique = ( ! empty( $_POST['unique'] ) ) ? sanitize_text_field( wp_unslash( $_POST['unique'] ) ) : '';
-		if ( ! wp_verify_nonce( $nonce, 'spf_backup_nonce' ) ) {
-			wp_send_json_error( array( 'error' => esc_html__( 'Error: Nonce verification has failed. Please try again.', 'smart-post-show' ) ) );
-		}
-
-		// Success.
-			delete_option( $unique );
-
-			wp_send_json_success();
-	}
-	add_action( 'wp_ajax_spf-reset', 'spf_reset_ajax' );
-}
-
 if ( ! function_exists( 'spf_chosen_ajax' ) ) {
 	/**
 	 *
@@ -116,7 +92,7 @@ if ( ! function_exists( 'spf_chosen_ajax' ) ) {
 		$nonce = ( ! empty( $_POST['nonce'] ) ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
 		$type  = ( ! empty( $_POST['type'] ) ) ? sanitize_text_field( wp_unslash( $_POST['type'] ) ) : '';
 		$term  = ( ! empty( $_POST['term'] ) ) ? sanitize_text_field( wp_unslash( $_POST['term'] ) ) : '';
-		$query = ( ! empty( $_POST['query_args'] ) ) ? wp_kses_post_deep( wp_unslash( $_POST['query_args'] ) ) : array();
+		$query = ( ! empty( $_POST['query_args'] ) ) ? wp_kses_post_deep( wp_unslash( $_POST['query_args'] ) ) : array(); // phpcs:ignore
 		if ( wp_verify_nonce( $nonce, 'spf_chosen_ajax_nonce' ) ) {
 			$capability = apply_filters( 'spf_chosen_ajax_capability', 'manage_options' );
 			if ( current_user_can( $capability ) ) {

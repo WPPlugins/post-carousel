@@ -1,13 +1,14 @@
 <?php if ( ! defined( 'ABSPATH' ) ) {
 	die; } // Cannot access directly.
-/**
- *
- * Abstract Class
- *
- * @since 1.0.0
- * @version 1.0.0
- */
+
 if ( ! class_exists( 'SP_PC_Abstract' ) ) {
+	/**
+	 *
+	 * Abstract Class
+	 *
+	 * @since 1.0.0
+	 * @version 1.0.0
+	 */
 	abstract class SP_PC_Abstract {
 
 		/**
@@ -15,14 +16,14 @@ if ( ! class_exists( 'SP_PC_Abstract' ) ) {
 		 *
 		 * @var string
 		 */
-		public $abstract     = '';
+		public $abstract = '';
 
 		/**
 		 * $output_css variable
 		 *
 		 * @var string
 		 */
-		public $output_css   = '';
+		public $output_css = '';
 
 		/**
 		 * $typographies variable

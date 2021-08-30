@@ -1,27 +1,79 @@
 <?php if ( ! defined( 'ABSPATH' ) ) {
 	die; } // Cannot access directly.
-/**
- *
- * Options Class
- *
- * @since 1.0.0
- * @version 1.0.0
- */
+
 if ( ! class_exists( 'SP_PC_Options' ) ) {
+	/**
+	 * Options Class
+	 *
+	 * @since 1.0.0
+	 * @version 1.0.0
+	 */
 	class SP_PC_Options extends SP_PC_Abstract {
 
-		// constants.
-		public $unique       = '';
-		public $notice       = '';
-		public $abstract     = 'options';
-		public $sections     = array();
-		public $options      = array();
-		public $errors       = array();
-		public $pre_tabs     = array();
-		public $pre_fields   = array();
+		/**
+		 * Unique ID/Name
+		 *
+		 * @var string
+		 */
+		public $unique = '';
+		/**
+		 * Notice.
+		 *
+		 * @var string
+		 */
+		public $notice = '';
+		/**
+		 * Abstract.
+		 *
+		 * @var string
+		 */
+		public $abstract = 'options';
+		/**
+		 * Setions.
+		 *
+		 * @var array
+		 */
+		public $sections = array();
+		/**
+		 * Options
+		 *
+		 * @var array
+		 */
+		public $options = array();
+
+		/**
+		 * Errors.
+		 *
+		 * @var array
+		 */
+		public $errors = array();
+
+		/**
+		 * Pre tabs.
+		 *
+		 * @var array
+		 */
+		public $pre_tabs = array();
+
+		/**
+		 * Pre fields.
+		 *
+		 * @var array
+		 */
+		public $pre_fields = array();
+
+		/**
+		 * Pre sections.
+		 *
+		 * @var array
+		 */
 		public $pre_sections = array();
 
-		// default args.
+		/**
+		 * Default arguments.
+		 *
+		 * @var array
+		 */
 		public $args = array(
 
 			// framework title.
@@ -164,6 +216,12 @@ if ( ! class_exists( 'SP_PC_Options' ) ) {
 			return wp_list_sort( $result, array( 'priority' => 'ASC' ), 'ASC', true );
 		}
 
+		/**
+		 * Pre fields method.
+		 *
+		 * @param array $sections The sections.
+		 * @return $result
+		 */
 		public function pre_fields( $sections ) {
 
 			$result = array();
@@ -331,8 +389,8 @@ if ( ! class_exists( 'SP_PC_Options' ) ) {
 		public function set_options( $ajax = false ) {
 
 			// XSS ok.
-			// No worries, This "POST" requests is sanitizing in the below foreach. see #L380 - #L384
-			$response = ( $ajax && ! empty( $_POST['data'] ) ) ? json_decode( wp_unslash( trim( $_POST['data'] ) ), true ) : $_POST;
+			// No worries, This "POST" requests is sanitizing in the below foreach. see #L380 - #L384.
+			$response = ( $ajax && ! empty( $_POST['data'] ) ) ? json_decode( wp_unslash( trim( $_POST['data'] ) ), true ) : $_POST; // phpcs:ignore
 
 			// Set variables.
 			$data      = array();

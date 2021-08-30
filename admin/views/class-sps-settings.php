@@ -22,8 +22,6 @@ class SPS_Settings {
 	 */
 	public static function settings( $prefix ) {
 
-		//// $capability = sp_pc_dashboard_capability(); // TODO: filter is not working.
-
 		SP_PC::createOptions(
 			$prefix,
 			array(

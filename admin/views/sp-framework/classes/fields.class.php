@@ -18,6 +18,12 @@ if ( ! class_exists( 'SP_PC_Fields' ) ) {
 			$this->parent = $parent;
 		}
 
+		/**
+		 * Field name method.
+		 *
+		 * @param string $nested_name Nested field name.
+		 * @return string
+		 */
 		public function field_name( $nested_name = '' ) {
 
 			$field_id   = ( ! empty( $this->field['id'] ) ) ? $this->field['id'] : '';
@@ -33,6 +39,12 @@ if ( ! class_exists( 'SP_PC_Fields' ) ) {
 
 		}
 
+		/**
+		 * Field attributes.
+		 *
+		 * @param array $custom_atts Custom attributes.
+		 * @return mixed
+		 */
 		public function field_attributes( $custom_atts = array() ) {
 
 			$field_id   = ( ! empty( $this->field['id'] ) ) ? $this->field['id'] : '';
@@ -64,10 +76,20 @@ if ( ! class_exists( 'SP_PC_Fields' ) ) {
 
 		}
 
+		/**
+		 * Field before.
+		 *
+		 * @return mixed
+		 */
 		public function field_before() {
 			return ( ! empty( $this->field['before'] ) ) ? $this->field['before'] : '';
 		}
 
+		/**
+		 * Field after.
+		 *
+		 * @return mixed
+		 */
 		public function field_after() {
 
 			$output  = ( ! empty( $this->field['after'] ) ) ? $this->field['after'] : '';

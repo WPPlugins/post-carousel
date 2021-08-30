@@ -1,14 +1,15 @@
 <?php if ( ! defined( 'ABSPATH' ) ) {
 	die; } // Cannot a cess directly.
 
-/**
- *
- * Setup Class
- *
- * @since 1.0.0
- * @version 1.0.0
- */
 if ( ! class_exists( 'SP_PC' ) ) {
+
+	/**
+	 *
+	 * Setup Class
+	 *
+	 * @since 1.0.0
+	 * @version 1.0.0
+	 */
 	class SP_PC {
 
 		/**

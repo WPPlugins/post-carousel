@@ -206,11 +206,12 @@ class Smart_Post_Show_Admin {
 	/**
 	 * Redirect after active
 	 *
-	 * @param $plugin
+	 * @param string $plugin The plugin help page.
 	 */
-	function redirect_help_page( $plugin ) {
+	public function redirect_help_page( $plugin ) {
 		if ( SMART_POST_SHOW_BASENAME === $plugin ) {
-			exit( wp_redirect( admin_url( 'edit.php?post_type=sp_post_carousel&page=pcp_help' ) ) );
+			wp_safe_redirect( admin_url( 'edit.php?post_type=sp_post_carousel&page=pcp_help' ) );
+			exit();
 		}
 	}
 	/**
@@ -220,7 +221,7 @@ class Smart_Post_Show_Admin {
 	 * @access private
 	 */
 	private function is_plugins_screen() {
-		return in_array( get_current_screen()->id, array( 'plugins', 'plugins-network' ) );
+		return in_array( get_current_screen()->id, array( 'plugins', 'plugins-network' ), true );
 	}
 }
 

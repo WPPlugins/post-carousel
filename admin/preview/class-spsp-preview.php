@@ -52,11 +52,22 @@ class Class_SPSPS_Preview {
 	 * @since 2.2.5
 	 */
 	public function pcp_backend_preview() {
-		if ( ! wp_verify_nonce( wp_unslash( $_POST['ajax_nonce'] ), 'spf_pcp_metabox_nonce' ) ) {
+		$nonce = ! empty( $_POST['nonce'] ) ? sanitize_text_field(
+			wp_unslash( $_POST['nonce'] )
+		) : '';
+		if ( ! wp_verify_nonce( $nonce, 'spf_pcp_metabox_nonce' ) ) {
 			return false;
 		}
+		$capability = apply_filters( 'spf_chosen_ajax_capability', 'manage_options' );
+		if ( ! current_user_can( $capability ) ) {
+			return esc_html__( 'You do not have required permissions to access.', 'smart-post-show' );
+		}
 		$settings = array();
-		parse_str( $_POST['data'], $settings );
+		$data     = ! empty( $_POST['data'] ) ?
+			wp_unslash( $_POST['data'] ) // phpcs:ignore
+		: '';
+		parse_str( $data, $settings );
+		$settings = array_map( 'wp_kses_post_deep', $settings );
 		// Shortcode id.
 		$pcp_gl_id = $settings['post_ID'];
 		// Preset Layouts.

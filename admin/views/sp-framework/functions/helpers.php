@@ -1,4 +1,11 @@
-<?php if ( ! defined( 'ABSPATH' ) ) {
+<?php
+/**
+ * Helpers.
+ *
+ * @package post-carousel
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
 	die; } // Cannot access directly.
 
 if ( ! function_exists( 'spf_array_search' ) ) {
@@ -8,6 +15,12 @@ if ( ! function_exists( 'spf_array_search' ) ) {
 	 *
 	 * @since 1.0.0
 	 * @version 1.0.0
+	 *
+	 * @param array  $array search array.
+	 * @param string $key the array key.
+	 * @param mixed  $value The array value.
+	 *
+	 * @return $results
 	 */
 	function spf_array_search( $array, $key, $value ) {
 
@@ -30,10 +43,14 @@ if ( ! function_exists( 'spf_array_search' ) ) {
 
 if ( ! function_exists( 'spf_pcp_microtime' ) ) {
 	/**
-	 * Between Microtime
+	 * Between microtime.
 	 *
 	 * @since 1.0.0
-	 * @version 1.0.0
+	 *
+	 * @param integer $timenow Current time.
+	 * @param integer $starttime Starting time.
+	 * @param integer $timeout Time out.
+	 * @return boolean
 	 */
 	function sps_pcp_timeout( $timenow, $starttime, $timeout = 30 ) {
 

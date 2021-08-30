@@ -1,23 +1,54 @@
 <?php if ( ! defined( 'ABSPATH' ) ) {
 	die;
 } // Cannot access directly.
-/**
- *
- * Metabox Class
- *
- * @since 1.0.0
- * @version 1.0.0
- */
+
 if ( ! class_exists( 'SP_PC_Metabox' ) ) {
+	/**
+	 *
+	 * Metabox Class
+	 *
+	 * @since 1.0.0
+	 * @version 1.0.0
+	 */
 	class SP_PC_Metabox extends SP_PC_Abstract {
 
-		// constants.
-		public $unique     = '';
-		public $abstract   = 'metabox';
+		/**
+		 * Property.
+		 *
+		 * @var string
+		 */
+		public $unique = '';
+		/**
+		 * Properties for metabox.
+		 *
+		 * @var string
+		 */
+		public $abstract = 'metabox';
+		/**
+		 * Pre fields property.
+		 *
+		 * @var array
+		 */
 		public $pre_fields = array();
-		public $sections   = array();
-		public $post_type  = array();
-		public $args       = array(
+
+		/**
+		 * Sections.
+		 *
+		 * @var array
+		 */
+		public $sections = array();
+		/**
+		 * Post Types.
+		 *
+		 * @var array
+		 */
+		public $post_type = array();
+		/**
+		 * Arguments.
+		 *
+		 * @var array
+		 */
+		public $args = array(
 			'title'              => '',
 			'post_type'          => 'post',
 			'data_type'          => 'serialize',
@@ -115,7 +146,9 @@ if ( ! class_exists( 'SP_PC_Metabox' ) ) {
 
 				$classes[] = 'spf-post-formats';
 
-				// Sanitize post format for standard to default.
+				/**
+				 * Sanitize post format for standard to default.
+				 */
 				if ( ( $key = array_search( 'standard', $this->post_formats ) ) !== false ) {
 					$this->post_formats[ $key ] = 'default';
 				}
@@ -218,8 +251,8 @@ if ( ! class_exists( 'SP_PC_Metabox' ) ) {
 		/**
 		 * Add metabox content
 		 *
-		 * @param array $post The post.
-		 * @param array $callback The callback function.
+		 * @param object $post The post.
+		 * @param array  $callback The callback function.
 		 * @return void
 		 */
 		public function add_meta_box_content( $post, $callback ) {
@@ -350,18 +383,7 @@ if ( ! class_exists( 'SP_PC_Metabox' ) ) {
 
 			// XSS ok.
 			// No worries, This "POST" requests is sanitizing in the below foreach.
-			$request = ( ! empty( $_POST[ $this->unique ] ) ) ? $_POST[ $this->unique ] : array();
-
-			// if ( ! wp_verify_nonce( spf_get_var( 'spf_pcp_metabox_nonce' . $this->unique ), 'spf_pcp_metabox_nonce' ) ) {
-			// return $post_id;
-			// }
-
-			// if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
-			// return $post_id;
-			// }
-
-			// $errors  = array();
-			// $request = spf_get_var( $this->unique );
+			$request = ( ! empty( $_POST[ $this->unique ] ) ) ? $_POST[ $this->unique ] : array(); // phpcs:ignore
 
 			if ( ! empty( $request ) ) {
 
@@ -399,51 +421,20 @@ if ( ! class_exists( 'SP_PC_Metabox' ) ) {
 									$data[ $field_id ] = $field_value;
 
 								}
-									// sanitize.
-								/*
-								if ( ! empty( $field['sanitize'] ) ) {
 
-									$sanitize                = $field['sanitize'];
-									$value_sanitize          = isset( $request[ $field['id'] ] ) ? $request[ $field['id'] ] : '';
-									$request[ $field['id'] ] = call_user_func( $sanitize, $value_sanitize );
+								// Validate "post" request of field.
+								if ( isset( $field['validate'] ) && is_callable( $field['validate'] ) ) {
 
-								} */
-
-								// validate.
-							/* 	if ( ! empty( $field['validate'] ) ) {
-
-									$validate       = $field['validate'];
-									$value_validate = isset( $request[ $field['id'] ] ) ? $request[ $field['id'] ] : '';
-									$has_validated  = call_user_func( $validate, $value_validate );
+									$has_validated = call_user_func( $field['validate'], $field_value );
 
 									if ( ! empty( $has_validated ) ) {
 
-										$errors['sections'][ $section_key ] = true;
-										$errors['fields'][ $field['id'] ]   = $has_validated;
-										$request[ $field['id'] ]            = $this->get_meta_value( $field );
+										$errors['sections'][ $count ]  = true;
+										$errors['fields'][ $field_id ] = $has_validated;
+										$data[ $field_id ]             = $this->get_meta_value( $field );
 
 									}
-								} */
-
-							// Validate "post" request of field.
-								if ( isset( $field['validate'] ) && is_callable( $field['validate'] ) ) {
-
-								$has_validated = call_user_func( $field['validate'], $field_value );
-
-								if ( ! empty( $has_validated ) ) {
-
-									$errors['sections'][$count] = true;
-									$errors['fields'][$field_id] = $has_validated;
-									$data[$field_id] = $this->get_meta_value( $field );
-
 								}
-
-								}
-
-								// auto sanitize.
-								/* if ( ! isset( $request[ $field['id'] ] ) || is_null( $request[ $field['id'] ] ) ) {
-									$request[ $field['id'] ] = '';
-								} */
 							}
 						}
 					}

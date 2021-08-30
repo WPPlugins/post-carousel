@@ -22,6 +22,12 @@ if ( ! class_exists( 'SP_PC_Widget' ) ) {
 			'class'       => '',
 		);
 
+		/**
+		 * Constructor.
+		 *
+		 * @param string $key the key.
+		 * @param array  $params The parameters.
+		 */
 		public function __construct( $key, $params ) {
 
 			$widget_ops  = array();
@@ -52,7 +58,13 @@ if ( ! class_exists( 'SP_PC_Widget' ) ) {
 
 		}
 
-		// Register widget with WordPress.
+		/**
+		 * Register widget with WordPress.
+		 *
+		 * @param string $key The key.
+		 * @param array  $params The parameters.
+		 * @return object
+		 */
 		public static function instance( $key, $params = array() ) {
 			return new self( $key, $params );
 		}

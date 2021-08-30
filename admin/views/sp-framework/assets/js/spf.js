@@ -3185,7 +3185,7 @@
       action: 'spf_preview_meta_box',
       id: $sp_id,
       data: _data,
-      ajax_nonce: $('#spf_pcp_metabox_noncesp_pcp_view_options').val()
+      nonce: $('#spf_pcp_metabox_noncesp_pcp_view_options').val()
     };
     $.ajax({
       type: "POST",
