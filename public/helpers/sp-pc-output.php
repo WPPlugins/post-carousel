@@ -86,7 +86,10 @@ class SP_PC_Output {
 		$pcp_count = 1;
 		while ( $pcp_query->have_posts() ) {
 			$pcp_query->the_post();
-			self::pcp_post_loop( $options, $layout, $sorter, $view_id );
+			$without_post_thumbnail = apply_filters( 'sps_without_thumbnail_post_hide', true ) ? true : has_post_thumbnail();
+			if ( $without_post_thumbnail ) {
+				self::pcp_post_loop( $options, $layout, $sorter, $view_id );
+			}
 			$pcp_count++;
 		}
 		wp_reset_postdata();

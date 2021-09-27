@@ -68,7 +68,7 @@ if ( 'none' !== $post_border_style ) {
 // Post background color.
 $post_background_property    = SP_PC_Functions::pcp_metabox_value( 'post_background_property', $view_options );
 $post_border_radius_property = SP_PC_Functions::pcp_metabox_value( 'post_border_radius_property', $view_options );
-$custom_css                 .= "#pcp_wrapper-{$pcp_id} .sp-pcp-post {border-radius: {$post_border_radius_property['all']};}";
+$custom_css                 .= "#pcp_wrapper-{$pcp_id} .sp-pcp-post {border-radius: {$post_border_radius_property['all']}px;}";
 if ( ! in_array( $post_content_orientation, array( 'overlay', 'overlay-box' ), true ) ) {
 	$custom_css .= "#pcp_wrapper-{$pcp_id} .sp-pcp-post{background-color: {$post_background_property};}";
 }
