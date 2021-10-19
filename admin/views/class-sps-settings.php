@@ -33,7 +33,7 @@ class SPS_Settings {
 				'show_all_options' => false,
 				'show_search'      => false,
 				'show_footer'      => false,
-				'show_bar_menu'           => false,
+				'show_bar_menu'    => false,
 				'class'            => 'sp-pc-settings',
 				'framework_title'  => __( 'Smart Post Show', 'smart-post-show' ),
 				// 'menu_capability'  => $capability,

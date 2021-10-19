@@ -51,6 +51,7 @@ class Smart_Post_Show_Admin {
 		SPS_Metaboxes::option_metabox( 'sp_pcp_view_options' );
 		SPS_Metaboxes::shortcode_metabox( 'sp_pcp_display_shortcode' );
 		SPS_Settings::settings( 'sp_post_carousel_settings' );
+		SPS_Tools::tools( 'sp_post_carousel_tools' );
 		// Plugin action link Button.
 		add_filter( 'plugin_action_links', array( $this, 'add_plugin_action_links' ), 10, 2 );
 	}
@@ -59,6 +60,7 @@ class Smart_Post_Show_Admin {
 	 * Add plugin action menu
 	 *
 	 * @param array $links The action link.
+	 * @param array $file The file link.
 	 *
 	 * @return array
 	 */

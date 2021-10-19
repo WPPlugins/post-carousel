@@ -170,6 +170,20 @@ if ( ! class_exists( 'SP_PC_Fields' ) ) {
 					}
 
 					break;
+				case 'sp_post_carousel':
+					$pcp_get_specific = array(
+						'post_type' => 'sp_post_carousel',
+					);
+					$query_args       = array_merge( $query_args, $pcp_get_specific );
+					$all_posts        = get_posts( $query_args );
+
+					if ( ! is_wp_error( $all_posts ) && ! empty( $all_posts ) ) {
+						foreach ( $all_posts as $post_obj ) {
+							$options[ $post_obj->ID ] = isset( $post_obj->post_title ) && ! empty( $post_obj->post_title ) ? $post_obj->post_title : 'Untitled';
+						}
+					}
+					wp_reset_postdata();
+					break;
 
 				case 'category':
 				case 'categories':
@@ -277,7 +291,7 @@ if ( ! class_exists( 'SP_PC_Fields' ) ) {
 					$view_options   = get_post_meta( $post->ID, 'sp_pcp_view_options', true );
 					$pcp_post_types = isset( $view_options['pcp_select_post_type'] ) && ! empty( $view_options['pcp_select_post_type'] ) ? $view_options['pcp_select_post_type'] : get_post_types( array(), 'names' );
 
-					$field_index = preg_replace( '/[^0-9]/', '', $field_unique );
+					$field_index  = preg_replace( '/[^0-9]/', '', $field_unique );
 					$pcp_taxonomy = isset( $view_options['pcp_filter_by_taxonomy']['pcp_taxonomy_and_terms'][ $field_index ]['pcp_select_taxonomy'] ) ? $view_options['pcp_filter_by_taxonomy']['pcp_taxonomy_and_terms'][ $field_index ]['pcp_select_taxonomy'] : get_object_taxonomies( $pcp_post_types, 'names' );
 					if ( version_compare( get_bloginfo( 'version' ), '4.5', '>=' ) ) {
 						$terms = get_terms( array( 'taxonomy' => $pcp_taxonomy ) );

@@ -138,6 +138,11 @@ class Smart_Post_Show {
 		require_once SP_PC_PATH . 'includes/class-smart-post-show-updates.php';
 
 		/**
+		 * The class responsible for Export Import functionality of the plugin.
+		 */
+		require_once SP_PC_PATH . 'includes/class-smart-post-show-import-export.php';
+
+		/**
 		 * The class responsible for defining all actions that occur in the admin area.
 		 */
 		require_once SP_PC_PATH . 'admin/class-smart-post-show-admin.php';
@@ -214,6 +219,11 @@ class Smart_Post_Show {
 		// Premium Page.
 		$premium_menu = new SPS_Premium();
 		$this->loader->add_action( 'admin_menu', $premium_menu, 'premium_page_menu', 20 );
+
+		$import_export = new Smart_Post_Show_Import_Export( SP_PC_PLUGIN_NAME, SP_PC_VERSION );
+
+		$this->loader->add_action( 'wp_ajax_pcp_export_shortcodes', $import_export, 'export_shortcodes' );
+		$this->loader->add_action( 'wp_ajax_pcp_import_shortcodes', $import_export, 'import_shortcodes' );
 
 		// after activated plugin redirect to help page.
 		$this->loader->add_action( 'activated_plugin', $plugin_admin, 'redirect_help_page' );

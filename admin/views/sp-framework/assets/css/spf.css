@@ -5262,7 +5262,7 @@ border-right: 1px solid rgb(190, 190, 190);
     border-radius: 3px;
     text-decoration: none;
     display: block;
-    font-weight: 400;
+    font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.2px;
     margin: 0;
@@ -5299,6 +5299,9 @@ border-right: 1px solid rgb(190, 190, 190);
     opacity: .7;
     pointer-events: none;
 }
+.spf-field-fieldset.pcp_popup_settings_field .spf-field-switcher .spf--active {
+    background-color: #aaa;
+}
 .spf-field-fieldset.pcp_popup_settings_field .spf-fieldset-content{
     border: none;
 }
@@ -5322,4 +5325,116 @@ border-right: 1px solid rgb(190, 190, 190);
     height: 11px;
     margin-left: 5px;
     margin-top: 7px;
+}
+
+/* Import export css */
+.spf-field.spf-field-button_set.pcp_export {
+    margin-top: 0;
+    padding-top: 0;
+}
+
+.spf-field-button_set.pcp_export .spf--button:hover,
+.spf-field.spf-field-custom_import.pcp_import button:hover {
+    background: #135e96;
+    border-color: #135e96;
+    color: #fff;
+}
+
+.spf-field.spf-field-custom_import.pcp_import button,
+.spf-field-button_set.pcp_export .spf--button {
+    background: #2271b1;
+    border-color: #2271b1;
+    color: #fff;
+    text-decoration: none;
+    text-shadow: none;
+    display: inline-block;
+    text-decoration: none;
+    font-size: 13px;
+    line-height: 2.15384615;
+    min-height: 30px;
+    margin: 0;
+    padding: 0 10px;
+    cursor: pointer;
+    border-width: 1px;
+    border-style: solid;
+    -webkit-appearance: none;
+    border-radius: 3px;
+    white-space: nowrap;
+    box-sizing: border-box;
+}
+
+.sp-lcp-options .spf-field-select .spf-fieldset {
+    position: relative;
+}
+
+.spf-field.spf-field-custom_import.pcp_import .spf-fieldset {
+    position: relative;
+}
+
+.spf-field.spf-field-custom_import.pcp_import p {
+    padding-bottom: 0;
+    margin-bottom: 1px;
+}
+
+.spf-field.spf-field-custom_import.pcp_import button {
+    margin-top: 10px;
+    padding-bottom: 0px;
+}
+
+.spf-field.spf-field-custom_import.pcp_import .spf-help {
+    cursor: help;
+    position: absolute;
+    top: 80%;
+    transform: translateY(-50%);
+    padding: 5px;
+    font-size: 14px;
+    color: #aaa;
+    width: 15px;
+    left: 64px;
+}
+
+.spf-field.spf-field-select.pcp_post_ids .chosen-container .chosen-drop {
+    max-width: 400px;
+}
+
+.spf-field.spf-field-select.pcp_post_ids .chosen-container {
+    max-width: 400px;
+}
+
+.spf-field.spf-field-select.pcp_post_ids {
+    padding-top: 0;
+}
+
+
+.sp-pc-settings .spf-header-inner h1.export-import img {
+    float: left;
+    margin-right: 8px;
+    height: 1.5em;
+}
+
+
+.sp-pc-settings.pcp_tools .spf-nav-options li:nth-child(1) a {
+    background-image: url(../img/export-icon.svg);
+}
+
+.sp-pc-settings.pcp_tools .spf-nav-options li:nth-child(2) a {
+    background-image: url(../img/import.svg);
+}
+
+.sp-pc-settings.pcp_tools .spf-nav-options li:nth-child(1) a.spf-section-active {
+    background-image: url(../img/file-export-icon1.svg);
+}
+
+.sp-pc-settings.pcp_tools .spf-nav-options li:nth-child(2) a.spf-section-active {
+    background-image: url(../img/file-import-icon1.svg);
+}
+
+.sp-pc-settings.pcp_tools .spf-nav-options ul li a {
+    padding: 15px 30px;
+    background-size: 14px;
+    background-position: 10px center;
+    background-repeat: no-repeat;
+}
+.pcp_custom_meta_date_format input {
+    width: 200px;
 }
