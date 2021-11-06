@@ -23,7 +23,10 @@
     if (PCP_get_layout_value !== 'carousel_layout') {
       $(
         '#sp_pcp_view_options .spf-nav ul li.menu-item_sp_pcp_view_options_3'
-      ).hide()
+      ).hide();
+      $(
+        '#sp_pcp_view_options .spf-nav ul li.menu-item_sp_pcp_view_options_1 a'
+      ).click();
     } else {
       $(
         '#sp_pcp_view_options .spf-nav ul li.menu-item_sp_pcp_view_options_3'
@@ -41,7 +44,10 @@
       if (PCP_get_layout_value !== 'carousel_layout') {
         $(
           '#sp_pcp_view_options .spf-nav ul li.menu-item_sp_pcp_view_options_3'
-        ).hide()
+        ).hide();
+        $(
+          '#sp_pcp_view_options .spf-nav ul li.menu-item_sp_pcp_view_options_1 a'
+        ).click();
       } else {
         $(
           '#sp_pcp_view_options .spf-nav ul li.menu-item_sp_pcp_view_options_3'
