@@ -225,6 +225,46 @@
 .spf-buttons .button.spf-save-ajax:hover {
     background-color: #02bb71;
 }
+.sp_post_carousel_page_pcp_settings .spf-header-right .spf-buttons .button.spf-save {
+    background-color: #c5c5c6;
+    border-color: transparent;
+    color: #fff;
+    -webkit-box-shadow: none;
+    box-shadow: none;
+    text-shadow: none;
+    border-radius: 4px;
+    height: 38px;
+    width: 140px;
+    -webkit-transition: background-color .2s;
+    transition: background-color .2s;
+    pointer-events: none;
+    padding: 0;
+    -webkit-border-radius: 4px;
+    -moz-border-radius: 4px;
+    -ms-border-radius: 4px;
+    -o-border-radius: 4px;
+}
+.sp_post_carousel_page_pcp_settings .spf-header-right .spf-buttons .button.spf-save:hover {
+    background-color: #00b647 !important;
+}
+.sp_post_carousel_page_pcp_settings .spf-header-right .spf-buttons .button.spf-reset-section {
+    background-color: #cd3c3c!important;
+    border-color: transparent!important;
+    -webkit-box-shadow: none!important;
+    box-shadow: none!important;
+    text-shadow: none!important;
+    border-radius: 4px;
+    height: 38px;
+    -webkit-transition: background-color .2s;
+    transition: background-color .2s;
+    -webkit-border-radius: 4px;
+    -moz-border-radius: 4px;
+    -ms-border-radius: 4px;
+    -o-border-radius: 4px;
+}
+.sp_post_carousel_page_pcp_settings .spf-header-right .spf-buttons .button.spf-reset-section:hover {
+    background-color: #c03635!important;
+}
 /*
 .spf-buttons .button.spf-reset-section {
     border-color: #6b6a6a;
@@ -5226,6 +5266,11 @@ border-right: 1px solid rgb(190, 190, 190);
 .spf-field.spf-field-checkbox.pcp_disabled h4 {
     opacity: 0.7;
 }
+.sp_post_carousel_page_pcp_settings .spf-header-right .spf-buttons .button.spf-save-ajax[disabled] {
+    background-color: #02cc7b !important;
+    color: #ffffff !important;
+    border: none;
+  }
 /* Pro only image select */
 .spf-field-image_select .spf--image.pcp-pro-only, .spf-field-button_set .spf--button.pcp-pro-only {
     pointer-events: none;

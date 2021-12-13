@@ -3302,4 +3302,14 @@
     }
   });
 
+  $(document).on('keyup change', '.sp_post_carousel_page_pcp_settings #spf-form', function (e)  { 
+    e.preventDefault();
+    var $button = $(this).find('.spf-save');
+    $button.css({"background-color": "#00C263", "pointer-events": "initial"}).val('Save Settings');
+  });
+ $('.sp_post_carousel_page_pcp_settings .spf-save').click(function(e) {
+    e.preventDefault();
+    $(this).css({"background-color": "#C5C5C6","pointer-events": "none"}).val('Changes Saved');
+})
+
 })(jQuery, window, document)
