@@ -83,7 +83,7 @@ class SPS_Help {
 				</div>
 			</div>
 			<div class="video-area">
-				<iframe width="560" height="315" src="https://www.youtube.com/embed/875igMBtpMg" frameborder="0" allowfullscreen=""></iframe>
+				<iframe width="560" height="315" src="https://www.youtube.com/embed/videoseries?list=PLoUb-7uG-5jPJ4tAoZbF_angfWNGeXdye" frameborder="0" allowfullscreen=""></iframe>
 			</div>
 			<div class="content-area">
 				<div class="container">

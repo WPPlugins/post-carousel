@@ -177,7 +177,7 @@ class SPS_Premium {
 				<div class="video-area text-center">
 					<img src="<?php echo esc_url( SP_PC_URL . 'admin/assets/img/images/premium/wpcp-vector-2.svg' ); ?>" alt="">
 					<div class="video-button">
-						<a class="js-video-button" href="#" data-channel="youtube" data-video-url="//www.youtube.com/embed/R72bq4McAw0">
+						<a class="js-video-button" href="#" data-channel="youtube" data-video-url="//www.youtube.com/embed/XGv-pzFlPLg">
 							<span><i class="fa fa-play"></i></span>
 						</a>
 					</div>

@@ -49,6 +49,8 @@ if ( ! class_exists( 'SP_PC_Field_select' ) ) {
 
 			if ( isset( $this->field['options'] ) ) {
 
+				$multiple_type = isset( $this->field['multiple_type'] ) ? $this->field['multiple_type'] : false;
+
 				if ( ! empty( $args['ajax'] ) ) {
 					$args['settings']['data']['type']  = $args['options'];
 					$args['settings']['data']['nonce'] = wp_create_nonce( 'spf_chosen_ajax_nonce' );
@@ -93,6 +95,14 @@ if ( ! class_exists( 'SP_PC_Field_select' ) ) {
 						} else {
 							echo '<option value="">' . esc_html( $args['placeholder'] ) . '</option>';
 						}
+					}
+					if ( $multiple_type ) {
+						$options = array_merge(
+							$options,
+							array(
+								'multiple_post_type' => __( 'Multiple Post Types (Pro)', 'smart-post-show' ),
+							)
+						);
 					}
 					foreach ( $options as $option_key => $option ) {
 						if ( is_array( $option ) && ! empty( $option ) ) {

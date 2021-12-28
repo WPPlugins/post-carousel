@@ -28,21 +28,16 @@ class SPS_FilterPost {
 				'icon'   => 'fa fa-filter',
 				'fields' => array(
 					array(
-						'id'          => 'pcp_select_post_type',
-						'type'        => 'select',
-						'title'       => __( 'Post Type(s)', 'smart-post-show' ),
-						'subtitle'    => __( 'Select post type(s).', 'smart-post-show' ),
-						'desc'        => __( 'To filter custom post type (product, portfolio, event...), <a href="https://smartpostshow.com/" target="_blank"><strong>Upgrade To Pro!</strong></a>', 'smart-post-show' ),
-						'options'     => array(
-							'post' => __( 'Posts', 'smart-post-show' ),
-							'page' => __( 'Pages', 'smart-post-show' ),
-						),
-						'class'       => 'sp_pcp_post_type',
-						'default'     => 'post',
-						'multiple'    => true,
-						'chosen'      => true,
-						'placeholder' => __( 'Select Post Type', 'smart-post-show' ),
-						'attributes'  => array(
+						'id'            => 'pcp_select_post_type',
+						'type'          => 'select',
+						'title'         => __( 'Post Type(s)', 'smart-post-show' ),
+						'subtitle'      => __( 'Select post type(s).', 'smart-post-show' ),
+						'desc'          => __( 'To filter custom post type (product, portfolio, event...), <a href="https://smartpostshow.com/" target="_blank"><strong>Upgrade To Pro!</strong></a>', 'smart-post-show' ),
+						'options'       => 'post_type',
+						'multiple_type' => true,
+						'class'         => 'sp_pcp_post_type',
+						'default'       => 'post',
+						'attributes'    => array(
 							'style' => 'min-width: 150px;',
 						),
 					),
