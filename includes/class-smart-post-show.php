@@ -164,6 +164,12 @@ class Smart_Post_Show {
 		 */
 		require_once SP_PC_PATH . 'admin/views/notices/review.php';
 
+		/**
+		 * Gutenberg block.
+		 */
+		require_once SP_PC_PATH . 'admin/class-smart-post-show-gutenberg-block.php';
+		new Smart_Post_Show_Gutenberg_Block();
+
 	}
 
 	/**
