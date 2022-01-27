@@ -167,8 +167,10 @@ class Smart_Post_Show {
 		/**
 		 * Gutenberg block.
 		 */
-		require_once SP_PC_PATH . 'admin/class-smart-post-show-gutenberg-block.php';
-		new Smart_Post_Show_Gutenberg_Block();
+		if ( version_compare( $GLOBALS['wp_version'], '5.3', '>=' ) ) {
+			require_once SP_PC_PATH . 'admin/class-smart-post-show-gutenberg-block.php';
+			new Smart_Post_Show_Gutenberg_Block();
+		}
 
 	}
 

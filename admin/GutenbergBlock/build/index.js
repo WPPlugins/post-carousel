@@ -63,10 +63,11 @@ const DynamicShortcodeInput = _ref => {
   }, el('option', {
     value: (0,_wordpress_escape_html__WEBPACK_IMPORTED_MODULE_1__.escapeAttribute)('0')
   }, (0,_wordpress_escape_html__WEBPACK_IMPORTED_MODULE_1__.escapeHTML)(__('-- Select a Show --', 'smart-post-show'))), shortcodelist.map(shortcode => {
+    var title = shortcode.title.length > 35 ? shortcode.title.substring(0, 30) + '.... #(' + shortcode.id + ')' : shortcode.title + ' #(' + shortcode.id + ')';
     return el('option', {
       value: (0,_wordpress_escape_html__WEBPACK_IMPORTED_MODULE_1__.escapeAttribute)(shortcode.id.toString()),
       key: (0,_wordpress_escape_html__WEBPACK_IMPORTED_MODULE_1__.escapeAttribute)(shortcode.id.toString())
-    }, (0,_wordpress_escape_html__WEBPACK_IMPORTED_MODULE_1__.escapeHTML)(shortcode.title + ' #(' + shortcode.id + ')'));
+    }, (0,_wordpress_escape_html__WEBPACK_IMPORTED_MODULE_1__.escapeHTML)(title));
   }))));
 };
 
@@ -249,21 +250,6 @@ registerBlockType("smart-post-show/shortcode", {
       scriptLoad(shortcodeId);
     };
 
-    var sptp_select_field = setInterval(() => {
-      var sptp_select_field_length = jQuery('select.spsp-shortcode-selector option').length;
-
-      if (sptp_select_field_length > 0) {
-        clearInterval(sptp_select_field);
-        var sptp_select_fields = document.querySelectorAll('select.spsp-shortcode-selector option');
-        sptp_select_fields.forEach(option => {
-          if (option.textContent.length > 40) option.textContent = option.textContent.substring(0, 30) + '... (#' + option.value + ')';
-        });
-      }
-
-      setTimeout(() => {
-        clearInterval(sptp_select_field);
-      }, 1000);
-    }, 100);
     document.addEventListener('readystatechange', event => {
       if (event.target.readyState === "complete") {
         let shortcodeId = (0,_wordpress_escape_html__WEBPACK_IMPORTED_MODULE_3__.escapeAttribute)(attributes.shortcode);
@@ -277,6 +263,21 @@ registerBlockType("smart-post-show/shortcode", {
       }, el('img', {
         src: (0,_wordpress_escape_html__WEBPACK_IMPORTED_MODULE_3__.escapeAttribute)(smartPostShowGbScript.url + "admin/GutenbergBlock/src/smart-post-show-block-preview.svg")
       }));
+    }
+
+    if (attributes.shortcodelist.length === 0) {
+      return (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_0__.createElement)(Fragment, null, el('div', {
+        className: 'components-placeholder components-placeholder is-large'
+      }, el('div', {
+        className: 'components-placeholder__label'
+      }, el('img', {
+        className: 'block-editor-block-icon',
+        src: (0,_wordpress_escape_html__WEBPACK_IMPORTED_MODULE_3__.escapeAttribute)(smartPostShowGbScript.url + "admin/GutenbergBlock/src/smart-post-show-icon.svg")
+      }), (0,_wordpress_escape_html__WEBPACK_IMPORTED_MODULE_3__.escapeHTML)(__("Smart Post Show", "smart-post-show"))), el('div', {
+        className: 'components-placeholder__instructions'
+      }, (0,_wordpress_escape_html__WEBPACK_IMPORTED_MODULE_3__.escapeHTML)(__("No shortcode found. ", "smart-post-show")), el('a', {
+        href: (0,_wordpress_escape_html__WEBPACK_IMPORTED_MODULE_3__.escapeAttribute)(smartPostShowGbScript.link)
+      }, (0,_wordpress_escape_html__WEBPACK_IMPORTED_MODULE_3__.escapeHTML)(__("Create a shortcode now!", "smart-post-show"))))));
     }
 
     if (!attributes.shortcode || attributes.shortcode == 0) {
@@ -298,21 +299,6 @@ registerBlockType("smart-post-show/shortcode", {
         attributes: attributes,
         shortcodeUpdate: shortcodeUpdate
       })));
-    }
-
-    if (attributes.shortcodelist.length === 0) {
-      return (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_0__.createElement)(Fragment, null, el('div', {
-        className: 'components-placeholder components-placeholder is-large'
-      }, el('div', {
-        className: 'components-placeholder__label'
-      }, el('img', {
-        className: 'block-editor-block-icon',
-        src: (0,_wordpress_escape_html__WEBPACK_IMPORTED_MODULE_3__.escapeAttribute)(smartPostShowGbScript.url + "admin/GutenbergBlock/src/smart-post-show-icon.svg")
-      }), (0,_wordpress_escape_html__WEBPACK_IMPORTED_MODULE_3__.escapeHTML)(__("Smart Post Show", "smart-post-show"))), el('div', {
-        className: 'components-placeholder__instructions'
-      }, (0,_wordpress_escape_html__WEBPACK_IMPORTED_MODULE_3__.escapeHTML)(__("No shortcode found. ", "smart-post-show")), el('a', {
-        href: (0,_wordpress_escape_html__WEBPACK_IMPORTED_MODULE_3__.escapeAttribute)(smartPostShowGbScript.link)
-      }, (0,_wordpress_escape_html__WEBPACK_IMPORTED_MODULE_3__.escapeHTML)(__("Create a shortcode now!", "smart-post-show"))))));
     }
 
     return (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_0__.createElement)(Fragment, null, (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_0__.createElement)(InspectorControls, null, (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_0__.createElement)(PanelBody, {
