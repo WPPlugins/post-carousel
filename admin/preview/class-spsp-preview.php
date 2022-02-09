@@ -60,7 +60,7 @@ class Class_SPSPS_Preview {
 		}
 		$capability = apply_filters( 'spf_chosen_ajax_capability', 'manage_options' );
 		if ( ! current_user_can( $capability ) ) {
-			return esc_html__( 'You do not have required permissions to access.', 'smart-post-show' );
+			return esc_html__( 'You do not have required permissions to access.', 'post-carousel' );
 		}
 		$settings = array();
 		$data     = ! empty( $_POST['data'] ) ?

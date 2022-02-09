@@ -32,16 +32,16 @@ function sps_get_taxonomies() {
 
 			$taxonomy_names = get_object_taxonomies( $sp_post_types, 'names' );
 			if ( ! is_wp_error( $taxonomy_names ) && ! empty( $taxonomy_names ) ) {
-				echo '<option value="">' . esc_html__( 'Select Taxonomy', 'smart-post-show' ) . '</option>';
+				echo '<option value="">' . esc_html__( 'Select Taxonomy', 'post-carousel' ) . '</option>';
 				foreach ( $taxonomy_names as $taxonomy => $label ) {
 					echo '<option value="' . esc_attr( $label ) . '">' . esc_html( $label ) . '</option>';
 				}
 			}
 		} else {
-				wp_send_json_error( array( 'error' => esc_html__( 'You do not have required permissions to access.', 'smart-post-show' ) ) );
+				wp_send_json_error( array( 'error' => esc_html__( 'You do not have required permissions to access.', 'post-carousel' ) ) );
 		}
 	} else {
-		wp_send_json_error( array( 'error' => esc_html__( 'Error: Nonce verification has failed. Please try again.', 'smart-post-show' ) ) );
+		wp_send_json_error( array( 'error' => esc_html__( 'Error: Nonce verification has failed. Please try again.', 'post-carousel' ) ) );
 	}
 }
 add_action( 'wp_ajax_sps_get_taxonomies', 'sps_get_taxonomies' );
@@ -70,10 +70,10 @@ function sps_get_terms() {
 				echo '<option value="' . esc_attr( $value->term_id ) . '">' . esc_html( $value->name ) . '</option>';
 			}
 		} else {
-				wp_send_json_error( array( 'error' => esc_html__( 'You do not have required permissions to access.', 'smart-post-show' ) ) );
+				wp_send_json_error( array( 'error' => esc_html__( 'You do not have required permissions to access.', 'post-carousel' ) ) );
 		}
 	} else {
-		wp_send_json_error( array( 'error' => esc_html__( 'Error: Nonce verification has failed. Please try again.', 'smart-post-show' ) ) );
+		wp_send_json_error( array( 'error' => esc_html__( 'Error: Nonce verification has failed. Please try again.', 'post-carousel' ) ) );
 	}
 }
 
@@ -99,10 +99,10 @@ if ( ! function_exists( 'spf_chosen_ajax' ) ) {
 				$options = SP_PC_Fields::field_data( $type, $term, $query );
 				wp_send_json_success( $options );
 			} else {
-				wp_send_json_error( array( 'error' => esc_html__( 'You do not have required permissions to access.', 'smart-post-show' ) ) );
+				wp_send_json_error( array( 'error' => esc_html__( 'You do not have required permissions to access.', 'post-carousel' ) ) );
 			}
 		} else {
-			wp_send_json_error( array( 'error' => esc_html__( 'Error: Nonce verification has failed. Please try again.', 'smart-post-show' ) ) );
+			wp_send_json_error( array( 'error' => esc_html__( 'Error: Nonce verification has failed. Please try again.', 'post-carousel' ) ) );
 		}
 	}
 	add_action( 'wp_ajax_spf-chosen', 'spf_chosen_ajax' );
@@ -126,11 +126,11 @@ if ( ! function_exists( 'spf_set_icons' ) ) {
 					<div class="spf-modal-overlay"></div>
 					<div class="spf-modal-inner">
 					<div class="spf-modal-title">
-						<?php esc_html_e( 'Add Icon', 'smart-post-show' ); ?>
+						<?php esc_html_e( 'Add Icon', 'post-carousel' ); ?>
 						<div class="spf-modal-close spf-icon-close"></div>
 					</div>
 					<div class="spf-modal-header spf-text-center">
-						<input type="text" placeholder="<?php esc_html_e( 'Search a Icon...', 'smart-post-show' ); ?>" class="spf-icon-search" />
+						<input type="text" placeholder="<?php esc_html_e( 'Search a Icon...', 'post-carousel' ); ?>" class="spf-icon-search" />
 					</div>
 					<div class="spf-modal-content">
 						<div class="spf-modal-loading"><div class="spf-loading"></div></div>

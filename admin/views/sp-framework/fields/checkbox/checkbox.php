@@ -75,7 +75,7 @@ if ( ! class_exists( 'SP_PC_Field_checkbox' ) ) {
 
 				} else {
 
-					echo ( esc_html( ! empty( $this->field['empty_message'] ) ) ) ? esc_html( $this->field['empty_message'] ) : esc_html__( 'No data provided for this option type.', 'smart-post-show' );
+					echo ( esc_html( ! empty( $this->field['empty_message'] ) ) ) ? esc_html( $this->field['empty_message'] ) : esc_html__( 'No data provided for this option type.', 'post-carousel' );
 
 				}
 			} else {

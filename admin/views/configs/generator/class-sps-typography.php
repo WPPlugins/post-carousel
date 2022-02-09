@@ -24,19 +24,19 @@ class SPS_Typography {
 		SP_PC::createSection(
 			$prefix,
 			array(
-				'title'           => __( 'Typography', 'smart-post-show' ),
+				'title'           => __( 'Typography', 'post-carousel' ),
 				'icon'            => 'fa fa-font',
 				'enqueue_webfont' => true,
 				'fields'          => array(
 					array(
-						'content' => __( 'To unlock the following typography (950+ Google Fonts) options, <a href="https://smartpostshow.com/" target="_blank"><strong>Upgrade To Pro!</strong></a> P.S. Note: The color fields work in the lite version.', 'smart-post-show' ),
+						'content' => __( 'To unlock the following typography (950+ Google Fonts) options, <a href="https://smartpostshow.com/" target="_blank"><strong>Upgrade To Pro!</strong></a> P.S. Note: The color fields work in the lite version.', 'post-carousel' ),
 						'type'    => 'notice',
 					),
 					array(
 						'id'         => 'section_title_typography',
 						'type'       => 'typography',
-						'title'      => __( 'Section Title', 'smart-post-show' ),
-						'subtitle'   => __( 'Set item showcase section title font properties.', 'smart-post-show' ),
+						'title'      => __( 'Section Title', 'post-carousel' ),
+						'subtitle'   => __( 'Set item showcase section title font properties.', 'post-carousel' ),
 						'default'    => array(
 							'color'              => '#444',
 							'font-family'        => '',
@@ -59,8 +59,8 @@ class SPS_Typography {
 					array(
 						'id'          => 'post_title_typography',
 						'type'        => 'typography',
-						'title'       => __( 'Title', 'smart-post-show' ),
-						'subtitle'    => __( 'Set title font properties.', 'smart-post-show' ),
+						'title'       => __( 'Title', 'post-carousel' ),
+						'subtitle'    => __( 'Set title font properties.', 'post-carousel' ),
 						'hover_color' => true,
 						'default'     => array(
 							'color'              => '#111',
@@ -85,8 +85,8 @@ class SPS_Typography {
 					array(
 						'id'          => 'post_meta_typography',
 						'type'        => 'typography',
-						'title'       => __( 'Meta Fields', 'smart-post-show' ),
-						'subtitle'    => __( 'Set meta fields font properties.', 'smart-post-show' ),
+						'title'       => __( 'Meta Fields', 'post-carousel' ),
+						'subtitle'    => __( 'Set meta fields font properties.', 'post-carousel' ),
 						'hover_color' => true,
 						'default'     => array(
 							'color'              => '#888',
@@ -110,8 +110,8 @@ class SPS_Typography {
 					array(
 						'id'         => 'post_content_typography',
 						'type'       => 'typography',
-						'title'      => __( 'Content', 'smart-post-show' ),
-						'subtitle'   => __( 'Set content font properties.', 'smart-post-show' ),
+						'title'      => __( 'Content', 'post-carousel' ),
+						'subtitle'   => __( 'Set content font properties.', 'post-carousel' ),
 						'default'    => array(
 							'color'              => '#444',
 							'font-family'        => '',
@@ -134,8 +134,8 @@ class SPS_Typography {
 					array(
 						'id'         => 'read_more_typography',
 						'type'       => 'typography',
-						'title'      => __( 'Read More', 'smart-post-show' ),
-						'subtitle'   => __( 'Set read more font properties.', 'smart-post-show' ),
+						'title'      => __( 'Read More', 'post-carousel' ),
+						'subtitle'   => __( 'Set read more font properties.', 'post-carousel' ),
 						'color'      => false,
 						'default'    => array(
 							'font-family'        => '',
@@ -159,8 +159,8 @@ class SPS_Typography {
 					array(
 						'id'       => 'custom_fields_typography',
 						'type'     => 'typography',
-						'title'    => __( 'Custom Fields', 'smart-post-show' ),
-						'subtitle' => __( 'Set custom fields font properties.', 'smart-post-show' ),
+						'title'    => __( 'Custom Fields', 'post-carousel' ),
+						'subtitle' => __( 'Set custom fields font properties.', 'post-carousel' ),
 						'color'    => false,
 						'default'  => array(
 							// 'color'              => '#888',

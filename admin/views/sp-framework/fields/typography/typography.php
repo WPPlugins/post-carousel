@@ -96,8 +96,8 @@ if ( ! class_exists( 'SP_PC_Field_typography' ) ) {
 			// Font Family.
 			if ( ! empty( $args['font_family'] ) ) {
 				echo '<div class="spf--block">';
-				echo '<div class="spf--title">' . esc_html__( 'Font Family', 'smart-post-show' ) . '</div>';
-				echo $this->create_select( array( $this->value['font-family'] => $this->value['font-family'] ), 'font-family', esc_html__( 'Select a font', 'smart-post-show' ) );
+				echo '<div class="spf--title">' . esc_html__( 'Font Family', 'post-carousel' ) . '</div>';
+				echo $this->create_select( array( $this->value['font-family'] => $this->value['font-family'] ), 'font-family', esc_html__( 'Select a font', 'post-carousel' ) );
 				echo '</div>';
 			}
 
@@ -105,7 +105,7 @@ if ( ! class_exists( 'SP_PC_Field_typography' ) ) {
 			// Backup Font Family.
 			if ( ! empty( $args['backup_font_family'] ) ) {
 				echo '<div class="spf--block spf--block-backup-font-family hidden">';
-				echo '<div class="spf--title">' . esc_html__( 'Backup Font Family', 'smart-post-show' ) . '</div>';
+				echo '<div class="spf--title">' . esc_html__( 'Backup Font Family', 'post-carousel' ) . '</div>';
 				echo $this->create_select(
 					apply_filters(
 						'spf_field_typography_backup_font_family',
@@ -125,7 +125,7 @@ if ( ! class_exists( 'SP_PC_Field_typography' ) ) {
 						)
 					),
 					'backup-font-family',
-					esc_html__( 'Default', 'smart-post-show' )
+					esc_html__( 'Default', 'post-carousel' )
 				);
 				echo '</div>';
 			}
@@ -137,9 +137,9 @@ if ( ! class_exists( 'SP_PC_Field_typography' ) ) {
 				//
 				// Font Style Select.
 				echo '<div class="spf--block spf--block-font-style hidden">';
-				echo '<div class="spf--title">' . esc_html__( 'Font Style', 'smart-post-show' ) . '</div>';
+				echo '<div class="spf--title">' . esc_html__( 'Font Style', 'post-carousel' ) . '</div>';
 				echo '<select class="spf--font-style-select" data-placeholder="Default">';
-				echo '<option value="">' . ( wp_kses_post( ! $this->chosen ) ? esc_html__( 'Default', 'smart-post-show' ) : '' ) . '</option>';
+				echo '<option value="">' . ( wp_kses_post( ! $this->chosen ) ? esc_html__( 'Default', 'post-carousel' ) : '' ) . '</option>';
 				if ( ! empty( $this->value['font-weight'] ) || ! empty( $this->value['font-style'] ) ) {
 					echo '<option value="' . esc_attr( strtolower( $this->value['font-weight'] . $this->value['font-style'] ) ) . '" selected></option>';
 				}
@@ -151,8 +151,8 @@ if ( ! class_exists( 'SP_PC_Field_typography' ) ) {
 				// Extra Font Style Select.
 				if ( ! empty( $args['extra_styles'] ) ) {
 					echo '<div class="spf--block-extra-styles hidden">';
-					echo ( ! $this->chosen ) ? '<div class="spf--title">' . esc_html__( 'Load Extra Styles', 'smart-post-show' ) . '</div>' : '';
-					$placeholder = ( $this->chosen ) ? esc_html__( 'Load Extra Styles', 'smart-post-show' ) : esc_html__( 'Default', 'smart-post-show' );
+					echo ( ! $this->chosen ) ? '<div class="spf--title">' . esc_html__( 'Load Extra Styles', 'post-carousel' ) . '</div>' : '';
+					$placeholder = ( $this->chosen ) ? esc_html__( 'Load Extra Styles', 'post-carousel' ) : esc_html__( 'Default', 'post-carousel' );
 					echo $this->create_select( $this->value['extra-styles'], 'extra-styles', $placeholder, true );
 					echo '</div>';
 				}
@@ -165,9 +165,9 @@ if ( ! class_exists( 'SP_PC_Field_typography' ) ) {
 			// Subset.
 			if ( ! empty( $args['subset'] ) ) {
 				echo '<div class="spf--block spf--block-subset hidden">';
-				echo '<div class="spf--title">' . esc_html__( 'Subset', 'smart-post-show' ) . '</div>';
+				echo '<div class="spf--title">' . esc_html__( 'Subset', 'post-carousel' ) . '</div>';
 				$subset = ( is_array( $this->value['subset'] ) ) ? $this->value['subset'] : array_filter( (array) $this->value['subset'] );
-				echo $this->create_select( $subset, 'subset', esc_html__( 'Default', 'smart-post-show' ), $args['multi_subset'] );
+				echo $this->create_select( $subset, 'subset', esc_html__( 'Default', 'post-carousel' ), $args['multi_subset'] );
 				echo '</div>';
 			}
 
@@ -175,18 +175,18 @@ if ( ! class_exists( 'SP_PC_Field_typography' ) ) {
 			// Text Align.
 			if ( ! empty( $args['text_align'] ) ) {
 				echo '<div class="spf--block">';
-				echo '<div class="spf--title">' . esc_html__( 'Text Align', 'smart-post-show' ) . '</div>';
+				echo '<div class="spf--title">' . esc_html__( 'Text Align', 'post-carousel' ) . '</div>';
 				echo $this->create_select(
 					array(
-						'inherit' => esc_html__( 'Inherit', 'smart-post-show' ),
-						'left'    => esc_html__( 'Left', 'smart-post-show' ),
-						'center'  => esc_html__( 'Center', 'smart-post-show' ),
-						'right'   => esc_html__( 'Right', 'smart-post-show' ),
-						'justify' => esc_html__( 'Justify', 'smart-post-show' ),
-						'initial' => esc_html__( 'Initial', 'smart-post-show' ),
+						'inherit' => esc_html__( 'Inherit', 'post-carousel' ),
+						'left'    => esc_html__( 'Left', 'post-carousel' ),
+						'center'  => esc_html__( 'Center', 'post-carousel' ),
+						'right'   => esc_html__( 'Right', 'post-carousel' ),
+						'justify' => esc_html__( 'Justify', 'post-carousel' ),
+						'initial' => esc_html__( 'Initial', 'post-carousel' ),
 					),
 					'text-align',
-					esc_html__( 'Default', 'smart-post-show' )
+					esc_html__( 'Default', 'post-carousel' )
 				);
 				echo '</div>';
 			}
@@ -195,16 +195,16 @@ if ( ! class_exists( 'SP_PC_Field_typography' ) ) {
 			// Font Variant.
 			if ( ! empty( $args['font_variant'] ) ) {
 				echo '<div class="spf--block">';
-				echo '<div class="spf--title">' . esc_html__( 'Font Variant', 'smart-post-show' ) . '</div>';
+				echo '<div class="spf--title">' . esc_html__( 'Font Variant', 'post-carousel' ) . '</div>';
 				echo wp_kses_post(
 					$this->create_select(
 						array(
-							'normal'         => esc_html__( 'Normal', 'smart-post-show' ),
-							'small-caps'     => esc_html__( 'Small Caps', 'smart-post-show' ),
-							'all-small-caps' => esc_html__( 'All Small Caps', 'smart-post-show' ),
+							'normal'         => esc_html__( 'Normal', 'post-carousel' ),
+							'small-caps'     => esc_html__( 'Small Caps', 'post-carousel' ),
+							'all-small-caps' => esc_html__( 'All Small Caps', 'post-carousel' ),
 						),
 						'font-variant',
-						esc_html__( 'Default', 'smart-post-show' )
+						esc_html__( 'Default', 'post-carousel' )
 					)
 				);
 				echo '</div>';
@@ -214,16 +214,16 @@ if ( ! class_exists( 'SP_PC_Field_typography' ) ) {
 			// Text Transform.
 			if ( ! empty( $args['text_transform'] ) ) {
 				echo '<div class="spf--block">';
-				echo '<div class="spf--title">' . esc_html__( 'Text Transform', 'smart-post-show' ) . '</div>';
+				echo '<div class="spf--title">' . esc_html__( 'Text Transform', 'post-carousel' ) . '</div>';
 				echo $this->create_select(
 					array(
-						'none'       => esc_html__( 'None', 'smart-post-show' ),
-						'capitalize' => esc_html__( 'Capitalize', 'smart-post-show' ),
-						'uppercase'  => esc_html__( 'Uppercase', 'smart-post-show' ),
-						'lowercase'  => esc_html__( 'Lowercase', 'smart-post-show' ),
+						'none'       => esc_html__( 'None', 'post-carousel' ),
+						'capitalize' => esc_html__( 'Capitalize', 'post-carousel' ),
+						'uppercase'  => esc_html__( 'Uppercase', 'post-carousel' ),
+						'lowercase'  => esc_html__( 'Lowercase', 'post-carousel' ),
 					),
 					'text-transform',
-					esc_html__( 'Default', 'smart-post-show' )
+					esc_html__( 'Default', 'post-carousel' )
 				);
 				echo '</div>';
 			}
@@ -232,21 +232,21 @@ if ( ! class_exists( 'SP_PC_Field_typography' ) ) {
 			// Text Decoration.
 			if ( ! empty( $args['text_decoration'] ) ) {
 				echo '<div class="spf--block">';
-				echo '<div class="spf--title">' . esc_html__( 'Text Decoration', 'smart-post-show' ) . '</div>';
+				echo '<div class="spf--title">' . esc_html__( 'Text Decoration', 'post-carousel' ) . '</div>';
 				echo wp_kses_post(
 					$this->create_select(
 						array(
-							'none'               => esc_html__( 'None', 'smart-post-show' ),
-							'underline'          => esc_html__( 'Solid', 'smart-post-show' ),
-							'underline double'   => esc_html__( 'Double', 'smart-post-show' ),
-							'underline dotted'   => esc_html__( 'Dotted', 'smart-post-show' ),
-							'underline dashed'   => esc_html__( 'Dashed', 'smart-post-show' ),
-							'underline wavy'     => esc_html__( 'Wavy', 'smart-post-show' ),
-							'underline overline' => esc_html__( 'Overline', 'smart-post-show' ),
-							'line-through'       => esc_html__( 'Line-through', 'smart-post-show' ),
+							'none'               => esc_html__( 'None', 'post-carousel' ),
+							'underline'          => esc_html__( 'Solid', 'post-carousel' ),
+							'underline double'   => esc_html__( 'Double', 'post-carousel' ),
+							'underline dotted'   => esc_html__( 'Dotted', 'post-carousel' ),
+							'underline dashed'   => esc_html__( 'Dashed', 'post-carousel' ),
+							'underline wavy'     => esc_html__( 'Wavy', 'post-carousel' ),
+							'underline overline' => esc_html__( 'Overline', 'post-carousel' ),
+							'line-through'       => esc_html__( 'Line-through', 'post-carousel' ),
 						),
 						'text-decoration',
-						esc_html__( 'Default', 'smart-post-show' )
+						esc_html__( 'Default', 'post-carousel' )
 					)
 				);
 				echo '</div>';
@@ -260,7 +260,7 @@ if ( ! class_exists( 'SP_PC_Field_typography' ) ) {
 			// Font Size and Line Height.
 			if ( ! empty( $args['font_size'] ) ) {
 				echo '<div class="spf--block">';
-				echo '<div class="spf--title">' . esc_html__( 'Font Size', 'smart-post-show' ) . '</div>';
+				echo '<div class="spf--title">' . esc_html__( 'Font Size', 'post-carousel' ) . '</div>';
 				echo '<div class="spf--input-wrap">';
 				echo '<input type="number" disabled="disabled" name="' . esc_attr( $this->field_name( '[font-size]' ) ) . '" class="spf--font-size spf--input spf-input-number" value="' . esc_attr( $this->value['font-size'] ) . '" />';
 				echo '<span class="spf--unit">' . esc_attr( $args['unit'] ) . '</span>';
@@ -269,7 +269,7 @@ if ( ! class_exists( 'SP_PC_Field_typography' ) ) {
 			}
 			if ( ! empty( $args['line_height'] ) ) {
 				echo '<div class="spf--block">';
-				echo '<div class="spf--title">' . esc_html__( 'Line Height', 'smart-post-show' ) . '</div>';
+				echo '<div class="spf--title">' . esc_html__( 'Line Height', 'post-carousel' ) . '</div>';
 				echo '<div class="spf--input-wrap">';
 				echo '<input type="number" disabled="disabled" name="' . esc_attr( $this->field_name( '[line-height]' ) ) . '" class="spf--line-height spf--input spf-input-number" value="' . esc_attr( $this->value['line-height'] ) . '" />';
 				echo '<span class="spf--unit">' . esc_attr( $args['unit'] ) . '</span>';
@@ -278,7 +278,7 @@ if ( ! class_exists( 'SP_PC_Field_typography' ) ) {
 			}
 			if ( ! empty( $args['tablet_font_size'] ) ) {
 				echo '<div class="spf--block">';
-				echo '<div class="spf--title">' . esc_html__( 'Font Size (Tablet)', 'smart-post-show' ) . '</div>';
+				echo '<div class="spf--title">' . esc_html__( 'Font Size (Tablet)', 'post-carousel' ) . '</div>';
 				echo '<div class="spf--input-wrap">';
 				echo '<input type="number" disabled="disabled" name="' . esc_attr( $this->field_name( '[tablet-font-size]' ) ) . '" class="spf--font-size spf--input spf-input-number" value="' . esc_attr( $this->value['tablet-font-size'] ) . '" />';
 				echo '<span class="spf--unit">' . esc_attr( $args['unit'] ) . '</span>';
@@ -287,7 +287,7 @@ if ( ! class_exists( 'SP_PC_Field_typography' ) ) {
 			}
 			if ( ! empty( $args['tablet_line_height'] ) ) {
 				echo '<div class="spf--block">';
-				echo '<div class="spf--title">' . esc_html__( 'Line Height (Tablet)', 'smart-post-show' ) . '</div>';
+				echo '<div class="spf--title">' . esc_html__( 'Line Height (Tablet)', 'post-carousel' ) . '</div>';
 				echo '<div class="spf--input-wrap">';
 				echo '<input type="number" disabled="disabled" name="' . esc_attr( $this->field_name( '[tablet-line-height]' ) ) . '" class="spf--line-height spf--input spf-input-number" value="' . esc_attr( $this->value['tablet-line-height'] ) . '" />';
 				echo '<span class="spf--unit">' . esc_attr( $args['unit'] ) . '</span>';
@@ -296,7 +296,7 @@ if ( ! class_exists( 'SP_PC_Field_typography' ) ) {
 			}
 			if ( ! empty( $args['mobile_font_size'] ) ) {
 				echo '<div class="spf--block">';
-				echo '<div class="spf--title">' . esc_html__( 'Font Size (Mobile)', 'smart-post-show' ) . '</div>';
+				echo '<div class="spf--title">' . esc_html__( 'Font Size (Mobile)', 'post-carousel' ) . '</div>';
 				echo '<div class="spf--input-wrap">';
 				echo '<input type="number" disabled="disabled" name="' . esc_attr( $this->field_name( '[mobile-font-size]' ) ) . '" class="spf--font-size spf--input spf-input-number" value="' . esc_attr( $this->value['mobile-font-size'] ) . '" />';
 				echo '<span class="spf--unit">' . esc_attr( $args['unit'] ) . '</span>';
@@ -305,7 +305,7 @@ if ( ! class_exists( 'SP_PC_Field_typography' ) ) {
 			}
 			if ( ! empty( $args['mobile_line_height'] ) ) {
 				echo '<div class="spf--block">';
-				echo '<div class="spf--title">' . esc_html__( 'Line Height (Mobile)', 'smart-post-show' ) . '</div>';
+				echo '<div class="spf--title">' . esc_html__( 'Line Height (Mobile)', 'post-carousel' ) . '</div>';
 				echo '<div class="spf--input-wrap">';
 				echo '<input type="number" disabled="disabled" name="' . esc_attr( $this->field_name( '[mobile-line-height]' ) ) . '" class="spf--line-height spf--input spf-input-number" disabled="disabled" value="' . esc_attr( $this->value['mobile-line-height'] ) . '" />';
 				echo '<span class="spf--unit">' . esc_attr( $args['unit'] ) . '</span>';
@@ -317,7 +317,7 @@ if ( ! class_exists( 'SP_PC_Field_typography' ) ) {
 			// Letter Spacing.
 			if ( ! empty( $args['letter_spacing'] ) ) {
 				echo '<div class="spf--block">';
-				echo '<div class="spf--title">' . esc_html__( 'Letter Spacing', 'smart-post-show' ) . '</div>';
+				echo '<div class="spf--title">' . esc_html__( 'Letter Spacing', 'post-carousel' ) . '</div>';
 				echo '<div class="spf--input-wrap">';
 				echo '<input type="number" disabled="disabled" name="' . esc_attr( $this->field_name( '[letter-spacing]' ) ) . '" class="spf--letter-spacing spf--input spf-input-number" value="' . esc_attr( $this->value['letter-spacing'] ) . '" />';
 				echo '<span class="spf--unit">' . esc_attr( $args['unit'] ) . '</span>';
@@ -329,7 +329,7 @@ if ( ! class_exists( 'SP_PC_Field_typography' ) ) {
 			// Word Spacing.
 			if ( ! empty( $args['word_spacing'] ) ) {
 				echo '<div class="spf--block">';
-				echo '<div class="spf--title">' . esc_html__( 'Word Spacing', 'smart-post-show' ) . '</div>';
+				echo '<div class="spf--title">' . esc_html__( 'Word Spacing', 'post-carousel' ) . '</div>';
 				echo '<div class="spf--input-wrap">';
 				echo '<input type="number" disabled="disabled" name="' . esc_attr( $this->field_name( '[word-spacing]' ) ) . '" class="spf--word-spacing spf--input spf-input-number" value="' . esc_attr( $this->value['word-spacing'] ) . '" />';
 				echo '<span class="spf--unit">' . esc_attr( $args['unit'] ) . '</span>';
@@ -345,7 +345,7 @@ if ( ! class_exists( 'SP_PC_Field_typography' ) ) {
 				echo '<div class="spf--blocks spf--blocks-color">';
 				$default_color_attr = ( ! empty( $default_value['color'] ) ) ? ' data-default-color="' . $default_value['color'] . '"' : '';
 				echo '<div class="spf--block spf--block-font-color">';
-				echo '<div class="spf--title">' . esc_html__( 'Font Color', 'smart-post-show' ) . '</div>';
+				echo '<div class="spf--title">' . esc_html__( 'Font Color', 'post-carousel' ) . '</div>';
 				echo '<div class="spf-field-color">';
 				echo '<input type="text" name="' . esc_attr( $this->field_name( '[color]' ) ) . '" class="spf-color spf--color" value="' . esc_attr( $this->value['color'] ) . '"' . wp_kses_post( $default_color_attr ) . ' />';
 				echo '</div>';
@@ -356,7 +356,7 @@ if ( ! class_exists( 'SP_PC_Field_typography' ) ) {
 				if ( ! empty( $args['hover_color'] ) ) {
 					$default_hover_color_attr = ( ! empty( $default_value['hover_color'] ) ) ? ' data-default-color="' . $default_value['hover_color'] . '"' : '';
 					echo '<div class="spf--block spf--block-font-color">';
-					echo '<div class="spf--title">' . esc_html__( 'Hover Color', 'smart-post-show' ) . '</div>';
+					echo '<div class="spf--title">' . esc_html__( 'Hover Color', 'post-carousel' ) . '</div>';
 					echo '<div class="spf-field-color">';
 					echo '<input type="text" name="' . esc_attr( $this->field_name( '[hover_color]' ) ) . '" class="spf-color spf--color" value="' . esc_attr( $this->value['hover_color'] ) . '"' . wp_kses_post( $default_hover_color_attr ) . ' />';
 					echo '</div>';
@@ -369,7 +369,7 @@ if ( ! class_exists( 'SP_PC_Field_typography' ) ) {
 			// Custom style.
 			if ( ! empty( $args['custom_style'] ) ) {
 				echo '<div class="spf--block spf--block-custom-style">';
-				echo '<div class="spf--title">' . esc_html__( 'Custom Style', 'smart-post-show' ) . '</div>';
+				echo '<div class="spf--title">' . esc_html__( 'Custom Style', 'post-carousel' ) . '</div>';
 				echo '<textarea  disabled="disabled" name="' . esc_attr( $this->field_name( '[custom-style]' ) ) . '" class="spf--custom-style">' . esc_html( $this->value['custom-style'] ) . '</textarea>';
 				echo '</div>';
 			}
@@ -450,13 +450,13 @@ if ( ! class_exists( 'SP_PC_Field_typography' ) ) {
 
 				if ( ! empty( $customwebfonts ) ) {
 					$webfonts['custom'] = array(
-						'label' => esc_html__( 'Custom Web Fonts', 'smart-post-show' ),
+						'label' => esc_html__( 'Custom Web Fonts', 'post-carousel' ),
 						'fonts' => $customwebfonts,
 					);
 				}
 
 				$webfonts['safe'] = array(
-					'label' => esc_html__( 'Safe Web Fonts', 'smart-post-show' ),
+					'label' => esc_html__( 'Safe Web Fonts', 'post-carousel' ),
 					'fonts' => apply_filters(
 						'spf_field_typography_safewebfonts',
 						array(
@@ -479,7 +479,7 @@ if ( ! class_exists( 'SP_PC_Field_typography' ) ) {
 				);
 
 				$webfonts['google'] = array(
-					'label' => esc_html__( 'Google Web Fonts', 'smart-post-show' ),
+					'label' => esc_html__( 'Google Web Fonts', 'post-carousel' ),
 					'fonts' => apply_filters(
 						'spf_field_typography_googlewebfonts',
 						spf_get_google_fonts()

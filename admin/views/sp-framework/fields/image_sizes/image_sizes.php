@@ -59,8 +59,8 @@ if ( ! class_exists( 'SP_PC_Field_image_sizes' ) ) {
 			$sizes = array_merge(
 				$sizes,
 				array(
-					'full'   => __( 'Original uploaded image', 'smart-post-show' ),
-					'custom' => __( 'Set custom size (Pro)', 'smart-post-show' ),
+					'full'   => __( 'Original uploaded image', 'post-carousel' ),
+					'custom' => __( 'Set custom size (Pro)', 'post-carousel' ),
 				)
 			);
 
@@ -107,7 +107,7 @@ if ( ! class_exists( 'SP_PC_Field_image_sizes' ) ) {
 
 				} else {
 
-					echo ( esc_attr( ! empty( $this->field['empty_message'] ) ) ) ? esc_attr( $this->field['empty_message'] ) : esc_html__( 'No image sizes found.', 'smart-post-show' );
+					echo ( esc_attr( ! empty( $this->field['empty_message'] ) ) ) ? esc_attr( $this->field['empty_message'] ) : esc_html__( 'No image sizes found.', 'post-carousel' );
 
 				}
 			}

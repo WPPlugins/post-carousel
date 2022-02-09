@@ -171,7 +171,7 @@ class Smart_Post_Show_Import_Export {
 		if ( ! $data ) {
 			wp_send_json_error(
 				array(
-					'message' => __( 'Nothing to import.', 'smart-post-show' ),
+					'message' => __( 'Nothing to import.', 'post-carousel' ),
 				),
 				400
 			);

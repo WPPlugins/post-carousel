@@ -29,11 +29,11 @@ if ( ! class_exists( 'SP_PC_Field_border' ) ) {
 					'bottom_icon'        => '<i class="fa fa-long-arrow-down"></i>',
 					'right_icon'         => '<i class="fa fa-long-arrow-right"></i>',
 					'all_icon'           => '<i class="fa fa-arrows"></i>',
-					'top_placeholder'    => esc_html__( 'top', 'smart-post-show' ),
-					'right_placeholder'  => esc_html__( 'right', 'smart-post-show' ),
-					'bottom_placeholder' => esc_html__( 'bottom', 'smart-post-show' ),
-					'left_placeholder'   => esc_html__( 'left', 'smart-post-show' ),
-					'all_placeholder'    => esc_html__( 'all', 'smart-post-show' ),
+					'top_placeholder'    => esc_html__( 'top', 'post-carousel' ),
+					'right_placeholder'  => esc_html__( 'right', 'post-carousel' ),
+					'bottom_placeholder' => esc_html__( 'bottom', 'post-carousel' ),
+					'left_placeholder'   => esc_html__( 'left', 'post-carousel' ),
+					'all_placeholder'    => esc_html__( 'all', 'post-carousel' ),
 					'top'                => true,
 					'left'               => true,
 					'bottom'             => true,
@@ -58,15 +58,15 @@ if ( ! class_exists( 'SP_PC_Field_border' ) ) {
 			);
 
 			$border_props = array(
-				'solid'  => esc_html__( 'Solid', 'smart-post-show' ),
-				'dashed' => esc_html__( 'Dashed', 'smart-post-show' ),
-				'dotted' => esc_html__( 'Dotted', 'smart-post-show' ),
-				'double' => esc_html__( 'Double', 'smart-post-show' ),
-				'inset'  => esc_html__( 'Inset', 'smart-post-show' ),
-				'outset' => esc_html__( 'Outset', 'smart-post-show' ),
-				'groove' => esc_html__( 'Groove', 'smart-post-show' ),
-				'ridge'  => esc_html__( 'ridge', 'smart-post-show' ),
-				'none'   => esc_html__( 'None', 'smart-post-show' ),
+				'solid'  => esc_html__( 'Solid', 'post-carousel' ),
+				'dashed' => esc_html__( 'Dashed', 'post-carousel' ),
+				'dotted' => esc_html__( 'Dotted', 'post-carousel' ),
+				'double' => esc_html__( 'Double', 'post-carousel' ),
+				'inset'  => esc_html__( 'Inset', 'post-carousel' ),
+				'outset' => esc_html__( 'Outset', 'post-carousel' ),
+				'groove' => esc_html__( 'Groove', 'post-carousel' ),
+				'ridge'  => esc_html__( 'ridge', 'post-carousel' ),
+				'none'   => esc_html__( 'None', 'post-carousel' ),
 			);
 
 			$default_value = ( ! empty( $this->field['default'] ) ) ? wp_parse_args( $this->field['default'], $default_value ) : $default_value;

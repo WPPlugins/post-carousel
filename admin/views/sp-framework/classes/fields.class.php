@@ -278,7 +278,7 @@ if ( ! class_exists( 'SP_PC_Fields' ) ) {
 					$pcp_post_types     = isset( $view_options['pcp_select_post_type'] ) && ! empty( $view_options['pcp_select_post_type'] ) ? $view_options['pcp_select_post_type'] : 'post';
 						$taxonomy_names = get_object_taxonomies( $pcp_post_types, 'names' );
 					if ( ! is_wp_error( $taxonomy_names ) && ! empty( $taxonomy_names ) ) {
-						$options[''] = __( 'Select Taxonomy', 'smart-post-show' );
+						$options[''] = __( 'Select Taxonomy', 'post-carousel' );
 						foreach ( $taxonomy_names as $taxonomy => $label ) {
 							$options[ $label ] = $label;
 						}

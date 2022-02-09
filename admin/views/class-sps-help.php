@@ -49,8 +49,8 @@ class SPS_Help {
 	public function help_page_menu() {
 		add_submenu_page(
 			'edit.php?post_type=sp_post_carousel',
-			__( 'Smart Post Show Help', 'smart-post-show' ),
-			__( 'Help', 'smart-post-show' ),
+			__( 'Smart Post Show Help', 'post-carousel' ),
+			__( 'Help', 'post-carousel' ),
 			apply_filters( 'pcp_user_role_permission', 'manage_options' ),
 			'pcp_help',
 			array(

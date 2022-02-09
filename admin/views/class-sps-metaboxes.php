@@ -24,7 +24,7 @@ class SPS_Metaboxes {
 		SP_PC::createMetabox(
 			$prefix,
 			array(
-				'title'        => __( 'Smart Post Show', 'smart-post-show' ),
+				'title'        => __( 'Smart Post Show', 'post-carousel' ),
 				'post_type'    => 'sp_post_carousel',
 				'show_restore' => false,
 				'context'      => 'normal',
@@ -44,7 +44,7 @@ class SPS_Metaboxes {
 		SP_PC::createMetabox(
 			$prefix,
 			array(
-				'title'        => __( 'Live Preview', 'smart-post-show' ),
+				'title'        => __( 'Live Preview', 'post-carousel' ),
 				'post_type'    => 'sp_post_carousel',
 				'show_restore' => false,
 				'context'      => 'normal',
@@ -71,7 +71,7 @@ class SPS_Metaboxes {
 		SP_PC::createMetabox(
 			$prefix,
 			array(
-				'title'        => __( 'View Options', 'smart-post-show' ),
+				'title'        => __( 'View Options', 'post-carousel' ),
 				'post_type'    => 'sp_post_carousel',
 				'show_restore' => false,
 				'theme'        => 'light',
@@ -94,7 +94,7 @@ class SPS_Metaboxes {
 		SP_PC::createMetabox(
 			$prefix,
 			array(
-				'title'        => __( 'How To Use', 'smart-post-show' ),
+				'title'        => __( 'How To Use', 'post-carousel' ),
 				'post_type'    => 'sp_post_carousel',
 				'context'      => 'side',
 				'show_restore' => false,

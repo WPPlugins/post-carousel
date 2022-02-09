@@ -33,9 +33,9 @@ if ( ! class_exists( 'SP_PC_Field_gallery' ) ) {
 			$args = wp_parse_args(
 				$this->field,
 				array(
-					'add_title'   => esc_html__( 'Add Gallery', 'smart-post-show' ),
-					'edit_title'  => esc_html__( 'Edit Gallery', 'smart-post-show' ),
-					'clear_title' => esc_html__( 'Clear', 'smart-post-show' ),
+					'add_title'   => esc_html__( 'Add Gallery', 'post-carousel' ),
+					'edit_title'  => esc_html__( 'Edit Gallery', 'post-carousel' ),
+					'clear_title' => esc_html__( 'Clear', 'post-carousel' ),
 				)
 			);
 

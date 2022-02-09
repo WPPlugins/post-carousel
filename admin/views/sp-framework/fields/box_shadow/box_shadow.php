@@ -19,10 +19,10 @@ if ( ! class_exists( 'SP_PC_Field_box_shadow' ) ) {
 			$args = wp_parse_args(
 				$this->field,
 				array(
-					'horizontal_icon'        => __( 'X offset', 'smart-post-show' ),
-					'vertical_icon'          => __( 'Y offset', 'smart-post-show' ),
-					'blur_icon'              => __( 'Blur', 'smart-post-show' ),
-					'spread_icon'            => __( 'Spread', 'smart-post-show' ),
+					'horizontal_icon'        => __( 'X offset', 'post-carousel' ),
+					'vertical_icon'          => __( 'Y offset', 'post-carousel' ),
+					'blur_icon'              => __( 'Blur', 'post-carousel' ),
+					'spread_icon'            => __( 'Spread', 'post-carousel' ),
 					'horizontal_placeholder' => 'h-offset',
 					'vertical_placeholder'   => 'v-offset',
 					'blur_placeholder'       => 'blur',

@@ -69,19 +69,19 @@ class Smart_Post_Show_Post_Type {
 		$labels = apply_filters(
 			'sp_post_carousel_post_type_labels',
 			array(
-				'name'               => __( 'Manage Shows', 'smart-post-show' ),
-				'singular_name'      => __( 'Show', 'smart-post-show' ),
-				'menu_name'          => __( 'Smart Post Show', 'smart-post-show' ),
-				'all_items'          => __( 'Manage Shows', 'smart-post-show' ),
-				'add_new'            => __( 'Add New', 'smart-post-show' ),
-				'add_new_item'       => __( 'Add New Show', 'smart-post-show' ),
-				'edit'               => __( 'Edit', 'smart-post-show' ),
-				'edit_item'          => __( 'Edit Show', 'smart-post-show' ),
-				'new_item'           => __( 'New Show', 'smart-post-show' ),
-				'search_items'       => __( 'Search Shows', 'smart-post-show' ),
-				'not_found'          => __( 'No Shows found', 'smart-post-show' ),
-				'not_found_in_trash' => __( 'No Shows found in Trash', 'smart-post-show' ),
-				'parent'             => __( 'Parent Show', 'smart-post-show' ),
+				'name'               => __( 'Manage Shows', 'post-carousel' ),
+				'singular_name'      => __( 'Show', 'post-carousel' ),
+				'menu_name'          => __( 'Smart Post Show', 'post-carousel' ),
+				'all_items'          => __( 'Manage Shows', 'post-carousel' ),
+				'add_new'            => __( 'Add New', 'post-carousel' ),
+				'add_new_item'       => __( 'Add New Show', 'post-carousel' ),
+				'edit'               => __( 'Edit', 'post-carousel' ),
+				'edit_item'          => __( 'Edit Show', 'post-carousel' ),
+				'new_item'           => __( 'New Show', 'post-carousel' ),
+				'search_items'       => __( 'Search Shows', 'post-carousel' ),
+				'not_found'          => __( 'No Shows found', 'post-carousel' ),
+				'not_found_in_trash' => __( 'No Shows found in Trash', 'post-carousel' ),
+				'parent'             => __( 'Parent Show', 'post-carousel' ),
 			)
 		);
 		// Set the Smart post show post type arguments.
@@ -91,8 +91,8 @@ class Smart_Post_Show_Post_Type {
 		$args      = apply_filters(
 			'sp_post_carousel_post_type_args',
 			array(
-				'label'           => __( 'Manage Shows', 'smart-post-show' ),
-				'description'     => __( 'Manage Shows', 'smart-post-show' ),
+				'label'           => __( 'Manage Shows', 'post-carousel' ),
+				'description'     => __( 'Manage Shows', 'post-carousel' ),
 				'public'          => false,
 				'show_ui'         => true,
 				'show_in_menu'    => true,

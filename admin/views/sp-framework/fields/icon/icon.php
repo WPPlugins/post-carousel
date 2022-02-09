@@ -33,8 +33,8 @@ if ( ! class_exists( 'SP_PC_Field_icon' ) ) {
 			$args = wp_parse_args(
 				$this->field,
 				array(
-					'button_title' => esc_html__( 'Add Icon', 'smart-post-show' ),
-					'remove_title' => esc_html__( 'Remove Icon', 'smart-post-show' ),
+					'button_title' => esc_html__( 'Add Icon', 'post-carousel' ),
+					'remove_title' => esc_html__( 'Remove Icon', 'post-carousel' ),
 				)
 			);
 

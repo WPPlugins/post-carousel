@@ -62,7 +62,7 @@ const DynamicShortcodeInput = _ref => {
     value: (0,_wordpress_escape_html__WEBPACK_IMPORTED_MODULE_1__.escapeAttribute)(shortcode)
   }, el('option', {
     value: (0,_wordpress_escape_html__WEBPACK_IMPORTED_MODULE_1__.escapeAttribute)('0')
-  }, (0,_wordpress_escape_html__WEBPACK_IMPORTED_MODULE_1__.escapeHTML)(__('-- Select a Show --', 'smart-post-show'))), shortcodelist.map(shortcode => {
+  }, (0,_wordpress_escape_html__WEBPACK_IMPORTED_MODULE_1__.escapeHTML)(__('-- Select a Show --', 'post-carousel'))), shortcodelist.map(shortcode => {
     var title = shortcode.title.length > 35 ? shortcode.title.substring(0, 30) + '.... #(' + shortcode.id + ')' : shortcode.title + ' #(' + shortcode.id + ')';
     return el('option', {
       value: (0,_wordpress_escape_html__WEBPACK_IMPORTED_MODULE_1__.escapeAttribute)(shortcode.id.toString()),
@@ -203,8 +203,8 @@ const el = wp.element.createElement;
  */
 
 registerBlockType("smart-post-show/shortcode", {
-  title: (0,_wordpress_escape_html__WEBPACK_IMPORTED_MODULE_3__.escapeHTML)(__("Smart Post Show", "smart-post-show")),
-  description: (0,_wordpress_escape_html__WEBPACK_IMPORTED_MODULE_3__.escapeHTML)(__("Use Smart Post Show to insert a show in your page", "smart-post-show")),
+  title: (0,_wordpress_escape_html__WEBPACK_IMPORTED_MODULE_3__.escapeHTML)(__("Smart Post Show", "post-carousel")),
+  description: (0,_wordpress_escape_html__WEBPACK_IMPORTED_MODULE_3__.escapeHTML)(__("Use Smart Post Show to insert a show in your page", "post-carousel")),
   icon: _shortcode_blockIcon__WEBPACK_IMPORTED_MODULE_1__["default"].spspIcon,
   category: "common",
   supports: {
@@ -273,11 +273,11 @@ registerBlockType("smart-post-show/shortcode", {
       }, el('img', {
         className: 'block-editor-block-icon',
         src: (0,_wordpress_escape_html__WEBPACK_IMPORTED_MODULE_3__.escapeAttribute)(smartPostShowGbScript.url + "admin/GutenbergBlock/src/smart-post-show-icon.svg")
-      }), (0,_wordpress_escape_html__WEBPACK_IMPORTED_MODULE_3__.escapeHTML)(__("Smart Post Show", "smart-post-show"))), el('div', {
+      }), (0,_wordpress_escape_html__WEBPACK_IMPORTED_MODULE_3__.escapeHTML)(__("Smart Post Show", "post-carousel"))), el('div', {
         className: 'components-placeholder__instructions'
-      }, (0,_wordpress_escape_html__WEBPACK_IMPORTED_MODULE_3__.escapeHTML)(__("No shortcode found. ", "smart-post-show")), el('a', {
+      }, (0,_wordpress_escape_html__WEBPACK_IMPORTED_MODULE_3__.escapeHTML)(__("No shortcode found. ", "post-carousel")), el('a', {
         href: (0,_wordpress_escape_html__WEBPACK_IMPORTED_MODULE_3__.escapeAttribute)(smartPostShowGbScript.link)
-      }, (0,_wordpress_escape_html__WEBPACK_IMPORTED_MODULE_3__.escapeHTML)(__("Create a shortcode now!", "smart-post-show"))))));
+      }, (0,_wordpress_escape_html__WEBPACK_IMPORTED_MODULE_3__.escapeHTML)(__("Create a shortcode now!", "post-carousel"))))));
     }
 
     if (!attributes.shortcode || attributes.shortcode == 0) {
@@ -293,9 +293,9 @@ registerBlockType("smart-post-show/shortcode", {
       }, el('img', {
         className: 'block-editor-block-icon',
         src: (0,_wordpress_escape_html__WEBPACK_IMPORTED_MODULE_3__.escapeAttribute)(smartPostShowGbScript.url + "admin/GutenbergBlock/src/smart-post-show-icon.svg")
-      }), (0,_wordpress_escape_html__WEBPACK_IMPORTED_MODULE_3__.escapeHTML)(__("Smart Post Show", "smart-post-show"))), el('div', {
+      }), (0,_wordpress_escape_html__WEBPACK_IMPORTED_MODULE_3__.escapeHTML)(__("Smart Post Show", "post-carousel"))), el('div', {
         className: 'components-placeholder__instructions'
-      }, (0,_wordpress_escape_html__WEBPACK_IMPORTED_MODULE_3__.escapeHTML)(__("Select a Show", "smart-post-show"))), (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_0__.createElement)(_shortcode_dynamicShortcode__WEBPACK_IMPORTED_MODULE_2__["default"], {
+      }, (0,_wordpress_escape_html__WEBPACK_IMPORTED_MODULE_3__.escapeHTML)(__("Select a Show", "post-carousel"))), (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_0__.createElement)(_shortcode_dynamicShortcode__WEBPACK_IMPORTED_MODULE_2__["default"], {
         attributes: attributes,
         shortcodeUpdate: shortcodeUpdate
       })));

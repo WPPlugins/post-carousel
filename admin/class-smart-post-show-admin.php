@@ -67,10 +67,10 @@ class Smart_Post_Show_Admin {
 	public function add_plugin_action_links( $links, $file ) {
 		if ( SMART_POST_SHOW_BASENAME === $file ) {
 			$new_links       = array(
-				sprintf( '<a href="%s">%s</a>', admin_url( 'post-new.php?post_type=sp_post_carousel' ), __( 'Add New', 'smart-post-show' ) ),
-				sprintf( '<a href="%s">%s</a>', admin_url( 'edit.php?post_type=sp_post_carousel&page=pcp_settings' ), __( 'Settings', 'smart-post-show' ) ),
+				sprintf( '<a href="%s">%s</a>', admin_url( 'post-new.php?post_type=sp_post_carousel' ), __( 'Add New', 'post-carousel' ) ),
+				sprintf( '<a href="%s">%s</a>', admin_url( 'edit.php?post_type=sp_post_carousel&page=pcp_settings' ), __( 'Settings', 'post-carousel' ) ),
 			);
-			$links['go_pro'] = sprintf( '<a href="%s" style="%s">%s</a>', 'https://smartpostshow.com/', 'color:#1dab87;font-weight:bold', __( 'Go Premium!', 'smart-post-show' ) );
+			$links['go_pro'] = sprintf( '<a href="%s" style="%s">%s</a>', 'https://smartpostshow.com/', 'color:#1dab87;font-weight:bold', __( 'Go Premium!', 'post-carousel' ) );
 			return array_merge( $new_links, $links );
 		}
 		return $links;
@@ -85,9 +85,9 @@ class Smart_Post_Show_Admin {
 	 */
 	public function after_pcp_row_meta( $plugin_meta, $file ) {
 		if ( SMART_POST_SHOW_BASENAME == $file ) {
-			$plugin_meta[] = '<a href="https://smartpostshow.com/demo/" target="_blank">' . __( 'Live Demo', 'smart-post-show' ) . '</a>';
-			$plugin_meta[] = '<a href="https://docs.shapedplugin.com/docs/post-carousel/overview/" target="_blank">' . __( 'Documentation', 'smart-post-show' ) . '</a>';
-			$plugin_meta[] = '<a href="https://shapedplugin.com/support/?user=lite" target="_blank">' . __( 'Support', 'smart-post-show' ) . '</a>';
+			$plugin_meta[] = '<a href="https://smartpostshow.com/demo/" target="_blank">' . __( 'Live Demo', 'post-carousel' ) . '</a>';
+			$plugin_meta[] = '<a href="https://docs.shapedplugin.com/docs/post-carousel/overview/" target="_blank">' . __( 'Documentation', 'post-carousel' ) . '</a>';
+			$plugin_meta[] = '<a href="https://shapedplugin.com/support/?user=lite" target="_blank">' . __( 'Support', 'post-carousel' ) . '</a>';
 		}
 		return $plugin_meta;
 	}
@@ -163,10 +163,10 @@ class Smart_Post_Show_Admin {
 	 */
 	public function filter_carousel_admin_column() {
 		$admin_columns['cb']         = '<input type="checkbox" />';
-		$admin_columns['title']      = __( 'Title', 'smart-post-show' );
-		$admin_columns['shortcode']  = __( 'Shortcode', 'smart-post-show' );
-		$admin_columns['pcp_layout'] = __( 'Layout', 'smart-post-show' );
-		$admin_columns['date']       = __( 'Date', 'smart-post-show' );
+		$admin_columns['title']      = __( 'Title', 'post-carousel' );
+		$admin_columns['shortcode']  = __( 'Shortcode', 'post-carousel' );
+		$admin_columns['pcp_layout'] = __( 'Layout', 'post-carousel' );
+		$admin_columns['date']       = __( 'Date', 'post-carousel' );
 
 		return $admin_columns;
 	}
@@ -184,12 +184,12 @@ class Smart_Post_Show_Admin {
 		switch ( $column ) {
 			case 'shortcode':
 				?>
-				<input  class="sp_pcp_input" style="width: 230px;padding: 4px 8px;cursor: pointer;" type="text" onClick="this.select();" readonly="readonly" value="[smart_post_show id=&quot;<?php echo esc_attr( $post_id ); ?>&quot;]"/> <div class="pcp-after-copy-text"><i class="fa fa-check-circle"></i> <?php esc_html_e( 'Shortcode Copied to Clipboard!', 'smart-post-show' ); ?></div>
+				<input  class="sp_pcp_input" style="width: 230px;padding: 4px 8px;cursor: pointer;" type="text" onClick="this.select();" readonly="readonly" value="[smart_post_show id=&quot;<?php echo esc_attr( $post_id ); ?>&quot;]"/> <div class="pcp-after-copy-text"><i class="fa fa-check-circle"></i> <?php esc_html_e( 'Shortcode Copied to Clipboard!', 'post-carousel' ); ?></div>
 				<?php
 				break;
 			case 'pcp_layout':
 				$layout = ucwords( str_replace( '_layout', ' ', $carousels_types ) );
-				esc_html_e( $layout, 'smart-post-show' );
+				esc_html_e( $layout, 'post-carousel' );
 		} // end switch.
 	}
 
@@ -200,8 +200,8 @@ class Smart_Post_Show_Admin {
 	 */
 	public function sppcp_update( $messages ) {
 		global $post, $post_ID;
-		$messages['sp_post_carousel'][1] = __( 'Shortcode Updated', 'smart-post-show' );
-		$messages['sp_post_carousel'][6] = __( 'Shortcode Published', 'smart-post-show' );
+		$messages['sp_post_carousel'][1] = __( 'Shortcode Updated', 'post-carousel' );
+		$messages['sp_post_carousel'][6] = __( 'Shortcode Published', 'post-carousel' );
 		return $messages;
 	}
 

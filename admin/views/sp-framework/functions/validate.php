@@ -12,7 +12,7 @@ if ( ! function_exists( 'spf_validate_email' ) ) {
 	function spf_validate_email( $value ) {
 
 		if ( ! filter_var( $value, FILTER_VALIDATE_EMAIL ) ) {
-			return esc_html__( 'Please write a valid email address!', 'smart-post-show' );
+			return esc_html__( 'Please write a valid email address!', 'post-carousel' );
 		}
 
 	}
@@ -31,7 +31,7 @@ if ( ! function_exists( 'spf_validate_numeric' ) ) {
 	function spf_validate_numeric( $value ) {
 
 		if ( ! is_numeric( $value ) ) {
-			return esc_html__( 'Please write a numeric data!', 'smart-post-show' );
+			return esc_html__( 'Please write a numeric data!', 'post-carousel' );
 		}
 
 	}
@@ -50,7 +50,7 @@ if ( ! function_exists( 'spf_validate_required' ) ) {
 	function spf_validate_required( $value ) {
 
 		if ( empty( $value ) ) {
-			return esc_html__( 'Error! This field is required!', 'smart-post-show' );
+			return esc_html__( 'Error! This field is required!', 'post-carousel' );
 		}
 
 	}
@@ -69,7 +69,7 @@ if ( ! function_exists( 'spf_validate_url' ) ) {
 	function spf_validate_url( $value ) {
 
 		if ( ! filter_var( $value, FILTER_VALIDATE_URL ) ) {
-			return esc_html__( 'Please write a valid url!', 'smart-post-show' );
+			return esc_html__( 'Please write a valid url!', 'post-carousel' );
 		}
 
 	}

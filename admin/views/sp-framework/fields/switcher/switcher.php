@@ -30,8 +30,8 @@ if ( ! class_exists( 'SP_PC_Field_switcher' ) ) {
 		public function render() {
 
 			$active     = ( ! empty( $this->value ) ) ? ' spf--active' : '';
-			$text_on    = ( ! empty( $this->field['text_on'] ) ) ? $this->field['text_on'] : esc_html__( 'On', 'smart-post-show' );
-			$text_off   = ( ! empty( $this->field['text_off'] ) ) ? $this->field['text_off'] : esc_html__( 'Off', 'smart-post-show' );
+			$text_on    = ( ! empty( $this->field['text_on'] ) ) ? $this->field['text_on'] : esc_html__( 'On', 'post-carousel' );
+			$text_off   = ( ! empty( $this->field['text_off'] ) ) ? $this->field['text_off'] : esc_html__( 'Off', 'post-carousel' );
 			$text_width = ( ! empty( $this->field['text_width'] ) ) ? ' style="width: ' . $this->field['text_width'] . 'px;"' : '';
 
 			echo wp_kses_post( $this->field_before() );

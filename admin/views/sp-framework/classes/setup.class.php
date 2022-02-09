@@ -396,14 +396,14 @@ if ( ! class_exists( 'SP_PC' ) ) {
 						'color_palette' => apply_filters( 'spf_color_palette', array() ),
 						'i18n'          => array(
 							// global localize.
-							'confirm'             => esc_html__( 'Are you sure?', 'smart-post-show' ),
-							'reset_notification'  => esc_html__( 'Restoring options.', 'smart-post-show' ),
-							'import_notification' => esc_html__( 'Importing options.', 'smart-post-show' ),
+							'confirm'             => esc_html__( 'Are you sure?', 'post-carousel' ),
+							'reset_notification'  => esc_html__( 'Restoring options.', 'post-carousel' ),
+							'import_notification' => esc_html__( 'Importing options.', 'post-carousel' ),
 
 							// chosen localize.
-							'typing_text'         => esc_html__( 'Please enter %s or more characters', 'smart-post-show' ),
-							'searching_text'      => esc_html__( 'Searching...', 'smart-post-show' ),
-							'no_results_text'     => esc_html__( 'No results match', 'smart-post-show' ),
+							'typing_text'         => esc_html__( 'Please enter %s or more characters', 'post-carousel' ),
+							'searching_text'      => esc_html__( 'Searching...', 'post-carousel' ),
+							'no_results_text'     => esc_html__( 'No results match', 'post-carousel' ),
 						),
 					)
 				);
@@ -450,7 +450,7 @@ if ( ! class_exists( 'SP_PC' ) ) {
 				$field_type = $field['type'];
 
 				$field            = array();
-				$field['content'] = sprintf( esc_html__( 'Ooops! This field type (%s) can not be used here, yet.', 'smart-post-show' ), '<strong>' . $field_type . '</strong>' );
+				$field['content'] = sprintf( esc_html__( 'Ooops! This field type (%s) can not be used here, yet.', 'post-carousel' ), '<strong>' . $field_type . '</strong>' );
 				$field['type']    = 'notice';
 				$field['style']   = 'danger';
 
@@ -513,10 +513,10 @@ if ( ! class_exists( 'SP_PC' ) ) {
 					$instance = new $classname( $field, $value, $unique, $where, $parent );
 					$instance->render();
 				} else {
-					echo '<p>' . esc_html__( 'This field class is not available!', 'smart-post-show' ) . '</p>';
+					echo '<p>' . esc_html__( 'This field class is not available!', 'post-carousel' ) . '</p>';
 				}
 			} else {
-				echo '<p>' . esc_html__( 'This type is not found!', 'smart-post-show' ) . '</p>';
+				echo '<p>' . esc_html__( 'This type is not found!', 'post-carousel' ) . '</p>';
 			}
 
 			echo ( ! empty( $field['title'] ) ) ? '</div>' : '';

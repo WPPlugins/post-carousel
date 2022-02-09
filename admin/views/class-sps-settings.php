@@ -25,7 +25,7 @@ class SPS_Settings {
 		SP_PC::createOptions(
 			$prefix,
 			array(
-				'menu_title'       => __( 'Settings', 'smart-post-show' ),
+				'menu_title'       => __( 'Settings', 'post-carousel' ),
 				'menu_parent'      => 'edit.php?post_type=sp_post_carousel',
 				'menu_type'        => 'submenu', // menu, submenu, options, theme, etc.
 				'menu_slug'        => 'pcp_settings',
@@ -36,7 +36,7 @@ class SPS_Settings {
 				'show_bar_menu'    => false,
 				'show_reset_all'   => false,
 				'class'            => 'sp-pc-settings',
-				'framework_title'  => __( 'Smart Post Show', 'smart-post-show' ),
+				'framework_title'  => __( 'Smart Post Show', 'post-carousel' ),
 				// 'menu_capability'  => $capability,
 			)
 		);

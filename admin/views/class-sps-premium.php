@@ -49,8 +49,8 @@ class SPS_Premium {
 	public function premium_page_menu() {
 		add_submenu_page(
 			'edit.php?post_type=sp_post_carousel',
-			__( 'Smart Post Show Premium', 'smart-post-show' ),
-			__( 'Premium', 'smart-post-show' ),
+			__( 'Smart Post Show Premium', 'post-carousel' ),
+			__( 'Premium', 'post-carousel' ),
 			apply_filters( 'pcp_user_role_permission', 'manage_options' ),
 			'pcp_premium',
 			array(
@@ -86,7 +86,7 @@ class SPS_Premium {
 			}
 		} else {
 			$data = array(
-				'error' => __( 'No data found!', 'smart-post-show' ),
+				'error' => __( 'No data found!', 'post-carousel' ),
 			);
 		}
 
@@ -108,10 +108,10 @@ class SPS_Premium {
 				<div class="row">
 					<div class="sp-sps__col-xl-6">
 						<div class="sp-sps__banner-content">
-							<h2 class="sp-sps__font-30 main-color sp-sps__font-weight-500"><?php esc_html_e( 'Upgrade To Smart Post Show Pro', 'smart-post-show' ); ?></h2>
-							<h4 class="sp-sps__mt-10 sp-sps__font-18 sp-sps__font-weight-500"><?php echo wp_kses_post( 'The Best <strong>Post Grid and Filter</strong> Plugin For WordPress!', 'smart-post-show' ); ?> </h4>
-							<p class="sp-sps__mt-25 text-color-2 line-height-20 sp-sps__font-weight-400"><?php echo wp_kses_post( ' Filter and display <strong>posts (any post type), pages, taxonomy, custom taxonomy, custom field,</strong> in beautiful layouts <strong>(carousel, grid, list, filter, timeline, zigzag, accordion, large with small)</strong> easily without coding!', 'smart-post-show' ); ?></p>
-							<p class="sp-sps__mt-20 text-color-2 sp-sps__line-height-20 sp-sps__font-weight-400"><?php echo wp_kses_post( 'You can select one, multiple, or all types of post content <strong>(posts, pages, products, events, portfolios, services, properties, and any custom post types)</strong>. Seamlessly work with many WordPress plugins: custom post, custom field, membership, translation, & page builders and supports <strong>ACF, WooCommerce, EDD, CPT UI, The Events Calendar, Events Manager, Pods, Toolset, WPML, Polylang, Membership,</strong> and many more.', 'smart-post-show' ); ?></p>
+							<h2 class="sp-sps__font-30 main-color sp-sps__font-weight-500"><?php esc_html_e( 'Upgrade To Smart Post Show Pro', 'post-carousel' ); ?></h2>
+							<h4 class="sp-sps__mt-10 sp-sps__font-18 sp-sps__font-weight-500"><?php echo wp_kses_post( 'The Best <strong>Post Grid and Filter</strong> Plugin For WordPress!', 'post-carousel' ); ?> </h4>
+							<p class="sp-sps__mt-25 text-color-2 line-height-20 sp-sps__font-weight-400"><?php echo wp_kses_post( ' Filter and display <strong>posts (any post type), pages, taxonomy, custom taxonomy, custom field,</strong> in beautiful layouts <strong>(carousel, grid, list, filter, timeline, zigzag, accordion, large with small)</strong> easily without coding!', 'post-carousel' ); ?></p>
+							<p class="sp-sps__mt-20 text-color-2 sp-sps__line-height-20 sp-sps__font-weight-400"><?php echo wp_kses_post( 'You can select one, multiple, or all types of post content <strong>(posts, pages, products, events, portfolios, services, properties, and any custom post types)</strong>. Seamlessly work with many WordPress plugins: custom post, custom field, membership, translation, & page builders and supports <strong>ACF, WooCommerce, EDD, CPT UI, The Events Calendar, Events Manager, Pods, Toolset, WPML, Polylang, Membership,</strong> and many more.', 'post-carousel' ); ?></p>
 						</div>
 						<div class="sp-sps__banner-button sp-sps__mt-40">
 							<a class="sp-sps__btn sp-sps__btn-sky" href="https://smartpostshow.com/?ref=1" target="_blank">Upgrade To Pro Now</a>

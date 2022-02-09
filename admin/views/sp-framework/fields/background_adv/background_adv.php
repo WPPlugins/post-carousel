@@ -34,7 +34,7 @@ if ( ! class_exists( 'SP_PC_Field_background_adv' ) ) {
 					'preview'                       => true,
 					'preview_text'                  => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
 					'background_image_library'      => 'image',
-					'background_image_placeholder'  => esc_html__( 'No background selected', 'smart-post-show' ),
+					'background_image_placeholder'  => esc_html__( 'No background selected', 'post-carousel' ),
 				)
 			);
 
@@ -64,7 +64,7 @@ if ( ! class_exists( 'SP_PC_Field_background_adv' ) ) {
 			if ( ! empty( $args['background_color'] ) ) {
 
 				echo '<div class="spf--block">';
-				echo ( ! empty( $args['background_gradient'] ) ) ? '<div class="spf--title">' . esc_html__( 'From', 'smart-post-show' ) . '</div>' : '';
+				echo ( ! empty( $args['background_gradient'] ) ) ? '<div class="spf--title">' . esc_html__( 'From', 'post-carousel' ) . '</div>' : '';
 
 				SP_PC::field(
 					array(
@@ -86,7 +86,7 @@ if ( ! class_exists( 'SP_PC_Field_background_adv' ) ) {
 			if ( ! empty( $args['background_gradient_color'] ) && ! empty( $args['background_gradient'] ) ) {
 
 				echo '<div class="spf--block">';
-				echo ( ! empty( $args['background_gradient'] ) ) ? '<div class="spf--title">' . esc_html__( 'To', 'smart-post-show' ) . '</div>' : '';
+				echo ( ! empty( $args['background_gradient'] ) ) ? '<div class="spf--title">' . esc_html__( 'To', 'post-carousel' ) . '</div>' : '';
 
 				SP_PC::field(
 					array(
@@ -108,18 +108,18 @@ if ( ! class_exists( 'SP_PC_Field_background_adv' ) ) {
 			if ( ! empty( $args['background_gradient_direction'] ) && ! empty( $args['background_gradient'] ) ) {
 
 				echo '<div class="spf--block spf--gradient">';
-				echo ( ! empty( $args['background_gradient'] ) ) ? '<div class="spf--title">' . esc_html__( 'Direction', 'smart-post-show' ) . '</div>' : '';
+				echo ( ! empty( $args['background_gradient'] ) ) ? '<div class="spf--title">' . esc_html__( 'Direction', 'post-carousel' ) . '</div>' : '';
 
 				SP_PC::field(
 					array(
 						'id'      => 'background-gradient-direction',
 						'type'    => 'select',
 						'options' => array(
-							''          => esc_html__( 'Gradient Direction', 'smart-post-show' ),
-							'to bottom' => esc_html__( '&#8659; top to bottom', 'smart-post-show' ),
-							'to right'  => esc_html__( '&#8658; left to right', 'smart-post-show' ),
-							'135deg'    => esc_html__( '&#8664; corner top to right', 'smart-post-show' ),
-							'-135deg'   => esc_html__( '&#8665; corner top to left', 'smart-post-show' ),
+							''          => esc_html__( 'Gradient Direction', 'post-carousel' ),
+							'to bottom' => esc_html__( '&#8659; top to bottom', 'post-carousel' ),
+							'to right'  => esc_html__( '&#8658; left to right', 'post-carousel' ),
+							'135deg'    => esc_html__( '&#8664; corner top to right', 'post-carousel' ),
+							'-135deg'   => esc_html__( '&#8665; corner top to left', 'post-carousel' ),
 						),
 					),
 					$this->value['background-gradient-direction'],
@@ -169,16 +169,16 @@ if ( ! class_exists( 'SP_PC_Field_background_adv' ) ) {
 						'id'      => 'background-position',
 						'type'    => 'select',
 						'options' => array(
-							''              => esc_html__( 'Background Position', 'smart-post-show' ),
-							'left top'      => esc_html__( 'Left Top', 'smart-post-show' ),
-							'left center'   => esc_html__( 'Left Center', 'smart-post-show' ),
-							'left bottom'   => esc_html__( 'Left Bottom', 'smart-post-show' ),
-							'center top'    => esc_html__( 'Center Top', 'smart-post-show' ),
-							'center center' => esc_html__( 'Center Center', 'smart-post-show' ),
-							'center bottom' => esc_html__( 'Center Bottom', 'smart-post-show' ),
-							'right top'     => esc_html__( 'Right Top', 'smart-post-show' ),
-							'right center'  => esc_html__( 'Right Center', 'smart-post-show' ),
-							'right bottom'  => esc_html__( 'Right Bottom', 'smart-post-show' ),
+							''              => esc_html__( 'Background Position', 'post-carousel' ),
+							'left top'      => esc_html__( 'Left Top', 'post-carousel' ),
+							'left center'   => esc_html__( 'Left Center', 'post-carousel' ),
+							'left bottom'   => esc_html__( 'Left Bottom', 'post-carousel' ),
+							'center top'    => esc_html__( 'Center Top', 'post-carousel' ),
+							'center center' => esc_html__( 'Center Center', 'post-carousel' ),
+							'center bottom' => esc_html__( 'Center Bottom', 'post-carousel' ),
+							'right top'     => esc_html__( 'Right Top', 'post-carousel' ),
+							'right center'  => esc_html__( 'Right Center', 'post-carousel' ),
+							'right bottom'  => esc_html__( 'Right Bottom', 'post-carousel' ),
 						),
 					),
 					$this->value['background-position'],
@@ -200,11 +200,11 @@ if ( ! class_exists( 'SP_PC_Field_background_adv' ) ) {
 						'id'      => 'background-repeat',
 						'type'    => 'select',
 						'options' => array(
-							''          => esc_html__( 'Background Repeat', 'smart-post-show' ),
-							'repeat'    => esc_html__( 'Repeat', 'smart-post-show' ),
-							'no-repeat' => esc_html__( 'No Repeat', 'smart-post-show' ),
-							'repeat-x'  => esc_html__( 'Repeat Horizontally', 'smart-post-show' ),
-							'repeat-y'  => esc_html__( 'Repeat Vertically', 'smart-post-show' ),
+							''          => esc_html__( 'Background Repeat', 'post-carousel' ),
+							'repeat'    => esc_html__( 'Repeat', 'post-carousel' ),
+							'no-repeat' => esc_html__( 'No Repeat', 'post-carousel' ),
+							'repeat-x'  => esc_html__( 'Repeat Horizontally', 'post-carousel' ),
+							'repeat-y'  => esc_html__( 'Repeat Vertically', 'post-carousel' ),
 						),
 					),
 					$this->value['background-repeat'],
@@ -226,9 +226,9 @@ if ( ! class_exists( 'SP_PC_Field_background_adv' ) ) {
 						'id'      => 'background-attachment',
 						'type'    => 'select',
 						'options' => array(
-							''       => esc_html__( 'Background Attachment', 'smart-post-show' ),
-							'scroll' => esc_html__( 'Scroll', 'smart-post-show' ),
-							'fixed'  => esc_html__( 'Fixed', 'smart-post-show' ),
+							''       => esc_html__( 'Background Attachment', 'post-carousel' ),
+							'scroll' => esc_html__( 'Scroll', 'post-carousel' ),
+							'fixed'  => esc_html__( 'Fixed', 'post-carousel' ),
 						),
 					),
 					$this->value['background-attachment'],
@@ -250,9 +250,9 @@ if ( ! class_exists( 'SP_PC_Field_background_adv' ) ) {
 						'id'      => 'background-size',
 						'type'    => 'select',
 						'options' => array(
-							''        => esc_html__( 'Background Size', 'smart-post-show' ),
-							'cover'   => esc_html__( 'Cover', 'smart-post-show' ),
-							'contain' => esc_html__( 'Contain', 'smart-post-show' ),
+							''        => esc_html__( 'Background Size', 'post-carousel' ),
+							'cover'   => esc_html__( 'Cover', 'post-carousel' ),
+							'contain' => esc_html__( 'Contain', 'post-carousel' ),
 						),
 					),
 					$this->value['background-size'],
@@ -274,10 +274,10 @@ if ( ! class_exists( 'SP_PC_Field_background_adv' ) ) {
 						'id'      => 'background-origin',
 						'type'    => 'select',
 						'options' => array(
-							''            => esc_html__( 'Background Origin', 'smart-post-show' ),
-							'padding-box' => esc_html__( 'Padding Box', 'smart-post-show' ),
-							'border-box'  => esc_html__( 'Border Box', 'smart-post-show' ),
-							'content-box' => esc_html__( 'Content Box', 'smart-post-show' ),
+							''            => esc_html__( 'Background Origin', 'post-carousel' ),
+							'padding-box' => esc_html__( 'Padding Box', 'post-carousel' ),
+							'border-box'  => esc_html__( 'Border Box', 'post-carousel' ),
+							'content-box' => esc_html__( 'Content Box', 'post-carousel' ),
 						),
 					),
 					$this->value['background-origin'],
@@ -299,10 +299,10 @@ if ( ! class_exists( 'SP_PC_Field_background_adv' ) ) {
 						'id'      => 'background-clip',
 						'type'    => 'select',
 						'options' => array(
-							''            => esc_html__( 'Background Clip', 'smart-post-show' ),
-							'border-box'  => esc_html__( 'Border Box', 'smart-post-show' ),
-							'padding-box' => esc_html__( 'Padding Box', 'smart-post-show' ),
-							'content-box' => esc_html__( 'Content Box', 'smart-post-show' ),
+							''            => esc_html__( 'Background Clip', 'post-carousel' ),
+							'border-box'  => esc_html__( 'Border Box', 'post-carousel' ),
+							'padding-box' => esc_html__( 'Padding Box', 'post-carousel' ),
+							'content-box' => esc_html__( 'Content Box', 'post-carousel' ),
 						),
 					),
 					$this->value['background-clip'],
@@ -324,17 +324,17 @@ if ( ! class_exists( 'SP_PC_Field_background_adv' ) ) {
 						'id'      => 'background-blend-mode',
 						'type'    => 'select',
 						'options' => array(
-							''            => esc_html__( 'Background Blend Mode', 'smart-post-show' ),
-							'normal'      => esc_html__( 'Normal', 'smart-post-show' ),
-							'multiply'    => esc_html__( 'Multiply', 'smart-post-show' ),
-							'screen'      => esc_html__( 'Screen', 'smart-post-show' ),
-							'overlay'     => esc_html__( 'Overlay', 'smart-post-show' ),
-							'darken'      => esc_html__( 'Darken', 'smart-post-show' ),
-							'lighten'     => esc_html__( 'Lighten', 'smart-post-show' ),
-							'color-dodge' => esc_html__( 'Color Dodge', 'smart-post-show' ),
-							'saturation'  => esc_html__( 'Saturation', 'smart-post-show' ),
-							'color'       => esc_html__( 'Color', 'smart-post-show' ),
-							'luminosity'  => esc_html__( 'Luminosity', 'smart-post-show' ),
+							''            => esc_html__( 'Background Blend Mode', 'post-carousel' ),
+							'normal'      => esc_html__( 'Normal', 'post-carousel' ),
+							'multiply'    => esc_html__( 'Multiply', 'post-carousel' ),
+							'screen'      => esc_html__( 'Screen', 'post-carousel' ),
+							'overlay'     => esc_html__( 'Overlay', 'post-carousel' ),
+							'darken'      => esc_html__( 'Darken', 'post-carousel' ),
+							'lighten'     => esc_html__( 'Lighten', 'post-carousel' ),
+							'color-dodge' => esc_html__( 'Color Dodge', 'post-carousel' ),
+							'saturation'  => esc_html__( 'Saturation', 'post-carousel' ),
+							'color'       => esc_html__( 'Color', 'post-carousel' ),
+							'luminosity'  => esc_html__( 'Luminosity', 'post-carousel' ),
 						),
 					),
 					$this->value['background-blend-mode'],

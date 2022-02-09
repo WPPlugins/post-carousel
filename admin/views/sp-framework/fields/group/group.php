@@ -35,7 +35,7 @@ if ( ! class_exists( 'SP_PC_Field_group' ) ) {
 					'max'                    => 0,
 					'min'                    => 0,
 					'fields'                 => array(),
-					'button_title'           => esc_html__( 'Add New', 'smart-post-show' ),
+					'button_title'           => esc_html__( 'Add New', 'post-carousel' ),
 					'accordion_title_prefix' => '',
 					'accordion_title_number' => false,
 					'accordion_title_auto'   => true,
@@ -48,7 +48,7 @@ if ( ! class_exists( 'SP_PC_Field_group' ) ) {
 
 			if ( ! empty( $this->parent ) && preg_match( '/' . preg_quote( '[' . $this->field['id'] . ']' ) . '/', $this->parent ) ) {
 
-				echo '<div class="spf-notice spf-notice-danger">' . esc_html__( 'Error: Nested field id can not be same with another nested field id.', 'smart-post-show' ) . '</div>';
+				echo '<div class="spf-notice spf-notice-danger">' . esc_html__( 'Error: Nested field id can not be same with another nested field id.', 'post-carousel' ) . '</div>';
 
 			} else {
 
@@ -59,7 +59,7 @@ if ( ! class_exists( 'SP_PC_Field_group' ) ) {
 				echo '<div class="spf-cloneable-helper">';
 				echo '<i class="spf-cloneable-sort fa fa-arrows"></i>';
 				echo '<i class="spf-cloneable-clone fa fa-clone"></i>';
-				echo '<i class="spf-cloneable-remove spf-confirm fa fa-times" data-confirm="' . esc_html__( 'Are you sure to delete this item?', 'smart-post-show' ) . '"></i>';
+				echo '<i class="spf-cloneable-remove spf-confirm fa fa-times" data-confirm="' . esc_html__( 'Are you sure to delete this item?', 'post-carousel' ) . '"></i>';
 				echo '</div>';
 
 				echo '<h4 class="spf-cloneable-title">';
@@ -100,7 +100,7 @@ if ( ! class_exists( 'SP_PC_Field_group' ) ) {
 						echo '<div class="spf-cloneable-helper">';
 						echo '<i class="spf-cloneable-sort fa fa-arrows"></i>';
 						echo '<i class="spf-cloneable-clone fa fa-clone"></i>';
-						echo '<i class="spf-cloneable-remove spf-confirm fa fa-times" data-confirm="' . esc_html__( 'Are you sure to delete this item?', 'smart-post-show' ) . '"></i>';
+						echo '<i class="spf-cloneable-remove spf-confirm fa fa-times" data-confirm="' . esc_html__( 'Are you sure to delete this item?', 'post-carousel' ) . '"></i>';
 						echo '</div>';
 
 						echo '<h4 class="spf-cloneable-title">';
@@ -134,8 +134,8 @@ if ( ! class_exists( 'SP_PC_Field_group' ) ) {
 
 				echo '</div>';
 
-				echo '<div class="spf-cloneable-alert spf-cloneable-max">' . esc_html__( 'You can not add more than', 'smart-post-show' ) . ' ' . esc_html( $args['max'] ) . '</div>';
-				echo '<div class="spf-cloneable-alert spf-cloneable-min">' . esc_html__( 'You can not remove less than', 'smart-post-show' ) . ' ' . esc_html( $args['min'] ) . '</div>';
+				echo '<div class="spf-cloneable-alert spf-cloneable-max">' . esc_html__( 'You can not add more than', 'post-carousel' ) . ' ' . esc_html( $args['max'] ) . '</div>';
+				echo '<div class="spf-cloneable-alert spf-cloneable-min">' . esc_html__( 'You can not remove less than', 'post-carousel' ) . ' ' . esc_html( $args['min'] ) . '</div>';
 
 				echo '<a href="#" class="button button-primary spf-cloneable-add">' . esc_html( $args['button_title'] ) . '</a>';
 

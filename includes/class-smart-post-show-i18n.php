@@ -34,7 +34,7 @@ class Smart_Post_Show_i18n {
 	public function load_plugin_textdomain() {
 
 		load_plugin_textdomain(
-			'smart-post-show',
+			'post-carousel',
 			false,
 			dirname( dirname( plugin_basename( __FILE__ ) ) ) . '/languages/'
 		);

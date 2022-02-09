@@ -100,7 +100,7 @@ if ( ! class_exists( 'SP_PC_Field_select' ) ) {
 						$options = array_merge(
 							$options,
 							array(
-								'multiple_post_type' => __( 'Multiple Post Types (Pro)', 'smart-post-show' ),
+								'multiple_post_type' => __( 'Multiple Post Types (Pro)', 'post-carousel' ),
 							)
 						);
 					}
@@ -119,7 +119,7 @@ if ( ! class_exists( 'SP_PC_Field_select' ) ) {
 					}
 					echo '</select>';
 				} else {
-					echo ( esc_html( ! empty( $this->field['empty_message'] ) ) ) ? esc_html( $this->field['empty_message'] ) : esc_html__( 'No data provided for this option type.', 'smart-post-show' );
+					echo ( esc_html( ! empty( $this->field['empty_message'] ) ) ) ? esc_html( $this->field['empty_message'] ) : esc_html__( 'No data provided for this option type.', 'post-carousel' );
 				}
 			}
 			echo wp_kses_post( $this->field_after() );

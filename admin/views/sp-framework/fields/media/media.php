@@ -36,8 +36,8 @@ if ( ! class_exists( 'SP_PC_Field_media' ) ) {
 					'url'          => true,
 					'preview'      => true,
 					'library'      => array(),
-					'button_title' => esc_html__( 'Upload', 'smart-post-show' ),
-					'remove_title' => esc_html__( 'Remove', 'smart-post-show' ),
+					'button_title' => esc_html__( 'Upload', 'post-carousel' ),
+					'remove_title' => esc_html__( 'Remove', 'post-carousel' ),
 					'preview_size' => 'thumbnail',
 				)
 			);
@@ -68,7 +68,7 @@ if ( ! class_exists( 'SP_PC_Field_media' ) ) {
 			$preview_src = ( 'thumbnail' !== $args['preview_size'] ) ? $this->value['url'] : $this->value['thumbnail'];
 			$hidden_url  = ( empty( $args['url'] ) ) ? ' hidden' : '';
 			$hidden_auto = ( empty( $this->value['url'] ) ) ? ' hidden' : '';
-			$placeholder = ( empty( $this->field['placeholder'] ) ) ? ' placeholder="' . esc_html__( 'No media selected', 'smart-post-show' ) . '"' : '';
+			$placeholder = ( empty( $this->field['placeholder'] ) ) ? ' placeholder="' . esc_html__( 'No media selected', 'post-carousel' ) . '"' : '';
 
 			echo wp_kses_post( $this->field_before() );
 

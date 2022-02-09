@@ -24,15 +24,15 @@ class SPS_FilterPost {
 		SP_PC::createSection(
 			$prefix,
 			array(
-				'title'  => __( 'Filter content', 'smart-post-show' ),
+				'title'  => __( 'Filter content', 'post-carousel' ),
 				'icon'   => 'fa fa-filter',
 				'fields' => array(
 					array(
 						'id'            => 'pcp_select_post_type',
 						'type'          => 'select',
-						'title'         => __( 'Post Type(s)', 'smart-post-show' ),
-						'subtitle'      => __( 'Select post type(s).', 'smart-post-show' ),
-						'desc'          => __( 'To filter custom post type (product, portfolio, event...), <a href="https://smartpostshow.com/" target="_blank"><strong>Upgrade To Pro!</strong></a>', 'smart-post-show' ),
+						'title'         => __( 'Post Type(s)', 'post-carousel' ),
+						'subtitle'      => __( 'Select post type(s).', 'post-carousel' ),
+						'desc'          => __( 'To filter custom post type (product, portfolio, event...), <a href="https://smartpostshow.com/" target="_blank"><strong>Upgrade To Pro!</strong></a>', 'post-carousel' ),
 						'options'       => 'post_type',
 						'multiple_type' => true,
 						'class'         => 'sp_pcp_post_type',
@@ -43,20 +43,20 @@ class SPS_FilterPost {
 					),
 					array(
 						'type'    => 'subheading',
-						'content' => __( 'Common Filtering', 'smart-post-show' ),
+						'content' => __( 'Common Filtering', 'post-carousel' ),
 					),
 					array(
 						'id'          => 'pcp_include_only_posts',
 						'type'        => 'select',
-						'title'       => __( 'Include Only', 'smart-post-show' ),
-						'subtitle'    => __( 'Enter post IDs, or type to search by title.', 'smart-post-show' ),
+						'title'       => __( 'Include Only', 'post-carousel' ),
+						'subtitle'    => __( 'Enter post IDs, or type to search by title.', 'post-carousel' ),
 						'options'     => 'posts',
 						'ajax'        => true,
 						'sortable'    => true,
 						'chosen'      => true,
 						'class'       => 'sp_pcp_include_only_posts',
 						'multiple'    => true,
-						'placeholder' => __( 'Choose posts', 'smart-post-show' ),
+						'placeholder' => __( 'Choose posts', 'post-carousel' ),
 						'query_args'  => array(
 							'cache_results' => false,
 							'no_found_rows' => true,
@@ -65,8 +65,8 @@ class SPS_FilterPost {
 					array(
 						'id'       => 'pcp_exclude_post_set',
 						'type'     => 'fieldset',
-						'title'    => __( 'Exclude', 'smart-post-show' ),
-						'subtitle' => __( 'Enter post IDs, or type to search by title.', 'smart-post-show' ),
+						'title'    => __( 'Exclude', 'post-carousel' ),
+						'subtitle' => __( 'Enter post IDs, or type to search by title.', 'post-carousel' ),
 						'class'    => 'sp_pcp_exclude_post_set',
 						'fields'   => array(
 							array(
@@ -77,7 +77,7 @@ class SPS_FilterPost {
 								'class'       => 'sp_pcp_exclude_posts',
 								'multiple'    => true,
 								'ajax'        => true,
-								'placeholder' => __( 'Choose posts to exclude', 'smart-post-show' ),
+								'placeholder' => __( 'Choose posts to exclude', 'post-carousel' ),
 								'query_args'  => array(
 									'cache_results' => false,
 									'no_found_rows' => true,
@@ -89,39 +89,39 @@ class SPS_FilterPost {
 								'type'    => 'checkbox',
 								'class'   => 'sp_pcp_exclude_too',
 								'options' => array(
-									'current'            => __( 'Current Post', 'smart-post-show' ),
-									'password_protected' => __( 'Password Protected Posts', 'smart-post-show' ),
-									'children'           => __( 'Children Posts', 'smart-post-show' ),
+									'current'            => __( 'Current Post', 'post-carousel' ),
+									'password_protected' => __( 'Password Protected Posts', 'post-carousel' ),
+									'children'           => __( 'Children Posts', 'post-carousel' ),
 								),
 							),
 						),
 					),
 					array(
 						'id'       => 'pcp_post_limit',
-						'title'    => __( 'Limit', 'smart-post-show' ),
+						'title'    => __( 'Limit', 'post-carousel' ),
 						'type'     => 'spinner',
-						'subtitle' => __( 'Number of total items to display. Leave it empty to show all found items.', 'smart-post-show' ),
+						'subtitle' => __( 'Number of total items to display. Leave it empty to show all found items.', 'post-carousel' ),
 						'default'  => '20',
 						'min'      => 1,
 					),
 					array(
 						'type'    => 'subheading',
-						'content' => __( 'Advanced Filtering', 'smart-post-show' ),
+						'content' => __( 'Advanced Filtering', 'post-carousel' ),
 					),
 					array(
 						'id'       => 'pcp_advanced_filter',
 						'type'     => 'checkbox',
 						'class'    => 'spf_column_2 pcp_advanced_filter',
-						'title'    => __( 'Filter by', 'smart-post-show' ),
-						'subtitle' => __( 'Check the option(s) to filter by.', 'smart-post-show' ),
+						'title'    => __( 'Filter by', 'post-carousel' ),
+						'subtitle' => __( 'Check the option(s) to filter by.', 'post-carousel' ),
 						'options'  => array(
-							'taxonomy'     => __( 'Taxonomy', 'smart-post-show' ),
-							'author'       => __( 'Author', 'smart-post-show' ),
-							'sortby'       => __( 'Sort By', 'smart-post-show' ),
-							'custom_field' => __( 'Custom Fields (Pro)', 'smart-post-show' ),
-							'status'       => __( 'Status', 'smart-post-show' ),
-							'date'         => __( 'Date (Pro)', 'smart-post-show' ),
-							'keyword'      => __( 'Keyword', 'smart-post-show' ),
+							'taxonomy'     => __( 'Taxonomy', 'post-carousel' ),
+							'author'       => __( 'Author', 'post-carousel' ),
+							'sortby'       => __( 'Sort By', 'post-carousel' ),
+							'custom_field' => __( 'Custom Fields (Pro)', 'post-carousel' ),
+							'status'       => __( 'Status', 'post-carousel' ),
+							'date'         => __( 'Date (Pro)', 'post-carousel' ),
+							'keyword'      => __( 'Keyword', 'post-carousel' ),
 						),
 					),
 					array(
@@ -130,7 +130,7 @@ class SPS_FilterPost {
 						'class'      => 'padding-t-0 pcp-opened-accordion',
 						'accordions' => array(
 							array(
-								'title'  => __( 'Taxonomy', 'smart-post-show' ),
+								'title'  => __( 'Taxonomy', 'post-carousel' ),
 								'icon'   => 'fa fa-folder-open',
 								'fields' => array(
 									// The Group Fields.
@@ -143,7 +143,7 @@ class SPS_FilterPost {
 											array(
 												'id'      => 'pcp_select_taxonomy',
 												'type'    => 'select',
-												'title'   => __( 'Select Taxonomy', 'smart-post-show' ),
+												'title'   => __( 'Select Taxonomy', 'post-carousel' ),
 												'class'   => 'sp_pcp_post_taxonomy',
 												'options' => 'taxonomy',
 												'query_args' => array(
@@ -152,39 +152,39 @@ class SPS_FilterPost {
 												'attributes' => array(
 													'style' => 'width: 200px;',
 												),
-												'empty_message' => __( 'No taxonomies found.', 'smart-post-show' ),
+												'empty_message' => __( 'No taxonomies found.', 'post-carousel' ),
 											),
 											array(
 												'id'       => 'pcp_select_terms',
 												'type'     => 'select',
-												'title'    => __( 'Choose Term(s)', 'smart-post-show' ),
-												'help'     => __( 'Choose the taxonomy term(s) to show the posts from.', 'smart-post-show' ),
+												'title'    => __( 'Choose Term(s)', 'post-carousel' ),
+												'help'     => __( 'Choose the taxonomy term(s) to show the posts from.', 'post-carousel' ),
 												'options'  => 'terms',
 												'class'    => 'sp_pcp_taxonomy_terms',
 												'width'    => '300px',
 												'multiple' => true,
 												'sortable' => true,
-												'empty_message' => __( 'No terms found.', 'smart-post-show' ),
-												'placeholder' => __( 'Select Term(s)', 'smart-post-show' ),
+												'empty_message' => __( 'No terms found.', 'post-carousel' ),
+												'placeholder' => __( 'Select Term(s)', 'post-carousel' ),
 												'chosen'   => true,
 											),
 											array(
 												'id'      => 'pcp_taxonomy_term_operator',
 												'type'    => 'select',
-												'title'   => __( 'Operator', 'smart-post-show' ),
+												'title'   => __( 'Operator', 'post-carousel' ),
 												'options' => array(
-													'IN'  => __( 'IN', 'smart-post-show' ),
-													'AND' => __( 'AND', 'smart-post-show' ),
-													'NOT IN' => __( 'NOT IN', 'smart-post-show' ),
+													'IN'  => __( 'IN', 'post-carousel' ),
+													'AND' => __( 'AND', 'post-carousel' ),
+													'NOT IN' => __( 'NOT IN', 'post-carousel' ),
 												),
 												'default' => 'IN',
-												'help'    => __( 'IN - Show posts which associate with one or more terms<br>AND - Show posts which match all terms<br>NOT IN - Show posts which don\'t match the terms', 'smart-post-show' ),
+												'help'    => __( 'IN - Show posts which associate with one or more terms<br>AND - Show posts which match all terms<br>NOT IN - Show posts which don\'t match the terms', 'post-carousel' ),
 											),
 											array(
 												'id'    => 'add_filter_post',
 												'class' => 'pcp_disabled',
 												'type'  => 'checkbox',
-												'title' => __( 'Add to Ajax Live Filters (Pro)', 'smart-post-show' ),
+												'title' => __( 'Add to Ajax Live Filters (Pro)', 'post-carousel' ),
 											),
 
 										),
@@ -192,14 +192,14 @@ class SPS_FilterPost {
 									array(
 										'id'      => 'pcp_taxonomies_relation',
 										'type'    => 'select',
-										'title'   => __( 'Relation', 'smart-post-show' ),
+										'title'   => __( 'Relation', 'post-carousel' ),
 										'class'   => 'pcp_relate_among_taxonomies',
 										'options' => array(
-											'AND' => __( 'AND', 'smart-post-show' ),
-											'OR'  => __( 'OR', 'smart-post-show' ),
+											'AND' => __( 'AND', 'post-carousel' ),
+											'OR'  => __( 'OR', 'post-carousel' ),
 										),
 										'default' => 'AND',
-										'help'    => __( 'The logical relationship between/among above taxonomies.', 'smart-post-show' ),
+										'help'    => __( 'The logical relationship between/among above taxonomies.', 'post-carousel' ),
 									),
 
 								), // Fields array.
@@ -219,13 +219,13 @@ class SPS_FilterPost {
 									array(
 										'id'      => 'pcp_select_author_by',
 										'type'    => 'checkbox',
-										'title'   => __( 'Post by Author', 'smart-post-show' ),
+										'title'   => __( 'Post by Author', 'post-carousel' ),
 										'options' => 'users',
 									),
 									array(
 										'id'      => 'pcp_select_author_not_by',
 										'type'    => 'checkbox',
-										'title'   => __( 'Post Not by Author ', 'smart-post-show' ),
+										'title'   => __( 'Post Not by Author ', 'post-carousel' ),
 										'options' => 'users',
 									),
 								),
@@ -245,29 +245,29 @@ class SPS_FilterPost {
 									array(
 										'id'      => 'pcp_select_filter_orderby',
 										'type'    => 'select',
-										'title'   => __( 'Order by', 'smart-post-show' ),
+										'title'   => __( 'Order by', 'post-carousel' ),
 										'options' => array(
-											'ID'         => __( 'ID', 'smart-post-show' ),
-											'title'      => __( 'Title', 'smart-post-show' ),
-											'date'       => __( 'Date', 'smart-post-show' ),
-											'modified'   => __( 'Modified date', 'smart-post-show' ),
-											'post__in'   => __( 'Post in (Drag & Drop) (Pro)', 'smart-post-show' ),
-											'post_slug'  => __( 'Post slug (Pro)', 'smart-post-show' ),
-											'post_type'  => __( 'Post type (Pro)', 'smart-post-show' ),
-											'rand'       => __( 'Random (Pro)', 'smart-post-show' ),
-											'comment_count' => __( 'Comment count (Pro)', 'smart-post-show' ),
-											'menu_order' => __( 'Menu order (Pro)', 'smart-post-show' ),
-											'author'     => __( 'Author (Pro)', 'smart-post-show' ),
+											'ID'         => __( 'ID', 'post-carousel' ),
+											'title'      => __( 'Title', 'post-carousel' ),
+											'date'       => __( 'Date', 'post-carousel' ),
+											'modified'   => __( 'Modified date', 'post-carousel' ),
+											'post__in'   => __( 'Post in (Drag & Drop) (Pro)', 'post-carousel' ),
+											'post_slug'  => __( 'Post slug (Pro)', 'post-carousel' ),
+											'post_type'  => __( 'Post type (Pro)', 'post-carousel' ),
+											'rand'       => __( 'Random (Pro)', 'post-carousel' ),
+											'comment_count' => __( 'Comment count (Pro)', 'post-carousel' ),
+											'menu_order' => __( 'Menu order (Pro)', 'post-carousel' ),
+											'author'     => __( 'Author (Pro)', 'post-carousel' ),
 										),
 										'default' => 'date',
 									),
 									array(
 										'id'         => 'pcp_select_filter_order',
 										'type'       => 'radio',
-										'title'      => __( 'Order', 'smart-post-show' ),
+										'title'      => __( 'Order', 'post-carousel' ),
 										'options'    => array(
-											'ASC'  => __( 'Ascending', 'smart-post-show' ),
-											'DESC' => __( 'Descending', 'smart-post-show' ),
+											'ASC'  => __( 'Ascending', 'post-carousel' ),
+											'DESC' => __( 'Descending', 'post-carousel' ),
 										),
 										'default'    => 'DESC',
 										'dependency' => array( 'pcp_select_filter_orderby', '!=', 'post__in' ),
@@ -283,13 +283,13 @@ class SPS_FilterPost {
 						'class'      => 'padding-t-0 pcp-opened-accordion',
 						'accordions' => array(
 							array(
-								'title'  => __( 'Status', 'smart-post-show' ),
+								'title'  => __( 'Status', 'post-carousel' ),
 								'icon'   => 'fa fa-lock',
 								'fields' => array(
 									array(
 										'id'       => 'pcp_select_post_status',
 										'type'     => 'select',
-										'title'    => __( 'Post Status', 'smart-post-show' ),
+										'title'    => __( 'Post Status', 'post-carousel' ),
 										'options'  => 'post_statuses',
 										'multiple' => true,
 										'chosen'   => true,
@@ -305,14 +305,14 @@ class SPS_FilterPost {
 						'class'      => 'padding-t-0 pcp-opened-accordion',
 						'accordions' => array(
 							array(
-								'title'  => __( 'Keyword', 'smart-post-show' ),
+								'title'  => __( 'Keyword', 'post-carousel' ),
 								'icon'   => 'fa fa-key',
 								'fields' => array(
 									array(
 										'id'      => 'pcp_set_post_keyword',
 										'type'    => 'text',
-										'title'   => __( 'Type Keyword', 'smart-post-show' ),
-										'help'    => __( 'Enter keyword(s) for searching the posts.', 'smart-post-show' ),
+										'title'   => __( 'Type Keyword', 'post-carousel' ),
+										'help'    => __( 'Enter keyword(s) for searching the posts.', 'post-carousel' ),
 										'options' => 'post_statuses',
 									),
 								),

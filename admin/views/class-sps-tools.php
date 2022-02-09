@@ -24,7 +24,7 @@ class SPS_Tools {
 		SP_PC::createOptions(
 			$prefix,
 			array(
-				'menu_title'       => __( 'Tools', 'smart-post-show' ),
+				'menu_title'       => __( 'Tools', 'post-carousel' ),
 				'menu_parent'      => 'edit.php?post_type=sp_post_carousel',
 				'menu_type'        => 'submenu', // menu, submenu, options, theme, etc.
 				'menu_slug'        => 'pcp_tools',
@@ -34,7 +34,7 @@ class SPS_Tools {
 				'show_footer'      => false,
 				'show_bar_menu'    => false,
 				'class'            => 'sp-pc-settings pcp_tools',
-				'framework_title'  => __( 'Tools', 'smart-post-show' ),
+				'framework_title'  => __( 'Tools', 'post-carousel' ),
 				'show_buttons'     => false, // Custom show button option added for hide save button in tools page.
 			)
 		);
@@ -42,17 +42,17 @@ class SPS_Tools {
 		SP_PC::createSection(
 			$prefix,
 			array(
-				'title'  => __( 'Export', 'smart-post-show' ),
+				'title'  => __( 'Export', 'post-carousel' ),
 				'fields' => array(
 					array(
 						'id'       => 'pcp_what_export',
 						'type'     => 'radio',
 						'class'    => 'pcp_what_export',
-						'title'    => __( 'Choose What To Export', 'smart-post-show' ),
+						'title'    => __( 'Choose What To Export', 'post-carousel' ),
 						'multiple' => false,
 						'options'  => array(
-							'all_shortcodes'      => __( 'All Shows (Shortcodes)', 'smart-post-show' ),
-							'selected_shortcodes' => __( 'Selected Show(s)', 'smart-post-show' ),
+							'all_shortcodes'      => __( 'All Shows (Shortcodes)', 'post-carousel' ),
+							'selected_shortcodes' => __( 'Selected Show(s)', 'post-carousel' ),
 						),
 						'default'  => 'all_shortcodes',
 					),
@@ -65,7 +65,7 @@ class SPS_Tools {
 						'chosen'      => true,
 						'sortable'    => false,
 						'multiple'    => true,
-						'placeholder' => __( 'Choose show(s)', 'smart-post-show' ),
+						'placeholder' => __( 'Choose show(s)', 'post-carousel' ),
 						'query_args'  => array(
 							'posts_per_page' => -1,
 						),
@@ -78,7 +78,7 @@ class SPS_Tools {
 						'type'    => 'button_set',
 						'title'   => ' ',
 						'options' => array(
-							'' => __( 'Export', 'smart-post-show' ),
+							'' => __( 'Export', 'post-carousel' ),
 						),
 					),
 				),
@@ -87,12 +87,12 @@ class SPS_Tools {
 		SP_PC::createSection(
 			$prefix,
 			array(
-				'title'  => __( 'Import', 'smart-post-show' ),
+				'title'  => __( 'Import', 'post-carousel' ),
 				'fields' => array(
 					array(
 						'class' => 'pcp_import',
 						'type'  => 'custom_import',
-						'title' => __( 'Import JSON File To Upload', 'smart-post-show' ),
+						'title' => __( 'Import JSON File To Upload', 'post-carousel' ),
 					),
 				),
 			)

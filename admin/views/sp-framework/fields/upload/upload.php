@@ -32,8 +32,8 @@ if ( ! class_exists( 'SP_PC_Fields_upload' ) ) {
 				$this->field,
 				array(
 					'library'      => array(),
-					'button_title' => esc_html__( 'Upload', 'smart-post-show' ),
-					'remove_title' => esc_html__( 'Remove', 'smart-post-show' ),
+					'button_title' => esc_html__( 'Upload', 'post-carousel' ),
+					'remove_title' => esc_html__( 'Remove', 'post-carousel' ),
 				)
 			);
 
