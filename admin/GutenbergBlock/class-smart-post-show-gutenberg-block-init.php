@@ -45,7 +45,7 @@ if ( ! class_exists( 'Smart_Post_Show_Gutenberg_Block_Init' ) ) {
 			wp_enqueue_script(
 				'smart-post-show-shortcode-block',
 				plugins_url( '/GutenbergBlock/build/index.js', dirname( __FILE__ ) ),
-				array( 'jquery', 'wp-blocks', 'wp-i18n', 'wp-element', 'wp-components', 'wp-editor' ),
+				array( 'jquery', 'wp-blocks', 'wp-i18n', 'wp-element', 'wp-components' ),
 				SP_PC_VERSION,
 				true
 			);

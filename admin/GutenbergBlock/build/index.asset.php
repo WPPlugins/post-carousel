@@ -1,1 +1,1 @@
-<?php return array('dependencies' => array('wp-element', 'wp-escape-html'), 'version' => '0bc0b597cce7676c2a746ad1648111a2');
+<?php return array('dependencies' => array('wp-block-editor', 'wp-element', 'wp-escape-html'), 'version' => '23838c1a10dc240b1d17572b5abf2c88');

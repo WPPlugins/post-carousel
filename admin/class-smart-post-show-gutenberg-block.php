@@ -1,9 +1,4 @@
 <?php
-
-if ( ! defined( 'ABSPATH' ) ) {
-	exit; // Exit if accessed directly.
-}
-
 /**
  * The plugin gutenberg block.
  *
@@ -14,6 +9,11 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @subpackage Smart_Post_Show/Admin
  * @author     ShapedPlugin <support@shapedplugin.com>
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 if ( ! class_exists( 'Smart_Post_Show_Gutenberg_Block' ) ) {
 
 	/**

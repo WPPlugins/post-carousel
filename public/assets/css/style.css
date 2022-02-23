@@ -336,6 +336,7 @@
   width: 11px;
   height: 11px;
   opacity: 1;
+  margin: 0 4px;
 }
 .pcp-carousel-wrapper
   .swiper-pagination-bullets.number

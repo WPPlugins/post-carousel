@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Smart Post Show 2.4.7\n"
-"POT-Creation-Date: 2022-02-02 16:05+0600\n"
-"PO-Revision-Date: 2022-02-02 16:05+0600\n"
+"Project-Id-Version: Smart Post Show 2.4.8\n"
+"POT-Creation-Date: 2022-02-09 16:03+0600\n"
+"PO-Revision-Date: 2022-02-09 16:03+0600\n"
 "Last-Translator: \n"
 "Language-Team: ShapedPlugin <support@shapedplugin.com>\n"
 "Language: en_US\n"
@@ -25,66 +25,78 @@ msgstr ""
 "X-Poedit-SearchPath-7: readme.txt\n"
 "X-Poedit-SearchPath-8: uninstall.php\n"
 
-#: admin/GutenbergBlock/build/index.js:65
-#: admin/GutenbergBlock/src/shortcode/dynamicShortcode.js:13
-msgid "-- Select a Show --"
-msgstr ""
-
-#: admin/GutenbergBlock/build/index.js:206
-#: admin/GutenbergBlock/build/index.js:276
-#: admin/GutenbergBlock/build/index.js:296 admin/GutenbergBlock/src/index.js:17
+#: admin/ElementAddons/Shortcode_Widget.php:30
+#: admin/GutenbergBlock/build/index.js:216
+#: admin/GutenbergBlock/build/index.js:286
+#: admin/GutenbergBlock/build/index.js:306 admin/GutenbergBlock/src/index.js:17
 #: admin/GutenbergBlock/src/index.js:82 admin/GutenbergBlock/src/index.js:113
 #: admin/views/class-sps-metaboxes.php:27 admin/views/class-sps-settings.php:39
 #: includes/class-smart-post-show-post-types.php:74
 msgid "Smart Post Show"
 msgstr ""
 
-#: admin/GutenbergBlock/build/index.js:207 admin/GutenbergBlock/src/index.js:19
+#: admin/ElementAddons/Shortcode_Widget.php:89
+#: admin/views/configs/generator/class-sps-detailsettings.php:227
+#: admin/views/configs/generator/class-sps-display.php:315
+#: admin/views/configs/generator/class-sps-typography.php:113
+msgid "Content"
+msgstr ""
+
+#: admin/ElementAddons/Shortcode_Widget.php:97
+msgid "Smart Post Show Shortcode(s)"
+msgstr ""
+
+#: admin/GutenbergBlock/build/index.js:65
+#: admin/GutenbergBlock/src/shortcode/dynamicShortcode.js:13
+msgid "-- Select a Show --"
+msgstr ""
+
+#: admin/GutenbergBlock/build/index.js:217 admin/GutenbergBlock/src/index.js:19
 msgid "Use Smart Post Show to insert a show in your page"
 msgstr ""
 
-#: admin/GutenbergBlock/build/index.js:278 admin/GutenbergBlock/src/index.js:85
+#: admin/GutenbergBlock/build/index.js:288 admin/GutenbergBlock/src/index.js:85
 msgid "No shortcode found. "
 msgstr ""
 
-#: admin/GutenbergBlock/build/index.js:280 admin/GutenbergBlock/src/index.js:87
+#: admin/GutenbergBlock/build/index.js:290 admin/GutenbergBlock/src/index.js:87
 msgid "Create a shortcode now!"
 msgstr ""
 
-#: admin/GutenbergBlock/build/index.js:298
+#: admin/GutenbergBlock/build/index.js:308
 #: admin/GutenbergBlock/src/index.js:115
 msgid "Select a Show"
 msgstr ""
 
-#: admin/class-smart-post-show-admin.php:70
+#: admin/class-smart-post-show-admin.php:71
 #: admin/views/sp-framework/fields/group/group.php:38
 #: includes/class-smart-post-show-post-types.php:76
 msgid "Add New"
 msgstr ""
 
-#: admin/class-smart-post-show-admin.php:71
+#: admin/class-smart-post-show-admin.php:72
 #: admin/views/class-sps-settings.php:28
-#: admin/views/sp-framework/classes/options.class.php:709
+#: admin/views/sp-framework/classes/options.class.php:713
 msgid "Settings"
 msgstr ""
 
-#: admin/class-smart-post-show-admin.php:73
+#: admin/class-smart-post-show-admin.php:74
 msgid "Go Premium!"
 msgstr ""
 
-#: admin/class-smart-post-show-admin.php:88
+#: admin/class-smart-post-show-admin.php:89
 msgid "Live Demo"
 msgstr ""
 
-#: admin/class-smart-post-show-admin.php:89
+#: admin/class-smart-post-show-admin.php:90
 msgid "Documentation"
 msgstr ""
 
-#: admin/class-smart-post-show-admin.php:90
+#: admin/class-smart-post-show-admin.php:91
 msgid "Support"
 msgstr ""
 
-#: admin/class-smart-post-show-admin.php:166
+#: admin/class-smart-post-show-admin.php:167
 #: admin/views/configs/generator/class-sps-detailsettings.php:211
 #: admin/views/configs/generator/class-sps-display.php:222
 #: admin/views/configs/generator/class-sps-filterpost.php:251
@@ -92,29 +104,29 @@ msgstr ""
 msgid "Title"
 msgstr ""
 
-#: admin/class-smart-post-show-admin.php:167
+#: admin/class-smart-post-show-admin.php:168
 msgid "Shortcode"
 msgstr ""
 
-#: admin/class-smart-post-show-admin.php:168
+#: admin/class-smart-post-show-admin.php:169
 msgid "Layout"
 msgstr ""
 
-#: admin/class-smart-post-show-admin.php:169
+#: admin/class-smart-post-show-admin.php:170
 #: admin/views/configs/generator/class-sps-display.php:281
 #: admin/views/configs/generator/class-sps-filterpost.php:252
 msgid "Date"
 msgstr ""
 
-#: admin/class-smart-post-show-admin.php:187
+#: admin/class-smart-post-show-admin.php:188
 msgid "Shortcode Copied to Clipboard!"
 msgstr ""
 
-#: admin/class-smart-post-show-admin.php:203
+#: admin/class-smart-post-show-admin.php:204
 msgid "Shortcode Updated"
 msgstr ""
 
-#: admin/class-smart-post-show-admin.php:204
+#: admin/class-smart-post-show-admin.php:205
 msgid "Shortcode Published"
 msgstr ""
 
@@ -161,6 +173,100 @@ msgstr ""
 msgid "Upgrade To Smart Post Show Pro"
 msgstr ""
 
+#: admin/views/class-sps-replacelayout.php:26
+#: admin/views/class-sps-replacelayout.php:37
+msgid "Replace Layout"
+msgstr ""
+
+#: admin/views/class-sps-replacelayout.php:45
+msgid "Standard Archives"
+msgstr ""
+
+#: admin/views/class-sps-replacelayout.php:50
+msgid "Posts Page (Default Blog)"
+msgstr ""
+
+#: admin/views/class-sps-replacelayout.php:51
+#: admin/views/class-sps-replacelayout.php:92
+#: admin/views/class-sps-replacelayout.php:135
+#: admin/views/class-sps-replacelayout.php:177
+#: admin/views/configs/generator/class-sps-carousel.php:65
+#: admin/views/configs/generator/class-sps-carousel.php:87
+#: admin/views/configs/generator/class-sps-carousel.php:98
+#: admin/views/configs/generator/class-sps-carousel.php:108
+#: admin/views/configs/generator/class-sps-carousel.php:247
+#: admin/views/configs/generator/class-sps-carousel.php:257
+#: admin/views/configs/generator/class-sps-carousel.php:266
+#: admin/views/configs/generator/class-sps-carousel.php:276
+#: admin/views/configs/generator/class-sps-carousel.php:286
+#: admin/views/configs/generator/class-sps-display.php:429
+#: admin/views/configs/generator/class-sps-display.php:492
+#: admin/views/configs/settings/class-sps-accessibility.php:34
+msgid "Enabled"
+msgstr ""
+
+#: admin/views/class-sps-replacelayout.php:52
+#: admin/views/class-sps-replacelayout.php:93
+#: admin/views/class-sps-replacelayout.php:136
+#: admin/views/class-sps-replacelayout.php:178
+#: admin/views/configs/generator/class-sps-carousel.php:66
+#: admin/views/configs/generator/class-sps-carousel.php:88
+#: admin/views/configs/generator/class-sps-carousel.php:99
+#: admin/views/configs/generator/class-sps-carousel.php:109
+#: admin/views/configs/generator/class-sps-carousel.php:248
+#: admin/views/configs/generator/class-sps-carousel.php:258
+#: admin/views/configs/generator/class-sps-carousel.php:267
+#: admin/views/configs/generator/class-sps-carousel.php:277
+#: admin/views/configs/generator/class-sps-carousel.php:287
+#: admin/views/configs/generator/class-sps-display.php:430
+#: admin/views/configs/generator/class-sps-display.php:493
+#: admin/views/configs/settings/class-sps-accessibility.php:35
+msgid "Disabled"
+msgstr ""
+
+#: admin/views/class-sps-replacelayout.php:66
+#: admin/views/class-sps-replacelayout.php:108
+#: admin/views/class-sps-replacelayout.php:151
+#: admin/views/class-sps-replacelayout.php:194
+msgid "The Layout To Show Posts"
+msgstr ""
+
+#: admin/views/class-sps-replacelayout.php:68
+#: admin/views/class-sps-replacelayout.php:73
+#: admin/views/class-sps-replacelayout.php:113
+#: admin/views/class-sps-replacelayout.php:156
+#: admin/views/class-sps-replacelayout.php:199
+#: admin/views/class-sps-tools.php:68
+msgid "Choose show(s)"
+msgstr ""
+
+#: admin/views/class-sps-replacelayout.php:79
+#: admin/views/class-sps-replacelayout.php:122
+#: admin/views/class-sps-replacelayout.php:165
+#: admin/views/class-sps-replacelayout.php:208
+msgid "The Way To Retrieve Posts"
+msgstr ""
+
+#: admin/views/class-sps-replacelayout.php:91
+msgid "Search"
+msgstr ""
+
+#: admin/views/class-sps-replacelayout.php:134
+msgid "Author Page"
+msgstr ""
+
+#: admin/views/class-sps-replacelayout.php:182
+msgid "Date, Month, Year"
+msgstr ""
+
+#: admin/views/class-sps-replacelayout.php:225
+msgid "Taxonomy Archives"
+msgstr ""
+
+#: admin/views/class-sps-replacelayout.php:232
+msgid "Post Type Archives"
+msgstr ""
+
 #: admin/views/class-sps-tools.php:27 admin/views/class-sps-tools.php:37
 msgid "Tools"
 msgstr ""
@@ -179,10 +285,6 @@ msgstr ""
 
 #: admin/views/class-sps-tools.php:55
 msgid "Selected Show(s)"
-msgstr ""
-
-#: admin/views/class-sps-tools.php:68
-msgid "Choose show(s)"
 msgstr ""
 
 #: admin/views/class-sps-tools.php:90
@@ -233,36 +335,6 @@ msgstr ""
 
 #: admin/views/configs/generator/class-sps-carousel.php:63
 msgid "Enable/Disable carousel autoplay."
-msgstr ""
-
-#: admin/views/configs/generator/class-sps-carousel.php:65
-#: admin/views/configs/generator/class-sps-carousel.php:87
-#: admin/views/configs/generator/class-sps-carousel.php:98
-#: admin/views/configs/generator/class-sps-carousel.php:108
-#: admin/views/configs/generator/class-sps-carousel.php:247
-#: admin/views/configs/generator/class-sps-carousel.php:257
-#: admin/views/configs/generator/class-sps-carousel.php:266
-#: admin/views/configs/generator/class-sps-carousel.php:276
-#: admin/views/configs/generator/class-sps-carousel.php:286
-#: admin/views/configs/generator/class-sps-display.php:429
-#: admin/views/configs/generator/class-sps-display.php:492
-#: admin/views/configs/settings/class-sps-accessibility.php:34
-msgid "Enabled"
-msgstr ""
-
-#: admin/views/configs/generator/class-sps-carousel.php:66
-#: admin/views/configs/generator/class-sps-carousel.php:88
-#: admin/views/configs/generator/class-sps-carousel.php:99
-#: admin/views/configs/generator/class-sps-carousel.php:109
-#: admin/views/configs/generator/class-sps-carousel.php:248
-#: admin/views/configs/generator/class-sps-carousel.php:258
-#: admin/views/configs/generator/class-sps-carousel.php:267
-#: admin/views/configs/generator/class-sps-carousel.php:277
-#: admin/views/configs/generator/class-sps-carousel.php:287
-#: admin/views/configs/generator/class-sps-display.php:430
-#: admin/views/configs/generator/class-sps-display.php:493
-#: admin/views/configs/settings/class-sps-accessibility.php:35
-msgid "Disabled"
 msgstr ""
 
 #: admin/views/configs/generator/class-sps-carousel.php:72
@@ -691,12 +763,6 @@ msgstr ""
 #: admin/views/configs/generator/class-sps-display.php:260
 #: admin/views/configs/generator/class-sps-typography.php:88
 msgid "Meta Fields"
-msgstr ""
-
-#: admin/views/configs/generator/class-sps-detailsettings.php:227
-#: admin/views/configs/generator/class-sps-display.php:315
-#: admin/views/configs/generator/class-sps-typography.php:113
-msgid "Content"
 msgstr ""
 
 #: admin/views/configs/generator/class-sps-detailsettings.php:235
@@ -1457,7 +1523,7 @@ msgid "Font Awesome CSS"
 msgstr ""
 
 #: admin/views/sp-framework/classes/metabox.class.php:330
-#: admin/views/sp-framework/classes/options.class.php:815
+#: admin/views/sp-framework/classes/options.class.php:819
 msgid "No option provided by developer."
 msgstr ""
 
@@ -1493,51 +1559,51 @@ msgstr ""
 msgid "Settings saved."
 msgstr ""
 
-#: admin/views/sp-framework/classes/options.class.php:717
+#: admin/views/sp-framework/classes/options.class.php:721
 msgid "show all options"
 msgstr ""
 
-#: admin/views/sp-framework/classes/options.class.php:719
+#: admin/views/sp-framework/classes/options.class.php:723
 msgid "Search option(s)"
 msgstr ""
 
-#: admin/views/sp-framework/classes/options.class.php:722
+#: admin/views/sp-framework/classes/options.class.php:726
 msgid "Save Settings"
 msgstr ""
 
-#: admin/views/sp-framework/classes/options.class.php:722
-#: admin/views/sp-framework/classes/options.class.php:839
+#: admin/views/sp-framework/classes/options.class.php:726
+#: admin/views/sp-framework/classes/options.class.php:843
 msgid "Saving..."
 msgstr ""
 
-#: admin/views/sp-framework/classes/options.class.php:723
+#: admin/views/sp-framework/classes/options.class.php:727
 msgid "Reset Tab"
 msgstr ""
 
-#: admin/views/sp-framework/classes/options.class.php:723
+#: admin/views/sp-framework/classes/options.class.php:727
 msgid "Are you sure you want to reset all settings to default values?"
 msgstr ""
 
-#: admin/views/sp-framework/classes/options.class.php:724
-#: admin/views/sp-framework/classes/options.class.php:841
+#: admin/views/sp-framework/classes/options.class.php:728
+#: admin/views/sp-framework/classes/options.class.php:845
 #: admin/views/sp-framework/fields/backup/backup.php:57
 msgid "Reset All"
 msgstr ""
 
-#: admin/views/sp-framework/classes/options.class.php:724
-#: admin/views/sp-framework/classes/options.class.php:841
+#: admin/views/sp-framework/classes/options.class.php:728
+#: admin/views/sp-framework/classes/options.class.php:845
 msgid "Are you sure to reset all options?"
 msgstr ""
 
-#: admin/views/sp-framework/classes/options.class.php:839
+#: admin/views/sp-framework/classes/options.class.php:843
 msgid "Save"
 msgstr ""
 
-#: admin/views/sp-framework/classes/options.class.php:840
+#: admin/views/sp-framework/classes/options.class.php:844
 msgid "Reset Section"
 msgstr ""
 
-#: admin/views/sp-framework/classes/options.class.php:840
+#: admin/views/sp-framework/classes/options.class.php:844
 msgid "Are you sure to reset this section options?"
 msgstr ""
 

@@ -225,6 +225,7 @@
 .spf-buttons .button.spf-save-ajax:hover {
     background-color: #02bb71;
 }
+.sp_post_carousel_page_pcp_replace_layout .spf-header-right .spf-buttons .button.spf-save,
 .sp_post_carousel_page_pcp_settings .spf-header-right .spf-buttons .button.spf-save {
     background-color: #c5c5c6;
     border-color: transparent;
@@ -247,6 +248,7 @@
 .sp_post_carousel_page_pcp_settings .spf-header-right .spf-buttons .button.spf-save:hover {
     background-color: #00b647 !important;
 }
+.sp_post_carousel_page_pcp_replace_layout .spf-header-right .spf-buttons .button.spf-reset-section,
 .sp_post_carousel_page_pcp_settings .spf-header-right .spf-buttons .button.spf-reset-section {
     background-color: #cd3c3c!important;
     border-color: transparent!important;
@@ -471,7 +473,7 @@
     display: none;
     padding: 20px 30px;
     /* background-color: #f5f5f5; */
-    background-color: #e1624b;
+    background-color: #D64224;
     border-top: 1px solid #eee;
     border-bottom: 1px solid #eee;
 }
@@ -869,8 +871,8 @@ Smart Post Show Custom CSS.
 }
 
 .spf-theme-light .spf-nav ul li a {
-    background-color: #e1624b;
-    border-top: 1px solid #e1624b;
+    background-color: #D64224;
+    border-top: 1px solid #D64224;
     border-right: 1px solid #E2E2E1;
     border-bottom: 1px solid #ddd;
     color: #fff;
@@ -894,11 +896,11 @@ Smart Post Show Custom CSS.
 }
 .sp-pc-settings.spf-theme-light .spf-nav ul li .spf-section-active {
     background-color: #fff;
-    color: #e1624b;
+    color: #D64224;
     border-right: 1px solid #fff;
     border-bottom: 1px solid #cecece;
     border-top: 1px solid #fff;
-    box-shadow: 3px 0 0 0 #e1624b inset;
+    box-shadow: 3px 0 0 0 #D64224 inset;
 
 }
 .spf-theme-light .spf-nav ul li .spf-section-active {
@@ -908,8 +910,8 @@ Smart Post Show Custom CSS.
 
 #sp_pcp_view_options .spf-theme-light .spf-nav ul li .spf-section-active {
     border-bottom: 1px solid #fff;
-    border-top: 1px solid #e1624b;
-    box-shadow: 0 3px 0 0 #e1624b inset;
+    border-top: 1px solid #D64224;
+    box-shadow: 0 3px 0 0 #D64224 inset;
 }
 
 .sp-pcp-options.spf-theme-light .spf-nav ul li a {
@@ -925,7 +927,7 @@ Smart Post Show Custom CSS.
 
 #sp_pcp_view_options .spf-theme-light .spf-nav ul li .spf-section-active i,
 .sp-pcp-options.spf-theme-light .spf-nav ul li .spf-section-active i {
-    color: #e1624b;
+    color: #D64224;
 }
 
 .sp-pcp-options.spf-theme-light .spf-nav ul li .spf-section-active {
@@ -933,7 +935,7 @@ Smart Post Show Custom CSS.
     border-right: 1px solid #fff;
     border-bottom: 1px solid #fff;
     border-top: 1px solid #fff;
-    box-shadow: 4px 0 0 0 #e1624b inset;
+    box-shadow: 4px 0 0 0 #D64224 inset;
 }
 
 .spf-theme-light .spf-nav ul li .spf-section-active:after {
@@ -1936,7 +1938,7 @@ Smart Post Show Custom CSS.
     line-height: 15px;
     opacity: 0;
     color: #fff;
-    background-color: #e1624b;
+    background-color: #D64224;
     transition: opacity .2s;
 }
 
@@ -1946,7 +1948,7 @@ Smart Post Show Custom CSS.
 }
 
 .spf-field-image_select .spf--active img {
-    outline-color: #e1624b;
+    outline-color: #D64224;
 }
 
 .spf-field-image_select img {
@@ -1998,7 +2000,7 @@ Smart Post Show Custom CSS.
 }
 
 .spf-field-layout_preset .spf--image.spf--active img {
-    outline-color: #e1624b;
+    outline-color: #D64224;
 }
 
 /**
@@ -5018,10 +5020,10 @@ Smart Post Show Custom CSS.
 }
 
 #spf-section-sp_pcp_layouts_1 .pcp-admin-header {
-    background-color: #157592;
-    background-image: -moz-linear-gradient(180deg, rgb(233, 100, 67) 0%, rgb(178, 86, 118) 100%);
-    background-image: -webkit-linear-gradient(180deg, rgb(233, 100, 67) 0%, rgb(178, 86, 118) 100%);
-    background-image: -ms-linear-gradient(180deg, rgb(233, 100, 67) 0%, rgb(178, 86, 118) 100%);
+    background-color: #D64224;
+    background-image: -webkit-linear-gradient(180deg, rgb(214 66 36) 0%, rgb(178, 86, 118) 100%);
+    background-image: -webkit-linear-gradient(180deg, rgb(214 66 36) 0%, rgb(178, 86, 118) 100%);
+    background-image: -ms-linear-gradient(180deg, rgb(214 66 36) 0%, rgb(178, 86, 118) 100%);
     padding: 18px 26px;
     overflow: hidden;
 }
@@ -5155,7 +5157,7 @@ Smart Post Show Custom CSS.
 }
 /* Social shape */
 .spf-field.spf-field-layout_preset.social_icon_shape .spf--image.spf--active img {
-    border-color: #e1624b;
+    border-color: #D64224;
 }
 .spf-field.spf-field-layout_preset.social_icon_shape .spf--image{
     text-align: center;
@@ -5244,6 +5246,7 @@ Smart Post Show Custom CSS.
     position: relative;
 }
 /* Setting page header  */
+.sp_post_carousel_page_pcp_replace_layout .spf-header-inner h1 svg,
 .sp_post_carousel_page_pcp_settings .spf-header-inner h1 svg{
     float: left;
     margin-right: 8px;
@@ -5482,4 +5485,54 @@ border-right: 1px solid rgb(190, 190, 190);
 }
 .pcp_custom_meta_date_format input {
     width: 200px;
+}
+
+/* Replace layout */
+.sp_post_carousel_page_pcp_replace_layout .spf-field-fieldset.spsp_no_border .spf-fieldset-content {
+    border: 1px solid #ccd0d4;
+    background-color: #fff;
+    box-shadow: 0 1px 1px rgb(0 0 0 / 4%);
+    padding: 20px 20px 2px 15px;
+    width: 500px;
+    border-radius: 5px;
+    margin-left: 25%;
+}
+.sp_post_carousel_page_pcp_replace_layout .spf-field-fieldset.spsp_no_border .spf-field .spf-title {
+    position: relative;
+    width: auto;
+    float: none;
+    margin-bottom: 10px;
+}
+.sp_post_carousel_page_pcp_replace_layout .spf-field-fieldset.spsp_no_border .spf-field .spf-fieldset {
+    margin-left: 0;
+}
+.sp_post_carousel_page_pcp_replace_layout .spf.spf-options.spf-theme-light.sp-pc-settings.pcp_replace_layout {
+    opacity: .7;
+    pointer-events: none;
+}
+.sp_post_carousel_page_pcp_replace_layout .pcp_replace_layout_notice p {
+    background-color: #fff;
+    color: #444444;
+    font-size: 15px;
+    padding: 15px 15px;
+    border: 1px solid #cecece;
+}
+
+.sp_post_carousel_page_pcp_replace_layout .sp-pc-settings.spf-theme-light .spf-nav ul li:nth-child(1) a,
+.sp_post_carousel_page_pcp_replace_layout .sp-pc-settings.spf-theme-light .spf-nav ul li:nth-child(2) a,
+.sp_post_carousel_page_pcp_replace_layout .sp-pc-settings.spf-theme-light .spf-nav ul li:nth-child(3) a {
+    padding: 15px 30px;
+    background-size: 14px;
+    background-position: 10px center;
+    background-repeat: no-repeat;
+}
+
+.sp_post_carousel_page_pcp_replace_layout .sp-pc-settings.spf-theme-light .spf-nav ul li:nth-child(1) a {
+    background-image: url(../img/standard-h.svg);
+}
+.sp_post_carousel_page_pcp_replace_layout .sp-pc-settings.spf-theme-light .spf-nav ul li:nth-child(2) a {
+    background-image: url(../img/taxonomy-h.svg);
+}
+.sp_post_carousel_page_pcp_replace_layout .sp-pc-settings.spf-theme-light .spf-nav ul li:nth-child(3) a {
+    background-image: url(../img/post.svg);
 }

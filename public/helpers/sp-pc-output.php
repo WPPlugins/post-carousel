@@ -110,7 +110,7 @@ class SP_PC_Output {
 		$pcp_content_position = isset( $view_options['post_content_orientation'] ) ? $view_options['post_content_orientation'] : '';
 		$margin_between_post  = isset( $view_options['margin_between_post']['all'] ) ? $view_options['margin_between_post']['all'] : '';
 		$show_preloader       = isset( $view_options['show_preloader'] ) ? $view_options['show_preloader'] : 0;
-		$query_args           = SP_PC_QueryInside::get_filtered_content( $view_options, $layout );
+		$query_args           = SP_PC_QueryInside::get_filtered_content( $view_options, $pcp_gl_id, $layout );
 		$pcp_query            = new WP_Query( $query_args );
 		$total_post_count     = $pcp_query->post_count;
 		// Pagination.

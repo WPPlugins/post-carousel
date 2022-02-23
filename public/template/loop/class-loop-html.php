@@ -61,7 +61,7 @@ class SP_PC_HTML {
 							<?php echo wp_kses_post( $terms ); ?>
 						</div>
 							<?php
-						};
+						}
 					}
 				}
 			}
@@ -297,10 +297,10 @@ class SP_PC_HTML {
 	 *
 	 * @param object $loop Query array.
 	 * @param array  $view_options shortcode options.
-	 * @param array  $paged The pagination type.
+	 * @param array  $pcp_gl_id shortcode id.
 	 * @param array  $on_screen screen type.
 	 */
-	public static function pcp_pagination_bar( $loop, $view_options, $paged = null, $on_screen = null ) {
+	public static function pcp_pagination_bar( $loop, $view_options, $pcp_gl_id, $on_screen = null ) {
 		// $posts_found;
 		$posts_found   = $loop->found_posts;
 		$post_offset   = isset( $view_options['pcp_post_offset'] ) ? $view_options['pcp_post_offset'] : 0;
@@ -317,27 +317,21 @@ class SP_PC_HTML {
 		}
 		$big = 999999999; // need an unlikely integer.
 		if ( $pages > 1 ) {
-			if ( get_query_var( 'paged' ) ) {
-				$page_current = max( 1, get_query_var( 'paged' ) );
-			} elseif ( get_query_var( 'page' ) ) {
-				$page_current = max( 1, get_query_var( 'page' ) );
-			} else {
-				$page_current = 1;
-			}
-				$page_links = paginate_links(
-					array(
-						'base'      => str_replace( $big, '%#%', esc_url( get_pagenum_link( $big ) ) ),
-						'format'    => '?paged=%#%',
-						'current'   => $page_current,
-						'total'     => $pages,
-						'show_all'  => true,
-						'prev_next' => true,
-						'type'      => 'array',
-						'prev_text' => '<i class="fa fa-angle-left"></i>',
-						'next_text' => '<i class="fa fa-angle-right"></i>',
-					)
-				);
-				echo wp_kses_post( implode( $page_links ) );
+			$paged_var    = 'paged' . $pcp_gl_id;
+			$page_current = ( ! empty( $_GET[ "$paged_var" ] ) ) ? sanitize_text_field( wp_unslash( $_GET[ "$paged_var" ] ) ) : 1;
+			$page_links   = paginate_links(
+				array(
+					'format'    => '?' . $paged_var . '=%#%',
+					'current'   => $page_current,
+					'total'     => $pages,
+					'show_all'  => true,
+					'prev_next' => true,
+					'type'      => 'array',
+					'prev_text' => '<i class="fa fa-angle-left"></i>',
+					'next_text' => '<i class="fa fa-angle-right"></i>',
+				)
+			);
+			echo wp_kses_post( implode( $page_links ) );
 		}
 	}
 }

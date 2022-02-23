@@ -670,13 +670,17 @@ if ( ! class_exists( 'SP_PC_Options' ) ) {
 			$has_nav       = ( count( $this->pre_tabs ) > 1 ) ? true : false;
 			$show_all      = ( ! $has_nav ) ? ' spf-show-all' : '';
 			$show_buttons  = isset( $this->args['show_buttons'] ) ? $this->args['show_buttons'] : true;
+			$menu_slug     = isset( $this->args['menu_slug'] ) ? $this->args['menu_slug'] : '';
 			$ajax_class    = ( $this->args['ajax_save'] ) ? ' spf-save-ajax' : '';
 			$sticky_class  = ( $this->args['sticky_header'] ) ? ' spf-sticky-header' : '';
 			$wrapper_class = ( $this->args['framework_class'] ) ? ' ' . $this->args['framework_class'] : '';
 			$theme         = ( $this->args['theme'] ) ? ' spf-theme-' . $this->args['theme'] : '';
 			$class         = ( $this->args['class'] ) ? ' ' . $this->args['class'] : '';
 
-			// echo '<div class="wrap"><h1>' . esc_html( $this->args['menu_title'] ) . '</h1></div>';.
+			if ( 'pcp_replace_layout' === $menu_slug ) {
+				echo '<div class="wrap pcp_replace_layout_notice"><p class="spf-text-desc">To unlock the Replace Layout on The Default Blog, WooCommerce Shop, Category, Tag, Taxonomy, Search, Author, Date... Pages, and Post Types, <a target="__blank" href="https://smartpostshow.com/"><b>Upgrade To Pro</b></a></p></div>';
+			}
+
 			echo '<div class="spf spf-options' . esc_attr( $theme ) . esc_attr( $class ) . esc_attr( $wrapper_class ) . '" data-slug="' . esc_attr( $this->args['menu_slug'] ) . '" data-unique="' . esc_attr( $this->unique ) . '">';
 
 			$notice_class = ( ! empty( $this->notice ) ) ? ' spf-form-show' : '';

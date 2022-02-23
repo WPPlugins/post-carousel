@@ -25,10 +25,11 @@ class SP_PC_QueryInside {
 	 * Filtered content.
 	 *
 	 * @param  mixed $view_options Shortcode options.
+	 * @param  mixed $pcp_gl_id shortcode id.
 	 * @param  mixed $layout Upper layout based options.
 	 * @return array
 	 */
-	public static function get_filtered_content( $view_options, $layout ) {
+	public static function get_filtered_content( $view_options, $pcp_gl_id, $layout ) {
 
 		$pcp_post_type   = isset( $view_options['pcp_select_post_type'] ) && ! empty( $view_options['pcp_select_post_type'] ) ? $view_options['pcp_select_post_type'] : 'any';
 		$post_limit      = isset( $view_options['pcp_post_limit'] ) ? $view_options['pcp_post_limit'] : '';
@@ -37,15 +38,10 @@ class SP_PC_QueryInside {
 		$pcp_sticky_post = isset( $view_options['pcp_sticky_post'] ) ? $view_options['pcp_sticky_post'] : 0;
 		$post_per_page   = ( $post_per_page > $post_limit ) ? $post_limit : $post_per_page;
 
-		if ( get_query_var( 'paged' ) ) {
-			$paged = get_query_var( 'paged' );
-		} elseif ( get_query_var( 'page' ) ) {
-			$paged = get_query_var( 'page' );
-		} else {
-			$paged = 1;
-		}
+		$paged_var = 'paged' . $pcp_gl_id;
+		$paged     = ( ! empty( $_GET[ "$paged_var" ] ) ) ? sanitize_text_field( wp_unslash( $_GET[ "$paged_var" ] ) ) : 1;
 
-			$post_per_page = SP_PC_Functions::pcp_post_per_page( $post_limit, $post_per_page, $paged );
+		$post_per_page = SP_PC_Functions::pcp_post_per_page( $post_limit, $post_per_page, $paged );
 		if ( $post_per_page < 1 ) {
 			$post_per_page = isset( $view_options['post_per_page'] ) ? $view_options['post_per_page'] : '';
 		}
