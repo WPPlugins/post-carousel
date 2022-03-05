@@ -33,13 +33,36 @@ class SPS_FilterPost {
 						'title'         => __( 'Post Type(s)', 'post-carousel' ),
 						'subtitle'      => __( 'Select post type(s).', 'post-carousel' ),
 						'desc'          => __( 'To filter custom post type (product, portfolio, event...), <a href="https://smartpostshow.com/" target="_blank"><strong>Upgrade To Pro!</strong></a>', 'post-carousel' ),
-						'options'       => 'post_type',
+						'options'       => array(
+							'post'               => __( 'Posts', 'post-carousel' ),
+							'page'               => __( 'Pages', 'post-carousel' ),
+							'product'            => __( 'Products', 'post-carousel' ),
+							'multiple_post_type' => __( 'Multiple Post Types (Pro)', 'post-carousel' ),
+
+						),
 						'multiple_type' => true,
-						'class'         => 'sp_pcp_post_type',
+						// 'class'         => 'sp_pcp_post_type',
 						'default'       => 'post',
 						'attributes'    => array(
 							'style' => 'min-width: 150px;',
 						),
+					),
+					array(
+						'id'         => 'pcp_select_filter_product_type',
+						'type'       => 'select',
+						'title'      => __( 'Filter Products', 'post-carousel' ),
+						'subtitle'   => __( 'Select a product type for filtering.', 'post-carousel' ),
+						'options'    => array(
+							'recent'       => __( 'Recent', 'post-carousel' ),
+							'featured'     => __( 'Featured (Pro)', 'post-carousel' ),
+							'on_sale'      => __( 'On Sale (Pro)', 'post-carousel' ),
+							'best_selling' => __( 'Best Selling (Pro)', 'post-carousel' ),
+							'top_rated'    => __( 'Top Rated (Pro)', 'post-carousel' ),
+							'out_of_stock' => __( 'Out of Stock (Pro)', 'post-carousel' ),
+							'none'         => __( 'None of Above (Pro)', 'post-carousel' ),
+						),
+						'default'    => 'Recent',
+						'dependency' => array( 'pcp_select_post_type', '==', 'product' ),
 					),
 					array(
 						'type'    => 'subheading',

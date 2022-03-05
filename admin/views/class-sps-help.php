@@ -137,6 +137,7 @@ class SPS_Help {
 						</div>
 						<div class="col-lg-6">
 							<ul class="upgrade-list">
+								<li><img src="<?php echo esc_url( SP_PC_URL . 'admin/assets/img/images/checkmark.svg' ); ?>" alt=""><span>Replace Layout on The Default Blog, WooCommerce Shop, Category, Tag, Taxonomy, Search, Author, Date... Pages, and Post Types. <span class="spcp-new-ft">New</span></span></li>
 								<li><img src="<?php echo esc_url( SP_PC_URL . 'admin/assets/img/images/checkmark.svg' ); ?>" alt="">30+ Animation types for the overlay content on hover.</li>
 								<li><img src="<?php echo esc_url( SP_PC_URL . 'admin/assets/img/images/checkmark.svg' ); ?>" alt="">Overlay content visibility: always & on hover and overlay color type (solid & gradient).</li>
 								<li><img src="<?php echo esc_url( SP_PC_URL . 'admin/assets/img/images/checkmark.svg' ); ?>" alt="">Thumbnail show/hide, available sizes, custom size with soft & hard cropping, margin, image source, border, border-radius, zoom effect, image mode (grayscale).</li>

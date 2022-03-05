@@ -88,7 +88,7 @@ class Shortcode_Widget extends \Elementor\Widget_Base {
 			array(
 				'label' => __( 'Content', 'post-carousel' ),
 				'tab'   => \Elementor\Controls_Manager::TAB_CONTENT,
-			),
+			)
 		);
 
 		$this->add_control(

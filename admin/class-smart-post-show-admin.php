@@ -68,10 +68,9 @@ class Smart_Post_Show_Admin {
 	public function add_plugin_action_links( $links, $file ) {
 		if ( SMART_POST_SHOW_BASENAME === $file ) {
 			$new_links       = array(
-				sprintf( '<a href="%s">%s</a>', admin_url( 'post-new.php?post_type=sp_post_carousel' ), __( 'Add New', 'post-carousel' ) ),
-				sprintf( '<a href="%s">%s</a>', admin_url( 'edit.php?post_type=sp_post_carousel&page=pcp_settings' ), __( 'Settings', 'post-carousel' ) ),
+				sprintf( '<a href="%s">%s</a>', admin_url( 'edit.php?post_type=sp_post_carousel' ), __( 'Manage Shows', 'post-carousel' ) ),
 			);
-			$links['go_pro'] = sprintf( '<a href="%s" style="%s">%s</a>', 'https://smartpostshow.com/', 'color:#1dab87;font-weight:bold', __( 'Go Premium!', 'post-carousel' ) );
+			$links['go_pro'] = sprintf( '<a href="%s" target="_blank" style="%s">%s</a>', 'https://smartpostshow.com/', 'color:#1dab87;font-weight:bold', __( 'Go Pro!', 'post-carousel' ) );
 			return array_merge( $new_links, $links );
 		}
 		return $links;
