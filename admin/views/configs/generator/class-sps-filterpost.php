@@ -41,7 +41,7 @@ class SPS_FilterPost {
 
 						),
 						'multiple_type' => true,
-						// 'class'         => 'sp_pcp_post_type',
+						'class'         => 'sp_pcp_post_type',
 						'default'       => 'post',
 						'attributes'    => array(
 							'style' => 'min-width: 150px;',
