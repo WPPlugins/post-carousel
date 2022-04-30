@@ -3,8 +3,8 @@ Contributors: shapedplugin, rubel_miah, shamimmiashuhagh, khalilu
 Donate link: https://shapedplugin.com/
 Tags: smart post show, post grid, post carousel, list category post, posts list, query posts, recent posts carousel, popular posts, latest posts, category posts widget, recent posts widget, WordPress post carousel, slider, carousel, grid, post slider, content views, wp post show, wp show posts, display posts, post content carousel, smart post slider, smart slider, featured post slider, custom post carousel, custom post slider, related posts carousel, latest posts slider, category posts slider, display posts from taxonomy, pages carousel, specific post slider, specific post carousel, responsive post slider, best responsive post carousel, show post grid, specific post, post gallery, best post slider, posts rotator, news carousel, best post grid plugin, best best posts carousel plugin
 Requires at least: 4.5
-Tested up to: 5.9.1
-Stable tag: 2.4.10
+Tested up to: 5.9.3
+Stable tag: 2.4.11
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -186,8 +186,13 @@ Thank you!
 
 == Changelog ==
 
+= 2.4.11 - Apr 18, 2022 =
+* New: Add SVG preloading icon as a pre-loader image.
+* Removed: Removed the TinyMCE button.
+* Optimized:  Removed unused images in the plugin and optimized existing images, and SVGs.
+
 = 2.4.10 - Mar 05, 2022 =
-* Fix: Filter pages by title doesn't work
+* Fix: Filter pages by title doesn't work.
 
 = 2.4.9 - Feb 23, 2022 =
 * New: Recent WooCommerce products option added.

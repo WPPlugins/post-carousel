@@ -11,10 +11,6 @@
 
 /**
  * The public-facing functionality of the plugin.
- *
- * @package    Smart_Post_Show
- * @subpackage Smart_Post_Show/public
- * @author     ShapedPlugin <support@shapedplugin.com>
  */
 class Smart_Post_Show_Public {
 

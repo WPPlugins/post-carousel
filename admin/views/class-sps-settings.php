@@ -37,7 +37,6 @@ class SPS_Settings {
 				'show_reset_all'   => false,
 				'class'            => 'sp-pc-settings',
 				'framework_title'  => __( 'Smart Post Show', 'post-carousel' ),
-				// 'menu_capability'  => $capability,
 			)
 		);
 

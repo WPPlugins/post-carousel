@@ -1,7 +1,4 @@
 <?php
-if ( ! defined( 'ABSPATH' ) ) {
-	exit; // Exit if accessed directly.
-}
 /**
  * Fired during plugin activation
  *
@@ -12,6 +9,9 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @subpackage Smart_Post_Show/includes
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
 /**
  * Custom post class to register the carousel.
  */
@@ -65,6 +65,8 @@ class Smart_Post_Show_Post_Type {
 			return;
 		}
 		$capability = sp_pc_dashboard_capability();
+		$show_ui    = current_user_can( $capability ) ? true : false;
+
 		// Set the Smart post show post type labels.
 		$labels = apply_filters(
 			'sp_post_carousel_post_type_labels',
@@ -94,8 +96,8 @@ class Smart_Post_Show_Post_Type {
 				'label'           => __( 'Manage Shows', 'post-carousel' ),
 				'description'     => __( 'Manage Shows', 'post-carousel' ),
 				'public'          => false,
-				'show_ui'         => true,
-				'show_in_menu'    => true,
+				'show_ui'         => $show_ui,
+				'show_in_menu'    => $show_ui,
 				'menu_icon'       => $menu_icon,
 				'hierarchical'    => false,
 				'query_var'       => false,
@@ -113,7 +115,6 @@ class Smart_Post_Show_Post_Type {
 					'read_post'           => $capability,
 				),
 				'capability_type' => 'post',
-				// 'rewrite'         => true,
 				'labels'          => $labels,
 			)
 		);

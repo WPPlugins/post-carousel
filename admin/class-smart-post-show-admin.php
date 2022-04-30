@@ -14,10 +14,6 @@
  *
  * Defines the plugin name, version, and two examples hooks for how to
  * enqueue the admin-specific stylesheet and JavaScript.
- *
- * @package    Smart_Post_Show
- * @subpackage Smart_Post_Show/admin
- * @author     ShapedPlugin <support@shapedplugin.com>
  */
 class Smart_Post_Show_Admin {
 

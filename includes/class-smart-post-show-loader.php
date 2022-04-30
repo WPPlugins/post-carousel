@@ -15,10 +15,6 @@
  * Maintain a list of all hooks that are registered throughout
  * the plugin, and register them with the WordPress API. Call the
  * run function to execute the list of actions and filters.
- *
- * @package    Smart_Post_Show
- * @subpackage Smart_Post_Show/includes
- * @author     ShapedPlugin <support@shapedplugin.com>
  */
 class Smart_Post_Show_Loader {
 

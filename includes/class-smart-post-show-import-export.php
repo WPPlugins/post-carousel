@@ -1,7 +1,4 @@
 <?php
-if ( ! defined( 'ABSPATH' ) ) {
-	exit; // Exit if accessed directly.
-}
 /**
  * Custom import export.
  *
@@ -12,6 +9,9 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @subpackage Smart_Post_Show/includes.
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
 /**
  * Custom import export.
  */
@@ -21,7 +21,7 @@ class Smart_Post_Show_Import_Export {
 	 * Export
 	 *
 	 * @param  mixed $shortcode_ids Export smart-post-show shortcode ids.
-	 * @return array
+	 * @return object
 	 */
 	public function export( $shortcode_ids ) {
 		$export = array();
@@ -104,7 +104,7 @@ class Smart_Post_Show_Import_Export {
 	 * @param  mixed $shortcodes Import shortcode array.
 	 *
 	 * @throws \Exception .
-	 * @return string
+	 * @return object
 	 */
 	public function import( $shortcodes ) {
 		$errors = array();

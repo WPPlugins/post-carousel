@@ -17,11 +17,6 @@
  *
  * Loads and defines the internationalization files for this plugin
  * so that it is ready for translation.
- *
- * @since      2.2.0
- * @package    Smart_Post_Show
- * @subpackage Smart_Post_Show/includes
- * @author     ShapedPlugin <support@shapedplugin.com>
  */
 class Smart_Post_Show_i18n {
 

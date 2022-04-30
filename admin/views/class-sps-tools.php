@@ -7,7 +7,8 @@
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
-	die; } // Cannot access pages directly.
+	die;
+} // Cannot access pages directly.
 
 /**
  * Settings.
