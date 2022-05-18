@@ -41,7 +41,7 @@ class SP_PC_Functions {
 		$exclude_tag_string = '';
 		foreach ( $meta_tag as $key => $value ) {
 			$exclude_tag_string .= '<' . $value . '>,';
-		};
+		}
 		return $exclude_tag_string;
 	}
 
@@ -104,6 +104,7 @@ class SP_PC_Functions {
 		if ( ! empty( $thumb_id ) ) {
 			$image_sizes  = isset( $post_thumb_setting['pcp_thumb_sizes'] ) ? $post_thumb_setting['pcp_thumb_sizes'] : '';
 			$image_src    = wp_get_attachment_image_src( $thumb_id, $image_sizes );
+			$image_src    = is_array( $image_src ) ? $image_src : array( '', '', '' );
 			$image        = $image_src[0];
 			$image_width  = $image_src[1];
 			$image_height = $image_src[2];

@@ -1,4 +1,12 @@
-<?php if ( ! defined( 'ABSPATH' ) ) {
+<?php 
+/**
+ * The framework custom import fields file.
+ *
+ * @package Smart_Post_Show
+ * @subpackage Smart_Post_Show/admin
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
 	die; } // Cannot access directly.
 /**
  *

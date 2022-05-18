@@ -79,6 +79,7 @@ class SP_PC_HTML {
 				'em'     => array(),
 				'strong' => array(),
 				'sup'    => array(),
+				'sub'    => array(),
 				'i'      => array(),
 				'small'  => array(),
 				'del'    => array(),

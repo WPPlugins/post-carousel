@@ -1,4 +1,12 @@
-<?php if ( ! defined( 'ABSPATH' ) ) {
+<?php
+/**
+ * The admin validate functions file.
+ *
+ * @package Smart_Post_Show
+ * @subpackage Smart_Post_Show/admin/views
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
 	die; } // Cannot access directly.
 
 if ( ! function_exists( 'spf_validate_email' ) ) {

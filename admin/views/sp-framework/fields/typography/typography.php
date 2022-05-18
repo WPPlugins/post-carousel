@@ -1,19 +1,43 @@
-<?php if ( ! defined( 'ABSPATH' ) ) {
-	die; } // Cannot access directly.
+<?php
 /**
+ * The framework typography fields file.
  *
- * Field: typography
- *
- * @since 1.0.0
- * @version 1.0.0
+ * @package Smart_Post_Show
+ * @subpackage Smart_Post_Show/admin
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	die;
+} // Cannot access directly.
+
 if ( ! class_exists( 'SP_PC_Field_typography' ) ) {
+	/**
+	 * SP_PC_Field_typography
+	 */
 	class SP_PC_Field_typography extends SP_PC_Fields {
 
+		/**
+		 * Chosen
+		 *
+		 * @var bool
+		 */
 		public $chosen = false;
 
+		/**
+		 * Value
+		 *
+		 * @var array
+		 */
 		public $value = array();
-
+		/**
+		 * Field constructor.
+		 *
+		 * @param array  $field The field type.
+		 * @param string $value The values of the field.
+		 * @param string $unique The unique ID for the field.
+		 * @param string $where To where show the output CSS.
+		 * @param string $parent The parent args.
+		 */
 		public function __construct( $field, $value = '', $unique = '', $where = '', $parent = '' ) {
 			parent::__construct( $field, $value, $unique, $where, $parent );
 		}
@@ -397,10 +421,10 @@ if ( ! class_exists( 'SP_PC_Field_typography' ) ) {
 		/**
 		 * Create select field.
 		 *
-		 * @param [type]  $options
-		 * @param [type]  $name
-		 * @param string  $placeholder
-		 * @param boolean $is_multiple
+		 * @param [type]  $options options.
+		 * @param [type]  $name name.
+		 * @param string  $placeholder placeholder.
+		 * @param boolean $is_multiple multiple check.
 		 * @return mixed
 		 */
 		public function create_select( $options, $name, $placeholder = '', $is_multiple = false ) {
@@ -584,70 +608,6 @@ if ( ! class_exists( 'SP_PC_Field_typography' ) ) {
 			}
 
 			return false;
-
-		}
-
-		/**
-		 * Output method.
-		 *
-		 * @return mixed
-		 */
-		public function output() {
-
-			$output    = '';
-			$bg_image  = array();
-			$important = ( ! empty( $this->field['output_important'] ) ) ? '!important' : '';
-			$element   = ( is_array( $this->field['output'] ) ) ? join( ',', $this->field['output'] ) : $this->field['output'];
-
-			$font_family   = ( ! empty( $this->value['font-family'] ) ) ? $this->value['font-family'] : '';
-			$backup_family = ( ! empty( $this->value['backup-font-family'] ) ) ? ', ' . $this->value['backup-font-family'] : '';
-
-			if ( $font_family ) {
-				$output .= 'font-family:"' . $font_family . '"' . $backup_family . $important . ';';
-			}
-
-			// Common font properties.
-			$properties = array(
-				'color',
-				'hover_color',
-				'font-weight',
-				'font-style',
-				'font-variant',
-				'text-align',
-				'text-transform',
-				'text-decoration',
-			);
-
-			foreach ( $properties as $property ) {
-				if ( isset( $this->value[ $property ] ) && '' !== $this->value[ $property ] ) {
-					$output .= $property . ':' . $this->value[ $property ] . $important . ';';
-				}
-			}
-
-			$properties = array(
-				'font-size',
-				'line-height',
-				'letter-spacing',
-				'word-spacing',
-			);
-
-			$unit = ( ! empty( $this->value['unit'] ) ) ? $this->value['unit'] : '';
-
-			foreach ( $properties as $property ) {
-				if ( isset( $this->value[ $property ] ) && '' !== $this->value[ $property ] ) {
-					$output .= $property . ':' . $this->value[ $property ] . $unit . $important . ';';
-				}
-			}
-
-			$custom_style = ( ! empty( $this->value['custom-style'] ) ) ? $this->value['custom-style'] : '';
-
-			if ( $output ) {
-				$output = $element . '{' . $output . $custom_style . '}';
-			}
-
-			$this->parent->output_css .= $output;
-
-			return $output;
 
 		}
 

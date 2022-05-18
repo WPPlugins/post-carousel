@@ -109,7 +109,7 @@ if ( ! class_exists( 'SP_PC_Fields' ) ) {
 		 * @param array   $query_args post term.
 		 * @param array   $field_unique unique id.
 		 *
-		 * @return statement
+		 * @return array
 		 */
 		public static function field_data( $type = '', $term = false, $query_args = array(), $field_unique = null ) {
 

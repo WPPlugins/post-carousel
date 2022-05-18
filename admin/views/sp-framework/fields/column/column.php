@@ -1,4 +1,12 @@
-<?php if ( ! defined( 'ABSPATH' ) ) {
+<?php 
+/**
+ * The framework column fields file.
+ *
+ * @package Smart_Post_Show
+ * @subpackage Smart_Post_Show/admin
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
 	die; } // Cannot access directly.
 /**
  *
@@ -54,7 +62,7 @@ if ( ! class_exists( 'SP_PC_Field_column' ) ) {
 					'tablet'                       => true,
 					'mobile_landscape'             => true,
 					'mobile'                       => true,
-					'min'                          => '0',
+					'min'                          => '1',
 					'unit'                         => false,
 					'all'                          => false,
 					'units'                        => array( 'px', '%', 'em' ),
@@ -88,7 +96,7 @@ if ( ! class_exists( 'SP_PC_Field_column' ) ) {
 
 				echo '<div class="spf--input">';
 				echo ( ! empty( $args['all_icon'] ) ) ? '<span class="spf--label spf--icon">' . wp_kses_post( $args['all_icon'] ) . '</span>' : '';
-				echo '<input type="number" name="' . esc_attr( $this->field_name( '[all]' ) ) . '" value="' . esc_attr( $value['all'] ) . '"' . wp_kses_post( $placeholder ) . wp_kses_post( $min ) . ' class="spf-number" />';
+				echo '<input type="number" name="' . esc_attr( $this->field_name( '[all]' ) ) . '" value="' . esc_attr( $value['all'] ) . '"' . wp_kses_post( $placeholder ) . wp_kses_post( $min ) . ' class="spf-number" required/>';
 				echo ( count( $args['units'] ) === 1 && ! empty( $args['unit'] ) ) ? '<span class="spf--label spf--unit">' . esc_html( $args['units'][0] ) . '</span>' : '';
 				echo '</div>';
 
@@ -110,7 +118,7 @@ if ( ! class_exists( 'SP_PC_Field_column' ) ) {
 
 					echo '<div class="spf--input">';
 					echo ( ! empty( $args[ $property . '_icon' ] ) ) ? '<span class="spf--label spf--icon">' . wp_kses_post( $args[ $property . '_icon' ] ) . '</span>' : '';
-					echo '<input type="number" name="' . esc_attr( $this->field_name( '[' . $property . ']' ) ) . '" value="' . esc_attr( $value[ $property ] ) . '"' . wp_kses_post( $placeholder ) . wp_kses_post( $min ) . ' class="spf-number" />';
+					echo '<input type="number" name="' . esc_attr( $this->field_name( '[' . $property . ']' ) ) . '" value="' . esc_attr( $value[ $property ] ) . '"' . wp_kses_post( $placeholder ) . wp_kses_post( $min ) . ' class="spf-number" required/>';
 					echo ( count( $args['units'] ) === 1 && ! empty( $args['unit'] ) ) ? '<span class="spf--label spf--unit">' . esc_html( $args['units'][0] ) . '</span>' : '';
 					echo '</div>';
 
@@ -134,51 +142,5 @@ if ( ! class_exists( 'SP_PC_Field_column' ) ) {
 			echo wp_kses_post( $this->field_after() );
 
 		}
-
-		/**
-		 * The output function.
-		 *
-		 * @return mixed
-		 */
-		public function output() {
-
-			$output    = '';
-			$element   = ( is_array( $this->field['output'] ) ) ? join( ',', $this->field['output'] ) : $this->field['output'];
-			$important = ( ! empty( $this->field['output_important'] ) ) ? '!important' : '';
-			$unit      = ( ! empty( $this->value['unit'] ) ) ? $this->value['unit'] : 'px';
-
-			$mode = ( ! empty( $this->field['output_mode'] ) ) ? $this->field['output_mode'] : 'padding';
-			$mode = ( 'relative' === $mode || 'absolute' === $mode || 'none' === $mode ) ? '' : $mode;
-			$mode = ( ! empty( $mode ) ) ? $mode . '-' : '';
-
-			if ( ! empty( $this->field['all'] ) && isset( $this->value['all'] ) && '' !== $this->value['all'] ) {
-
-				$output  = $element . '{';
-				$output .= $mode . 'lg_desktop:' . $this->value['all'] . $unit . $important . ';';
-				$output .= $mode . 'desktop:' . $this->value['all'] . $unit . $important . ';';
-				$output .= $mode . 'tablet:' . $this->value['all'] . $unit . $important . ';';
-				$output .= $mode . 'mobile_landscape:' . $this->value['all'] . $unit . $important . ';';
-				$output .= $mode . 'mobile:' . $this->value['all'] . $unit . $important . ';';
-				$output .= '}';
-
-			} else {
-
-				$lg_desktop       = ( isset( $this->value['lg_desktop'] ) && '' !== $this->value['lg_desktop'] ) ? $mode . 'lg_desktop:' . $this->value['lg_desktop'] . $unit . $important . ';' : '';
-				$desktop          = ( isset( $this->value['desktop'] ) && '' !== $this->value['desktop'] ) ? $mode . 'desktop:' . $this->value['desktop'] . $unit . $important . ';' : '';
-				$tablet           = ( isset( $this->value['tablet'] ) && '' !== $this->value['tablet'] ) ? $mode . 'tablet:' . $this->value['tablet'] . $unit . $important . ';' : '';
-				$mobile_landscape = ( isset( $this->value['mobile_landscape'] ) && '' !== $this->value['mobile_landscape'] ) ? $mode . 'mobile_landscape:' . $this->value['mobile_landscape'] . $unit . $important . ';' : '';
-				$mobile           = ( isset( $this->value['mobile'] ) && '' !== $this->value['mobile'] ) ? $mode . 'mobile:' . $this->value['mobile'] . $unit . $important . ';' : '';
-
-				if ( '' !== $lg_desktop || '' !== $desktop || '' !== $tablet || '' !== $mobile_landscape || '' !== $mobile ) {
-					$output = $element . '{' . $lg_desktop . $desktop . $tablet . $mobile_landscape . $mobile . '}';
-				}
-			}
-
-			$this->parent->output_css .= $output;
-
-			return $output;
-
-		}
-
 	}
 }

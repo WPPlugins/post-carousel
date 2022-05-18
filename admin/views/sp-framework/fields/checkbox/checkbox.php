@@ -1,13 +1,19 @@
-<?php if ( ! defined( 'ABSPATH' ) ) {
-	die; } // Cannot access directly.
+<?php
 /**
+ * The framework checkbox fields file.
  *
- * Field: checkbox
- *
- * @since 1.0.0
- * @version 1.0.0
+ * @package Smart_Post_Show
+ * @subpackage Smart_Post_Show/admin
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	die;
+} // Cannot access directly.
+
 if ( ! class_exists( 'SP_PC_Field_checkbox' ) ) {
+	/**
+	 * SP_PC_Field_checkbox
+	 */
 	class SP_PC_Field_checkbox extends SP_PC_Fields {
 
 		/**

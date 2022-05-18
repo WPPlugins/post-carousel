@@ -1,13 +1,19 @@
-<?php if ( ! defined( 'ABSPATH' ) ) {
-	die; } // Cannot access directly.
+<?php 
 /**
+ * The framework select fields file.
  *
- * Field: select
- *
- * @since 1.0.0
- * @version 1.0.0
+ * @package Smart_Post_Show
+ * @subpackage Smart_Post_Show/admin
  */
-if ( ! class_exists( 'SP_PC_Field_select' ) ) {
+
+if ( ! defined( 'ABSPATH' ) ) {
+	die; 
+} // Cannot access directly.
+
+if ( ! class_exists( 'SP_PC_Field_select' ) ) {	
+	/**
+	 * SP_PC_Field_select
+	 */
 	class SP_PC_Field_select extends SP_PC_Fields {
 
 		/**

@@ -1,25 +1,29 @@
-<?php if ( ! defined( 'ABSPATH' ) ) {
+<?php
+/**
+ * The framework sortable fields file.
+ *
+ * @package Smart_Post_Show
+ * @subpackage Smart_Post_Show/admin
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
 	die;
 } // Cannot access directly.
 
-/**
- *
- * Field: sortable
- *
- * @since 1.0.0
- * @version 1.0.0
- */
 if ( ! class_exists( 'SP_PC_Field_sortable' ) ) {
+	/**
+	 * SP_PC_Field_sortable
+	 */
 	class SP_PC_Field_sortable extends SP_PC_Fields {
 
 		/**
-		 * The constructor.
+		 * Field constructor.
 		 *
-		 * @param [type] $field
-		 * @param string $value
-		 * @param string $unique
-		 * @param string $where
-		 * @param string $parent
+		 * @param array  $field The field type.
+		 * @param string $value The values of the field.
+		 * @param string $unique The unique ID for the field.
+		 * @param string $where To where show the output CSS.
+		 * @param string $parent The parent args.
 		 */
 		public function __construct( $field, $value = '', $unique = '', $where = '', $parent = '' ) {
 

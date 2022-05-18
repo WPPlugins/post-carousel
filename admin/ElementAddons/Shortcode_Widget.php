@@ -1,4 +1,14 @@
 <?php
+/**
+ * The plugin elementor addons Initializer.
+ *
+ * @link       https://shapedplugin.com/
+ * @since      2.4.2
+ *
+ * @package    Smart_Post_Show
+ * @subpackage Smart_Post_Show/Admin
+ * @author     ShapedPlugin <support@shapedplugin.com>
+ */
 
 /**
  * Elementor smart post show free shortcode Widget.
@@ -82,7 +92,7 @@ class Shortcode_Widget extends \Elementor\Widget_Base {
 	 *
 	 * @return void
 	 */
-	protected function _register_controls() {
+	protected function register_controls() {
 		$this->start_controls_section(
 			'content_section',
 			array(

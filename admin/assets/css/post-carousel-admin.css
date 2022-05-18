@@ -109,6 +109,14 @@ div.sp-pcp-help .feature-section i.sp-pcp-font-icon {
 	background-color: #fff;
 }
 
+.sp-pcp-post {
+	direction: ltr
+}
+
+html[dir="rtl"] .sp-pcp-post {
+	direction: rtl
+}
+
 /* Preloader */
 #sp_pcp_view_options .spf-metabox {
 	min-height: 300px;

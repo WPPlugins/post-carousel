@@ -1,13 +1,19 @@
-<?php if ( ! defined( 'ABSPATH' ) ) {
-	die; } // Cannot access directly.
+<?php
 /**
+ * The framework radio fields file.
  *
- * Field: radio
- *
- * @since 1.0.0
- * @version 1.0.0
+ * @package Smart_Post_Show
+ * @subpackage Smart_Post_Show/admin
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	die;
+} // Cannot access directly.
+
 if ( ! class_exists( 'SP_PC_Field_radio' ) ) {
+	/**
+	 * SP_PC_Field_radio
+	 */
 	class SP_PC_Field_radio extends SP_PC_Fields {
 
 		/**

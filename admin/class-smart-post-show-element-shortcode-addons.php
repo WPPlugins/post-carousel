@@ -130,7 +130,7 @@ class Smart_Post_Show_Free_Element_Shortcode_Addons {
 	 */
 	public function init() {
 		// Add Plugin actions.
-		add_action( 'elementor/widgets/widgets_registered', array( $this, 'init_widgets' ) );
+		add_action( 'elementor/widgets/register', array( $this, 'init_widgets' ) );
 	}
 
 	/**
@@ -145,7 +145,7 @@ class Smart_Post_Show_Free_Element_Shortcode_Addons {
 	public function init_widgets() {
 		// Register widget.
 		require_once SP_PC_PATH . 'admin/ElementAddons/Shortcode_Widget.php';
-		\Elementor\Plugin::instance()->widgets_manager->register_widget_type( new Shortcode_Widget() );
+		\Elementor\Plugin::instance()->widgets_manager->register( new Shortcode_Widget() );
 
 	}
 

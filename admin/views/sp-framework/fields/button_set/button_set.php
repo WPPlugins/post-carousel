@@ -1,22 +1,40 @@
-<?php if ( ! defined( 'ABSPATH' ) ) {
+<?php
+/**
+ * The framework button set fields file.
+ *
+ * @package Smart_Post_Show
+ * @subpackage Smart_Post_Show/admin
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
 	die;
 } // Cannot access directly.
-/**
- *
- * Field: button_set
- *
- * @since 1.0.0
- * @version 1.0.0
- */
+
 if ( ! class_exists( 'SP_PC_Field_button_set' ) ) {
+	/**
+	 * SP_PC_Field_button_set
+	 */
 	class SP_PC_Field_button_set extends SP_PC_Fields {
 
-
+		/**
+		 * Field constructor.
+		 *
+		 * @param array  $field The field type.
+		 * @param string $value The values of the field.
+		 * @param string $unique The unique ID for the field.
+		 * @param string $where To where show the output CSS.
+		 * @param string $parent The parent args.
+		 */
 		public function __construct( $field, $value = '', $unique = '', $where = '', $parent = '' ) {
 
 			parent::__construct( $field, $value, $unique, $where, $parent );
 		}
 
+		/**
+		 * Render
+		 *
+		 * @return void
+		 */
 		public function render() {
 
 			$args = wp_parse_args(

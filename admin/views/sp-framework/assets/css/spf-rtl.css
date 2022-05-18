@@ -18,14 +18,10 @@
  *     02. 01. Field: typography
  *     02. 02. Field: checkbox, radio
  *     02. 03. Field: switcher
- *     02. 04. Field: upload
  *     02. 05. Field: group
  *     02. 07. Field: help
  *     02. 08. Field: icon
- *     02. 09. Field: gallery
  *     02. 10. Field: sorter
- *     02. 11. Field: tabbed
- *     02. 12. Field: media
  *     02. 13. Field: notice
  *     02. 14. Field: border, spacing, dimensions, column, dimensions_advanced
  *     02. 15. Field: background
@@ -253,15 +249,6 @@
 }
 
 /**
- * 02. 04. Field: upload
- */
-.spf-field-upload .spf--remove,
-.spf-field-upload .spf--buttons {
-    margin-left: 0;
-    margin-right: 5px;
-}
-
-/**
  * 02. 05. Field: group
  */
 .spf-field-group .spf-cloneable-title {
@@ -294,18 +281,6 @@
     margin-left: 5px;
 }
 
-/**
- * 02. 09. Field: gallery
- */
-
-.spf-field-gallery ul.sp-gallery-images li,
-.button:focus,
-.spf-field-gallery .button:hover,
-.spf-field-gallery .button  {
-    margin-right: 0;
-    margin-left: 5px;
-}
-
 /*
 Custom Style
 */
@@ -313,32 +288,6 @@ Custom Style
 .spf-field-gallery li {
     float: right;
 }
-
-/*
- * 02. 11. Field: tabbed
- */
-.spf-field-tabbed .spf-tabbed-nav .fa {
-    padding-right: 0;
-    padding-left: 5px;
-}
-
-.spf-field-tabbed .spf-tabbed-nav a {
-    margin-right: 0;
-    margin-left: 5px;
-}
-
-/**
- * 02. 12. Field: media
- */
-.spf-field-media .button {
-    margin-left: 0;
-    margin-right: 7px;
-}
-
-.spf-field-media .hidden+.button {
-    margin-right: 0;
-}
-
 /**
  * 02. 13. Field: notice
  */

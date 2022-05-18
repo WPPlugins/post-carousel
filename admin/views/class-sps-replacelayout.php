@@ -2,8 +2,8 @@
 /**
  * The main class for Settings configurations.
  *
- * @package Smart_Post_Show_Pro
- * @subpackage Smart_Post_Show_Pro/admin/views
+ * @package Smart_Post_Show
+ * @subpackage Smart_Post_Show/admin/views
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

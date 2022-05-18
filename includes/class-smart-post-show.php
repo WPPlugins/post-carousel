@@ -67,31 +67,16 @@ class Smart_Post_Show {
 		$this->set_locale();
 	}
 	/**
-	 * Define constant if not already set
-	 *
-	 * @since 2.2.0
-	 *
-	 * @param string      $name Define constant.
-	 * @param string|bool $value Define constant.
-	 */
-	public function define( $name, $value ) {
-		if ( ! defined( $name ) ) {
-			define( $name, $value );
-		}
-	}
-
-	/**
 	 * Define constants
 	 *
 	 * @since 2.2.0
 	 */
 	public function define_constants() {
-		$this->define( 'SP_PC_VERSION', $this->version );
-		$this->define( 'SP_PC_PLUGIN_NAME', $this->plugin_name );
-		$this->define( 'SP_PC_PATH', plugin_dir_path( dirname( __FILE__ ) ) );
-		$this->define( 'SP_PC_TEMPLATE_PATH', plugin_dir_path( dirname( __FILE__ ) ) . 'public/template/' );
-		$this->define( 'SP_PC_URL', plugin_dir_url( dirname( __FILE__ ) ) );
-		$this->define( 'SMART_POST_SHOW_BASENAME', SMART_POST_SHOW_BASENAME );
+		define( 'SP_PC_VERSION', $this->version );
+		define( 'SP_PC_PLUGIN_NAME', $this->plugin_name );
+		define( 'SP_PC_PATH', plugin_dir_path( dirname( __FILE__ ) ) );
+		define( 'SP_PC_TEMPLATE_PATH', plugin_dir_path( dirname( __FILE__ ) ) . 'public/template/' );
+		define( 'SP_PC_URL', plugin_dir_url( dirname( __FILE__ ) ) );
 	}
 
 	/**

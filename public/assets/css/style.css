@@ -290,7 +290,13 @@
   right: auto;
   left: 40px;
 }
+.sp-pcp-post {
+    direction: ltr
+}
 
+html[dir="rtl"] .sp-pcp-post {
+    direction: rtl
+}
 /* Center outer */
 /*
 .pcp-carousel-wrapper .pcp-button-next.vertically_center_outer,

@@ -25,7 +25,6 @@
  *     03. 01. Field
  *     03. 02. Field: accordion
  *     03. 03. Field: background
- *     03. 04. Field: backup
  *     03. 05. Field: border, spacing, dimensions, column, dimensions_advanced
  *     03. 06. Field: button_set
  *     03. 07. Field: checkbox, radio
@@ -33,13 +32,9 @@
  *     03. 09. Field: color
  *     03. 10. Field: color_group
  *     03. 11. Field: fieldset
- *     03. 12. Field: date
- *     03. 13. Field: gallery
  *     03. 14. Field: group
  *     03. 15. Field: icon
- *     03. 16. Field: image_select
  *     03. 17. Field: link_color
- *     03. 18. Field: media
  *     03. 19. Field: palette
  *     03. 21. Field: select
  *     03. 22. Field: slider
@@ -47,12 +42,9 @@
  *     03. 24. Field: sorter
  *     03. 25. Field: spinner
  *     03. 26. Field: switcher
- *     03. 27. Field: tabbed
  *     03. 28. Field: text
  *     03. 29. Field: textarea
  *     03. 30. Field: typography
- *     03. 31. Field: upload
- *     03. 32. Field: wp_editor
  *     03. 33. Field: heading
  *     03. 34. Field: subheading
  *     03. 35. Field: submessage
@@ -1196,27 +1188,6 @@ Smart Post Show Custom CSS.
 }
 
 /**
- * 03. 04. Field: backup
- */
-
-.spf-field-backup textarea {
-    width: 100%;
-    min-height: 200px;
-    margin-bottom: 5px;
-}
-
-.spf-field-backup small {
-    display: inline-block;
-    margin: 5px;
-}
-
-.spf-field-backup hr {
-    margin: 20px 0;
-    border: none;
-    border-bottom: 1px solid #e5e5e5;
-}
-
-/**
  * 03. 05. Field: border, spacing, dimensions, column, dimensions_advanced
  */
 
@@ -1495,244 +1466,6 @@ Smart Post Show Custom CSS.
 .spf-field-fieldset .spf-fieldset-content > .sp_pcp_exclude_too,
 .pcp-pagination-color-set .spf-fieldset-content > .spf-field {
     padding: 0;
-}
-
-/**
- * 03. 12. Field: date
- */
-.spf-field-date input {
-    margin: 0;
-}
-
-.spf-field-date .spf--to {
-    margin-left: 7px;
-}
-
-.spf-datepicker-wrapper {
-    margin-top: 5px;
-    width: auto;
-    background-color: #fff;
-    z-index: 9999999 !important;
-    -moz-box-shadow: 0 0 30px rgba(0, 0, 0, 0.15);
-    -webkit-box-shadow: 0 0 30px rgba(0, 0, 0, 0.15);
-    box-shadow: 0 0 30px rgba(0, 0, 0, 0.15);
-}
-
-.spf-datepicker-wrapper * {
-    float: none;
-    margin: 0;
-    padding: 0;
-    font-family: inherit;
-    font-weight: normal;
-    font-style: normal;
-    text-decoration: none;
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-}
-
-.spf-datepicker-wrapper .ui-widget-header,
-.spf-datepicker-wrapper .ui-datepicker-header {
-    color: #fff;
-    background: #00a0d2;
-}
-
-.spf-datepicker-wrapper .ui-datepicker-header .ui-state-hover {
-    cursor: pointer;
-}
-
-.spf-datepicker-wrapper .ui-datepicker-title {
-    font-size: 14px;
-    line-height: 40px;
-    text-align: center;
-}
-
-.spf-datepicker-wrapper .ui-datepicker-prev,
-.spf-datepicker-wrapper .ui-datepicker-next {
-    position: static;
-    top: auto;
-    left: auto;
-    right: auto;
-    font-family: "FontAwesome";
-    font-size: 12px;
-    text-align: center;
-    width: 41px;
-    height: 40px;
-    line-height: 40px;
-    color: #fff;
-    background-color: rgba(255, 255, 255, 0.1);
-    text-rendering: auto;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-}
-
-.spf-datepicker-wrapper .ui-datepicker-next span,
-.spf-datepicker-wrapper .ui-datepicker-prev span {
-    display: none;
-}
-
-.spf-datepicker-wrapper .ui-datepicker-prev {
-    float: left;
-}
-
-.spf-datepicker-wrapper .ui-datepicker-next {
-    float: right;
-}
-
-.spf-datepicker-wrapper .ui-datepicker-prev:before {
-    content: '\f053';
-}
-
-.spf-datepicker-wrapper .ui-datepicker-next:before {
-    content: '\f054';
-}
-
-.spf-datepicker-wrapper .ui-datepicker-prev-hover,
-.spf-datepicker-wrapper .ui-datepicker-next-hover {
-    opacity: 0.75;
-}
-
-.spf-datepicker-wrapper tbody .ui-datepicker-week-col {
-    background-color: #f7f7f7;
-}
-
-.spf-datepicker-wrapper .ui-datepicker-buttonpane {
-    padding: 10px;
-    text-align: center;
-    background-color: #f7f7f7;
-}
-
-.spf-datepicker-wrapper .ui-datepicker-buttonpane button {
-    cursor: pointer;
-    margin: 0 5px;
-    padding: 7px 14px;
-    border: 1px solid #eee;
-    background-color: #fff;
-}
-
-.spf-datepicker-wrapper select {
-    margin: 0 4px;
-}
-
-.spf-datepicker-wrapper select option {
-    color: #555;
-}
-
-.spf-datepicker-wrapper table {
-    font-size: 13px;
-    border-collapse: collapse;
-    width: 100%;
-}
-
-.spf-datepicker-wrapper thead {
-    color: #fff;
-    background: #32373c;
-}
-
-.spf-datepicker-wrapper th {
-    text-align: center;
-    padding: 7px;
-    border: 1px solid #444;
-}
-
-.spf-datepicker-wrapper td {
-    text-align: center;
-    border: 1px solid #f4f4f4;
-}
-
-.spf-datepicker-wrapper td.ui-datepicker-other-month {
-    border: transparent;
-}
-
-.spf-datepicker-wrapper td .ui-state-default {
-    color: #555;
-    width: auto;
-    display: block;
-    padding: 6px 12px;
-}
-
-.spf-datepicker-wrapper td .ui-state-active,
-.spf-datepicker-wrapper td .ui-state-hover {
-    color: #fff;
-    background-color: #0073aa;
-}
-
-.spf-datepicker-wrapper td.ui-state-disabled .ui-state-default {
-    opacity: 0.5;
-}
-
-/**
- * 03. 13. Field: gallery
- */
-
-.spf-field-gallery input {
-    display: none;
-}
-
-.spf-field-gallery ul {
-    margin: 0;
-    padding: 0;
-    list-style-type: none;
-}
-
-.spf-field-gallery ul.sp-gallery-images li {
-    display: inline-block;
-    position: relative;
-    padding: 4px;
-    margin: 0 5px 10px 0;
-    border: 1px solid #ccc;
-    background-color: #f9f9f9;
-    -moz-border-radius: 2px;
-    -webkit-border-radius: 2px;
-    border-radius: 2px;
-    -moz-box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
-    -webkit-box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
-    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
-}
-
-.spf-field-gallery ul.sp-gallery-images li img {
-    max-height: 100px;
-    display: inline-block;
-    vertical-align: middle;
-}
-
-.spf-field-gallery .button:focus,
-.spf-field-gallery .button:hover,
-.spf-field-gallery .button {
-    margin-right: 5px;
-    margin-bottom: 5px;
-    /* SP Style */
-    width: 110px;
-    height: 110px;
-    text-align: center;
-    line-height: 15px;
-    color: #fff;
-    border: none;
-    border-radius: 2px;
-    display: flex;
-    justify-content: center;
-    flex-direction: column;
-    font-weight: 600;
-}
-
-.spf-field-gallery .button-primary.spf-button {
-    background: #4eb631;
-    box-shadow: none;
-    text-shadow: none;
-}
-
-.spf-field-gallery .button.spf-edit-gallery {
-    background: #6a7885;
-}
-
-.spf-field-gallery .button i {
-    font-size: 24px;
-    margin-bottom: 10px;
-}
-
-.spf-field-gallery a,
-.spf-field-gallery li {
-    float: left;
 }
 
 /**
@@ -2016,56 +1749,6 @@ Smart Post Show Custom CSS.
 .spf-field-link_color .spf--title {
     color: #777;
     margin-bottom: 5px;
-}
-
-/**
- * 03. 18. Field: media
- */
-
-.spf-field-media .spf--placeholder {
-    display: flex;
-}
-
-.spf-field-media .spf--placeholder input {
-    width: 100%;
-    margin: 0;
-}
-
-.spf-field-media .button {
-    margin-left: 5px;
-}
-
-.spf-field-media .hidden+.button {
-    margin-left: 0;
-}
-
-.spf-field-media .spf--preview {
-    position: relative;
-}
-
-.spf-field-media .spf--preview .fa-times {
-    position: absolute;
-    z-index: 1;
-    right: 4px;
-    top: 4px;
-    font-size: 14px;
-    width: 22px;
-    height: 22px;
-    line-height: 22px;
-    text-align: center;
-    text-decoration: none;
-    color: #fff;
-    background-color: #dd3333;
-    opacity: 0.8;
-    transition: all .2s;
-}
-
-.spf-field-media .spf--preview .fa-times:hover {
-    opacity: 1;
-}
-
-.spf-field-media .spf--preview .fa-times:focus {
-    box-shadow: none;
 }
 
 /**
@@ -2535,55 +2218,6 @@ Smart Post Show Custom CSS.
 }
 
 /**
- * 03. 27. Field: tabbed
- */
-
-.spf-field-tabbed .spf-tabbed-section {
-    border: 1px solid #ccd0d4;
-    background-color: #fff;
-    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
-}
-
-.spf-field-tabbed .spf-tabbed-section>.spf-field {
-    padding: 15px;
-}
-
-.spf-field-tabbed .spf-tabbed-nav .spf--icon {
-    padding-right: 5px;
-}
-
-.spf-field-tabbed .spf-tabbed-nav a {
-    display: inline-block;
-    padding: 12px 15px;
-    margin-top: 1px;
-    margin-right: 5px;
-    margin-bottom: -1px;
-    position: relative;
-    text-decoration: none;
-    color: #444;
-    font-weight: 600;
-    border: 1px solid #ccd0d4;
-    background-color: #f3f3f3;
-    transition: all .2s;
-}
-
-.spf-field-tabbed .spf-tabbed-nav a:hover {
-    background-color: #f9f9f9;
-}
-
-.spf-field-tabbed .spf-tabbed-nav a.spf-tabbed-active {
-    background-color: #fff;
-    border-bottom-color: #fff;
-}
-
-.spf-field-tabbed .spf-tabbed-nav a:focus {
-    outline: none;
-    -moz-box-shadow: none;
-    -webkit-box-shadow: none;
-    box-shadow: none;
-}
-
-/**
  * 03. 28. Field: text
  */
 
@@ -2711,74 +2345,6 @@ Smart Post Show Custom CSS.
 }
 
 /**
- * 03. 31. Field: upload
- */
-
-.spf-field-upload input {
-    width: 100%;
-    margin: 0;
-}
-
-.spf-field-upload .spf--wrap {
-    display: flex;
-}
-
-.spf-field-upload .button {
-    margin-left: 5px;
-}
-
-/**
- * 03. 32. Field: wp_editor
- */
-
-.spf-field-wp_editor .spf-wp-editor {
-    float: left;
-    width: 100%;
-}
-
-.spf-field-wp_editor .mce-toolbar-grp {
-    border: none;
-}
-
-.spf-field-wp_editor .mce-btn.mce-active button,
-.spf-field-wp_editor .mce-btn.mce-active:hover button,
-.spf-field-wp_editor .mce-btn.mce-active i,
-.spf-field-wp_editor .mce-btn.mce-active:hover i {
-    color: #23282d;
-}
-
-.spf-field-wp_editor .wp-media-buttons {
-    position: relative;
-    z-index: 2;
-}
-
-.spf-field-wp_editor .wp-editor-tabs {
-    position: relative;
-    z-index: 1;
-}
-
-.spf-field-wp_editor .spf-no-tinymce {
-    border: 1px solid #e5e5e5;
-}
-
-.spf-field-wp_editor .spf-no-quicktags .wp-media-buttons {
-    float: none;
-    display: block;
-}
-
-.spf-field-wp_editor .spf-no-quicktags .mce-tinymce {
-    box-shadow: none;
-    border: 1px solid #e5e5e5;
-}
-
-.spf-field-wp_editor textarea {
-    width: 100%;
-    max-width: 100%;
-    margin: 0;
-    box-shadow: none;
-}
-
-/**
  * 03. 33. Field: heading
  */
 
@@ -2890,37 +2456,6 @@ Smart Post Show Custom CSS.
     border-color: #2ca716;
 }
 
-/**
- * 03. 37. Field: number
- */
-.spf-field-number input {
-    width: 100%;
-    margin: 0;
-}
-
-.spf-field-number .spf--wrap {
-    position: relative;
-    float: left;
-    width: 100px;
-}
-
-.spf-field-number .spf--unit {
-    position: absolute;
-    z-index: 1;
-    right: 4px;
-    top: 4px;
-    bottom: 4px;
-    padding: 2px 6px;
-    color: #666;
-    font-size: 11px;
-    line-height: 1;
-    border-radius: 2px;
-    background: #eee;
-    user-select: none;
-    display: flex;
-    justify-content: center;
-    flex-direction: column;
-}
 
 /**
  * 03. 38. others

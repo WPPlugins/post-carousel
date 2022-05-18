@@ -2,7 +2,7 @@
 /**
  * The file of html inside the loop.
  *
- * @package Smart_Post_Show_Pro
+ * @package Smart_Post_Show
  * @subpackage public
  *
  * @since 2.0.0

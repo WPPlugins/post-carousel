@@ -1,23 +1,29 @@
-<?php if ( ! defined( 'ABSPATH' ) ) {
-	die; } // Cannot access directly.
+<?php
 /**
+ * The framework layout preset fields file.
  *
- * Field: layout_preset
- *
- * @since 1.0.0
- * @version 1.0.0
+ * @package Smart_Post_Show
+ * @subpackage Smart_Post_Show/admin
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	die;
+} // Cannot access directly.
+
 if ( ! class_exists( 'SP_PC_Field_layout_preset' ) ) {
+	/**
+	 * SP_PC_Field_layout_preset
+	 */
 	class SP_PC_Field_layout_preset extends SP_PC_Fields {
 
 		/**
-		 * Constructor.
+		 * Field constructor.
 		 *
-		 * @param [type] $field
-		 * @param string $value
-		 * @param string $unique
-		 * @param string $where
-		 * @param string $parent
+		 * @param array  $field The field type.
+		 * @param string $value The values of the field.
+		 * @param string $unique The unique ID for the field.
+		 * @param string $where To where show the output CSS.
+		 * @param string $parent The parent args.
 		 */
 		public function __construct( $field, $value = '', $unique = '', $where = '', $parent = '' ) {
 			parent::__construct( $field, $value, $unique, $where, $parent );
@@ -73,28 +79,5 @@ if ( ! class_exists( 'SP_PC_Field_layout_preset' ) ) {
 			echo wp_kses_post( $this->field_after() );
 
 		}
-
-		/**
-		 * The output method.
-		 *
-		 * @return mixed
-		 */
-		public function output() {
-
-			$output    = '';
-			$bg_image  = array();
-			$important = ( ! empty( $this->field['output_important'] ) ) ? '!important' : '';
-			$elements  = ( is_array( $this->field['output'] ) ) ? join( ',', $this->field['output'] ) : $this->field['output'];
-
-			if ( ! empty( $elements ) && isset( $this->value ) && '' !== $this->value ) {
-				$output = $elements . '{background-image:url(' . $this->value . ')' . $important . ';}';
-			}
-
-			$this->parent->output_css .= $output;
-
-			return $output;
-
-		}
-
 	}
 }

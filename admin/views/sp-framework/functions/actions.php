@@ -1,4 +1,12 @@
-<?php if ( ! defined( 'ABSPATH' ) ) {
+<?php 
+/**
+ * The admin action file.
+ *
+ * @package Smart_Post_Show
+ * @subpackage Smart_Post_Show/admin/views
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
 	die; } // Cannot access directly.
 
 if ( ! function_exists( 'pcp_get_option' ) ) {
