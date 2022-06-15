@@ -153,6 +153,7 @@ class Smart_Post_Show {
 		require_once ABSPATH . 'wp-admin/includes/plugin.php';
 		if ( ( is_plugin_active( 'elementor/elementor.php' ) || is_plugin_active_for_network( 'elementor/elementor.php' ) ) ) {
 			require_once SP_PC_PATH . 'admin/class-smart-post-show-element-shortcode-addons.php';
+			require_once SP_PC_PATH . 'admin/class-smart-post-show-element-shortcode-addons-deprecated.php';
 		}
 
 		/**

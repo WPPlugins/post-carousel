@@ -44,7 +44,7 @@ if ( ! class_exists( 'Smart_Post_Show_Gutenberg_Block_Init' ) ) {
 			wp_enqueue_script(
 				'smart-post-show-shortcode-block',
 				plugins_url( '/GutenbergBlock/build/index.js', dirname( __FILE__ ) ),
-				array( 'jquery', 'wp-blocks', 'wp-i18n', 'wp-element', 'wp-components' ),
+				array( 'jquery' ),
 				SP_PC_VERSION,
 				true
 			);
@@ -104,21 +104,22 @@ if ( ! class_exists( 'Smart_Post_Show_Gutenberg_Block_Init' ) ) {
 				'pcp_script',
 				'smartPostShowGbScript',
 				array(
-					'url'        => SP_PC_URL,
-					'loadScript' => SP_PC_URL . 'public/assets/js/scripts.js',
-					'link'       => admin_url( 'post-new.php?post_type=sp_post_carousel' ),
+					'url'           => SP_PC_URL,
+					'loadScript'    => SP_PC_URL . 'public/assets/js/scripts.js',
+					'link'          => admin_url( 'post-new.php?post_type=sp_post_carousel' ),
+					'shortCodeList' => $this->spsp_post_list(),
 				)
 			);
 			/**
 			 * Register Gutenberg block on server-side.
 			 */
 			register_block_type(
-				'smart-post-show/shortcode',
+				'smart-post-show-pro/shortcode',
 				array(
 					'attributes'      => array(
 						'shortcodelist'      => array(
 							'type'    => 'object',
-							'default' => $this->spsp_post_list(),
+							'default' => '',
 						),
 						'shortcode'          => array(
 							'type'    => 'string',

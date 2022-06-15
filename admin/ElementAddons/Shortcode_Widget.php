@@ -25,7 +25,7 @@ class Shortcode_Widget extends \Elementor\Widget_Base {
 	 * @return string Widget name.
 	 */
 	public function get_name() {
-		return 'smart_post_show_free_shortcode';
+		return 'smart_post_show_pro_shortcode';
 	}
 
 	/**
@@ -102,7 +102,7 @@ class Shortcode_Widget extends \Elementor\Widget_Base {
 		);
 
 		$this->add_control(
-			'sp_smart_post_show_free_shortcode',
+			'sp_smart_post_show_pro_shortcode',
 			array(
 				'label'       => __( 'Smart Post Show Shortcode(s)', 'post-carousel' ),
 				'type'        => \Elementor\Controls_Manager::SELECT2,
@@ -125,7 +125,7 @@ class Shortcode_Widget extends \Elementor\Widget_Base {
 	protected function render() {
 
 		$settings         = $this->get_settings_for_display();
-		$sp_pcp_shortcode = $settings['sp_smart_post_show_free_shortcode'];
+		$sp_pcp_shortcode = $settings['sp_smart_post_show_pro_shortcode'];
 
 		if ( '' === $sp_pcp_shortcode ) {
 			echo '<div style="text-align: center; margin-top: 0; padding: 10px" class="elementor-add-section-drag-title">Select a shortcode</div>';

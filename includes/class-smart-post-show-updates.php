@@ -27,7 +27,8 @@ class Smart_Post_Show_Updates {
 	 * @var array
 	 */
 	private static $updates = array(
-		'2.2.0' => 'updates/update-2.2.0.php',
+		'2.2.0'  => 'updates/update-2.2.0.php',
+		'2.4.13' => 'updates/update-2.4.13.php',
 	);
 
 	/**

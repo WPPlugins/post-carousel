@@ -118,20 +118,20 @@ jQuery(document).ready(function ($) {
             pcpSwiper.autoplay.stop()
           }
           if (pcpCarouselData.stop_onHover && pcpCarouselData.autoplay) {
-            $(pcpCarousel).hover(
-              function () {
-                pcpSwiper.autoplay.stop()
-              },
-              function () {
-                pcpSwiper.autoplay.start()
-              }
-            )
-          }
-          $(window).resize(function () {
-            pcpSwiper.update()
-          })
-          $(window).trigger("resize")
+          $(pcpCarousel).on({
+            mouseenter: function () {
+              pcpSwiper.autoplay.stop();
+            },
+            mouseleave: function () {
+              pcpSwiper.autoplay.start();
+            }
+          });
         }
+        $(window).on('resize', function () {
+          pcpSwiper.update()
+        })
+        $(window).trigger("resize")
+      }
 
       /**
        * Grid masonry.
