@@ -74,10 +74,10 @@ class SPS_Premium {
 				'sslverify' => false,
 			);
 
-			$raw = wp_remote_retrieve_body( wp_remote_get( 'http://wptally.com/api/' . $username, $params ) );
+			$raw = wp_remote_retrieve_body( wp_remote_get( 'https://wptally.com/api/' . $username, $params ) );
 			$raw = json_decode( $raw, true );
 
-			if ( array_key_exists( 'error', $raw ) ) {
+			if ( is_array( $raw ) && array_key_exists( 'error', $raw ) ) {
 				$data = array(
 					'error' => $raw['error'],
 				);
@@ -134,30 +134,41 @@ class SPS_Premium {
 				<div class="sp-sps__count-area">
 					<div class="count-item">
 						<h3 class="sp-sps__font-24">
-						<?php
-						$plugin_data  = $this->happy_users();
-						$plugin_names = array_values( $plugin_data['plugins'] );
-
-						$active_installations = array_column( $plugin_names, 'installs', 'url' );
-						echo esc_attr( $active_installations['http://wordpress.org/plugins/post-carousel'] ) . '+';
-						?>
+				<?php
+				$plugin_data = $this->happy_users();
+				if ( isset( $plugin_data['plugins'] ) ) {
+					$plugin_names         = array_values( $plugin_data['plugins'] );
+					$active_installations = array_column( $plugin_names, 'installs', 'url' );
+					echo esc_attr( $active_installations['http://wordpress.org/plugins/post-carousel'] ) . '+';
+				} else {
+					echo '20000+';
+				}
+				?>
 						</h3>
 						<span class="sp-sps__font-weight-400">Active Installations</span>
 					</div>
 					<div class="count-item">
 						<h3 class="sp-sps__font-24">
-						<?php
-						$active_installations = array_column( $plugin_names, 'downloads', 'url' );
-						echo esc_attr( $active_installations['http://wordpress.org/plugins/post-carousel'] );
-						?>
+					<?php
+					if ( isset( $plugin_data['plugins'] ) ) {
+						$plugin_downloads = array_column( $plugin_names, 'downloads', 'url' );
+						echo esc_attr( $plugin_downloads['http://wordpress.org/plugins/post-carousel'] );
+					} else {
+						echo '309000';
+					}
+					?>
 						</h3>
 						<span class="sp-sps__font-weight-400">all time downloads</span>
 					</div>
 					<div class="count-item">
 						<h3 class="sp-sps__font-24">
 						<?php
-						$active_installations = array_column( $plugin_names, 'rating', 'url' );
-						echo esc_attr( $active_installations['http://wordpress.org/plugins/post-carousel'] ) . '/5';
+						if ( isset( $plugin_data['plugins'] ) ) {
+							$plugin_rating = array_column( $plugin_names, 'rating', 'url' );
+							echo esc_attr( $plugin_rating['http://wordpress.org/plugins/post-carousel'] ) . '/5';
+						} else {
+							echo '4.7/5';
+						}
 						?>
 						</h3>
 						<span class="sp-sps__font-weight-400">user reviews</span>
@@ -208,7 +219,7 @@ class SPS_Premium {
 						<div class="feature-item ml-30">
 							<div class="feature-icon">
 								<img src="
-								<?php echo esc_url( SP_PC_URL . 'admin/assets/img/images/premium/advanced-filtering.svg' ); ?>
+						<?php echo esc_url( SP_PC_URL . 'admin/assets/img/images/premium/advanced-filtering.svg' ); ?>
 								" alt="">
 							</div>
 							<div class="feature-content">
@@ -221,7 +232,7 @@ class SPS_Premium {
 					<div class="feature-item mr-30">
 							<div class="feature-icon">
 								<img src="
-								<?php echo esc_url( SP_PC_URL . 'admin/assets/img/images/premium/Content.svg' ); ?>
+						<?php echo esc_url( SP_PC_URL . 'admin/assets/img/images/premium/Content.svg' ); ?>
 								" alt="">
 							</div>
 							<div class="feature-content">
@@ -352,13 +363,18 @@ class SPS_Premium {
 					<div class="sp-sps__col-xl-12">
 						<div class="buy-content text-center">
 							<h2 class="sp-sps__font-28">Join 
-							<?php
-							$install = 0;
+						<?php
+						$install = 0;
+						if ( isset( $plugin_data['plugins'] ) ) {
+
 							foreach ( $plugin_names as &$plugin_name ) {
 								$install += $plugin_name['installs'];
 							}
 							echo esc_attr( $install + '15000' ) . '+';
-							?>
+						} else {
+							echo '243000+';
+						}
+						?>
 							Happy Users in 160+ Countries </h2>
 							<p class="sp-sps__font-16 sp-sps__mt-25 sp-sps__line-height-22">98% of customers are happy with <b>ShapedPlugin's</b> products and support. <br>
 								So it’s a great time to join them.</p>
@@ -417,6 +433,6 @@ class SPS_Premium {
 		<!-- Testimonial section end -->
 	</div>
 	<!-- End premium page -->
-		<?php
+						<?php
 	}
 }

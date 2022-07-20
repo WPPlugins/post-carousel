@@ -4,7 +4,7 @@ Donate link: https://shapedplugin.com/
 Tags: smart post show, post grid, post carousel, list category post, posts list, query posts, recent posts carousel, popular posts, latest posts, category posts widget, recent posts widget, WordPress post carousel, slider, carousel, grid, post slider, content views, wp post show, wp show posts, display posts, post content carousel, smart post slider, smart slider, featured post slider, custom post carousel, custom post slider, related posts carousel, latest posts slider, category posts slider, display posts from taxonomy, pages carousel, specific post slider, specific post carousel, responsive post slider, best responsive post carousel, show post grid, specific post, post gallery, best post slider, posts rotator, news carousel, best post grid plugin, best best posts carousel plugin
 Requires at least: 4.5
 Tested up to: 6.0
-Stable tag: 2.4.13
+Stable tag: 2.4.14
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -185,6 +185,10 @@ Thank you!
 
 
 == Changelog ==
+
+= 2.4.14 - Jun 15, 2022 =
+* Fix: The premium page warnings.
+* Fix: CLS issue of carousel layout.
 
 = 2.4.13 - May 18, 2022 =
 * Tested: WordPress 6.0 compatibility.
