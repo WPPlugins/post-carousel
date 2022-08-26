@@ -7,10 +7,10 @@
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
-	die; 
+	die;
 } // Cannot access directly.
 
-if ( ! class_exists( 'SP_PC_Field_image_sizes' ) ) {	
+if ( ! class_exists( 'SP_PC_Field_image_sizes' ) ) {
 	/**
 	 * SP_PC_Field_image_sizes
 	 */
@@ -75,7 +75,7 @@ if ( ! class_exists( 'SP_PC_Field_image_sizes' ) ) {
 				$sizes,
 				array(
 					'full'   => __( 'Original uploaded image', 'post-carousel' ),
-					'custom' => __( 'Set custom size (Pro)', 'post-carousel' ),
+					'custom' => __( 'Set custom size', 'post-carousel' ),
 				)
 			);
 

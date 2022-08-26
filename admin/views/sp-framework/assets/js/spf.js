@@ -2488,16 +2488,12 @@
 
 	// Pro only tag.
 	$('.pcp-pagination-type li:nth-child(n+2) input').attr('disabled', true)
-
 	$("label:contains((Pro))").css({ 'pointer-events': 'none', 'opacity': '0.8', 'user-select': 'none' })
 	$("label:contains((Pro)) input").attr('disabled', true).css('opacity', '1')
 	$("select option:contains((Pro))").attr('disabled', true).css('opacity', '1')
 	// Image custom size.
 	// Post Meta fields 5th to last.
 	// Post content type with limit.
-	$('.post_content_sorter .spf-field-image_sizes select option:last-child, .pcp_disabled input, .pcp-meta-select select option:nth-child(n+5), .pcp-post-content-type select option:last-child')
-		.attr('disabled', true)
-		.css('pointer-events', 'none')
 
 	$('.post_content_sorter .spf--sortable-item:has(div.pcp-pro-only)').css({ "pointer-events": "none", "borderColor": "#bebebe" });
 	$('.post_content_sorter .spf--sortable-item:has(div.pcp-pro-only)').find('h4.spf-accordion-title, .spf--sortable-helper').css({ "backgroundColor": "#f0f0f0", "color": "#777", "marginLeft": "0", "paddingRight": "0" });

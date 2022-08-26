@@ -27,7 +27,8 @@ $custom_css              .= "#pcp_wrapper-{$pcp_id} .sp-pcp-row{ margin-right: -
 /**
  * Style for each slide/post.
  */
-$post_sorter = $view_options['post_content_sorter'];
+$post_sorter = isset( $view_options['post_content_sorter'] ) ? $view_options['post_content_sorter'] : '';
+
 // Post Title.
 if ( $post_sorter['pcp_post_title']['show_post_title'] ) {
 	$_post_title_typography = $view_options['post_title_typography'];
@@ -35,7 +36,9 @@ if ( $post_sorter['pcp_post_title']['show_post_title'] ) {
 }
 
 // Post Content.
-if ( $post_sorter['pcp_post_content']['show_post_content'] ) {
+$pcp_post_content  = isset( $post_sorter['pcp_post_content'] ) ? $post_sorter['pcp_post_content'] : '';
+$show_post_content = isset( $pcp_post_content['show_post_content'] ) ? $pcp_post_content['show_post_content'] : '';
+if ( $show_post_content ) {
 	$_post_content_typography = $view_options['post_content_typography'];
 	$custom_css              .= ".pcp-wrapper-{$pcp_id} .sp-pcp-post-content{color: {$_post_content_typography['color']}; }";
 }
@@ -84,8 +87,9 @@ $custom_css           .= ".pcp-wrapper-{$pcp_id} .sp-pcp-post-meta li,.pcp-wrapp
 $custom_css           .= ".pcp-wrapper-{$pcp_id} .sp-pcp-post-meta li a:hover{color: {$_post_meta_typography['hover_color']};}";
 
 // Post ReadMore Settings.
-$post_content_settings = $post_sorter['pcp_post_content'];
-if ( $post_content_settings['show_read_more'] ) {
+$post_content_settings = isset( $post_sorter['pcp_post_content'] ) ? $post_sorter['pcp_post_content'] : '';
+$show_read_more        = isset( $post_content_settings['show_read_more'] ) ? $post_content_settings['show_read_more'] : '';
+if ( $show_read_more ) {
 		$_button_color = $post_content_settings['readmore_color_button'];
 		$custom_css   .= "#pcp_wrapper-{$pcp_id} .pcp-readmore-link{ background: {$_button_color['bg']}; color: {$_button_color['standard']}; border-color: {$_button_color['border']}; } #pcp_wrapper-{$pcp_id} .pcp-readmore-link:hover { background: {$_button_color['hover_bg']}; color: {$_button_color['hover']}; border-color: {$_button_color['hover_border']}; }";
 }

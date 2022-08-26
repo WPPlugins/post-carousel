@@ -281,3 +281,10 @@ span.pcp-shortcode-selectable::after {
 	font-size: 13px;
 	padding-right: 24px;
 }
+
+/* Hide date format & Avatar fields from smart post show (free). */
+#spf-section-sp_pcp_view_options_2 .spf-field.spf-field-select.post_meta_date_format,
+#spf-section-sp_pcp_view_options_2 .spf-field.spf-field-select.post_meta_author_avatar,
+#spf-section-sp_pcp_view_options_2 .spf-field.spf-field-icon.select_meta_icon{
+	display: none;
+}

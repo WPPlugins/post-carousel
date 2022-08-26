@@ -4801,8 +4801,10 @@ Smart Post Show Custom CSS.
 .post_content_sorter.spf-field-sortable .pcp-pro-only .spf--sortable-helper{
 border-right: 1px solid rgb(190, 190, 190);
 }
-.spf-field.spf-field-checkbox.pcp_disabled h4 {
+.spf-field.spf-field-checkbox.pcp_disabled h4,
+.spf-field.spf-field-checkbox.pcp_disabled .spf-checkbox {
     opacity: 0.7;
+	pointer-events: none;
 }
 .sp_post_carousel_page_pcp_settings .spf-header-right .spf-buttons .button.spf-save-ajax[disabled] {
     background-color: #02cc7b !important;
@@ -5070,4 +5072,25 @@ border-right: 1px solid rgb(190, 190, 190);
 }
 .sp_post_carousel_page_pcp_replace_layout .sp-pc-settings.spf-theme-light .spf-nav ul li:nth-child(3) a {
     background-image: url(../img/post.svg);
+}
+/* Image custom size & retina display disable option */
+.post_content_sorter.spf-field.spf-field-sortable .spf-accordion-content .spf-field-switcher:nth-child(4){
+    pointer-events: none;
+    user-select: none;
+}
+.post_content_sorter.spf-field.spf-field-sortable .spf-accordion-content .spf-field-switcher:nth-child(4) .spf--switcher{
+    background-color: #ed9596;
+}
+.post_content_sorter.spf-field.spf-field-sortable .spf-accordion-content .spf-field-switcher:nth-child(4) > .spf-title h4,
+.post_content_sorter.spf-field.spf-field-sortable .spf-accordion-content .spf-field-dimensions_advanced > .spf-title h4{
+    color: #777;
+}
+.post_content_sorter.spf-field.spf-field-sortable .spf-accordion-content .spf-field-dimensions_advanced .spf--label{
+    border: 1px solid #dcdcde;
+    border-right: none;
+    color: #dcdcde;
+}
+.post_content_sorter.spf-field.spf-field-sortable .spf-accordion-content .spf-field-dimensions_advanced .spf--label .fa-arrows-h:before,
+.post_content_sorter.spf-field.spf-field-sortable .spf-accordion-content .spf-field-dimensions_advanced .spf--label .fa-arrows-v:before{
+    color: #dcdcde;
 }

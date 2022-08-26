@@ -76,6 +76,11 @@ class SPS_Layout {
 								'text'     => __( 'Large with Small', 'post-carousel' ),
 								'pro_only' => true,
 							),
+							'table_layout'     => array(
+								'image'    => SP_PC_URL . 'admin/assets/img/table.svg',
+								'text'     => __( 'Table', 'post-carousel' ),
+								'pro_only' => true,
+							),
 						),
 						'default' => 'carousel_layout',
 					),
