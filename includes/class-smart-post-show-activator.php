@@ -2,12 +2,16 @@
 /**
  * Fired during plugin activation
  *
- * @link        https://smartpostshow.com/
+ * @link        https://wpsmartpost.com/
  * @since      2.2.0
  *
  * @package    Smart_Post_Show
  * @subpackage Smart_Post_Show/includes
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
 
 /**
  * Fired during plugin activation.
@@ -26,5 +30,4 @@ class Smart_Post_Show_Activator {
 	public static function activate() {
 		deactivate_plugins( 'post-carousel-pro/post-carousel-pro.php' );
 	}
-
 }

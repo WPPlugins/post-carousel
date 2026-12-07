@@ -10,7 +10,7 @@
 
 // If this file is called directly, abort.
 if ( ! defined( 'WPINC' ) ) {
-	die;
+	die; // Exit if accessed directly.
 }
 /**
  * Post all html method.
@@ -46,8 +46,9 @@ class SP_PC_HTML {
 		$show_post_meta     = SP_PC_Functions::pcp_metabox_value( 'show_post_meta', $_meta_settings, true );
 		$pcp_page_link_type = SP_PC_Functions::pcp_metabox_value( 'pcp_page_link_type', $options );
 		$pcp_link_rel       = SP_PC_Functions::pcp_metabox_value( 'pcp_link_rel', $options );
-		$pcp_link_rel_text  = $pcp_link_rel ? 'rel="nofollow"' : '';
+		$pcp_link_rel_text  = $pcp_link_rel ? 'rel=nofollow' : '';
 		$pcp_link_target    = SP_PC_Functions::pcp_metabox_value( 'pcp_link_target', $options );
+
 		if ( is_array( $post_meta_fields ) && 'accordion_layout' !== $layout && $show_post_meta ) {
 			foreach ( $post_meta_fields as $each_meta ) {
 				if ( 'taxonomy' === $each_meta['select_post_meta'] ) {
@@ -75,6 +76,7 @@ class SP_PC_HTML {
 		if ( $show_post_title && ! empty( $pcp_post_title ) ) {
 			// Post Title Settings.
 			$post_title_tag    = SP_PC_Functions::pcp_metabox_value( 'post_title_tag', $post_title_setting, 'h2' );
+			$post_title_tag    = in_array( $post_title_tag, array( 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'div', 'span' ), true ) ? $post_title_tag : 'h2';
 			$allowed_html_tags = array(
 				'em'     => array(),
 				'strong' => array(),
@@ -91,13 +93,13 @@ class SP_PC_HTML {
 				),
 			);
 			?>
-			<<?php echo esc_attr( $post_title_tag ); ?> class="sp-pcp-title">
+			<<?php echo tag_escape( $post_title_tag ); ?> class="sp-pcp-title">
 				<?php if ( 'none' === $pcp_page_link_type ) { ?>
-					<?php echo sprintf( '<a %2$s>%1$s</a>', wp_kses( trim( $pcp_post_title ), $allowed_html_tags ), wp_kses_post( $pcp_link_rel_text ) ); ?>
+					<?php printf( '<a %2$s>%1$s</a>', wp_kses( trim( $pcp_post_title ), $allowed_html_tags ), esc_attr( $pcp_link_rel_text ) ); ?>
 			<?php } else { ?>
-					<?php echo sprintf( '<a href="%1$s" %3$s target="%4$s">%2$s</a>', esc_url( get_the_permalink() ), wp_kses( trim( $pcp_post_title ), $allowed_html_tags ), wp_kses_post( $pcp_link_rel_text ), esc_attr( $pcp_link_target ) ); ?>
+					<?php printf( '<a href="%1$s" %3$s target="%4$s">%2$s</a>', esc_url( get_the_permalink() ), wp_kses( trim( $pcp_post_title ), $allowed_html_tags ), esc_attr( $pcp_link_rel_text ), esc_attr( $pcp_link_target ) ); ?>
 			<?php } ?>
-				</<?php echo esc_attr( $post_title_tag ); ?>>
+				</<?php echo tag_escape( $post_title_tag ); ?>>
 				<?php
 		}
 	}
@@ -122,17 +124,7 @@ class SP_PC_HTML {
 				echo wp_kses_post( SP_PC_Functions::pcp_content( $post_content_setting, $pcp_content_type ) );
 			}
 			if ( $show_read_more ) {
-				wp_kses(
-					self::pcp_readmore( $post_content_setting, $pcp_content_type, $options ),
-					array(
-						'a'      => array(
-							'href'  => array(),
-							'title' => array(),
-						),
-						'em'     => array(),
-						'strong' => array(),
-					)
-				);
+				self::pcp_readmore( $post_content_setting, $pcp_content_type, $options );
 			}
 			?>
 		</div>
@@ -156,14 +148,14 @@ class SP_PC_HTML {
 		$pcp_read_label     = isset( $view_options['pcp_read_label'] ) ? $view_options['pcp_read_label'] : '';
 		$pcp_page_link_type = SP_PC_Functions::pcp_metabox_value( 'pcp_page_link_type', $options );
 		$pcp_link_rel       = SP_PC_Functions::pcp_metabox_value( 'pcp_link_rel', $options );
-		$pcp_link_rel_text  = $pcp_link_rel ? 'rel="nofollow"' : '';
+		$pcp_link_rel_text  = $pcp_link_rel ? 'rel=nofollow' : '';
 		$readmore_target    = SP_PC_Functions::pcp_metabox_value( 'pcp_link_target', $options );
 		?>
 		<div class="sp-pcp-readmore">
 			<?php if ( 'none' === $pcp_page_link_type ) { ?>
-				<a class="pcp-readmore-link" target="<?php echo esc_attr( $readmore_target ); ?>" <?php echo wp_kses_post( $pcp_link_rel_text ); ?>>
+				<a class="pcp-readmore-link" target="<?php echo esc_attr( $readmore_target ); ?>" <?php echo esc_attr( $pcp_link_rel_text ); ?>>
 			<?php } else { ?>
-				<a class="pcp-readmore-link" target="<?php echo esc_attr( $readmore_target ); ?>" href="<?php the_permalink(); ?>" <?php echo wp_kses_post( $pcp_link_rel_text ); ?>>
+				<a class="pcp-readmore-link" target="<?php echo esc_attr( $readmore_target ); ?>" href="<?php the_permalink(); ?>" <?php echo esc_attr( $pcp_link_rel_text ); ?>>
 			<?php } ?>
 			<?php echo esc_html( $pcp_read_label ); ?> </a>
 		</div>
@@ -185,7 +177,7 @@ class SP_PC_HTML {
 		$pcp_link_rel        = SP_PC_Functions::pcp_metabox_value( 'pcp_link_rel', $options );
 		$pcp_link_rel_text   = '';
 		if ( $pcp_link_rel ) {
-			$pcp_link_rel_text = "rel='nofollow'";
+			$pcp_link_rel_text = 'rel=nofollow';
 		}
 		$pcp_link_target = SP_PC_Functions::pcp_metabox_value( 'pcp_link_target', $options );
 		if ( SP_PC_Functions::pcp_metabox_value( 'post_thumb_show', $_post_thumb_setting ) ) {
@@ -220,8 +212,8 @@ class SP_PC_HTML {
 		$_meta_settings   = SP_PC_Functions::pcp_metabox_value( 'pcp_post_meta', $sorter );
 		$post_meta_fields = SP_PC_Functions::pcp_metabox_value( 'pcp_post_meta_group', $_meta_settings );
 		$show_post_meta   = SP_PC_Functions::pcp_metabox_value( 'show_post_meta', $_meta_settings, true );
-		$_meta_separator  = ' ';
-		// $_meta_separator  = SP_PC_Functions::pcp_metabox_value( 'meta_separator', $_meta_settings );
+		$_meta_separator  = SP_PC_Functions::pcp_metabox_value( 'meta_separator', $_meta_settings, ' ' );
+
 		if ( $post_meta_fields && $show_post_meta ) {
 			?>
 		<div class="sp-pcp-post-meta">
@@ -298,10 +290,10 @@ class SP_PC_HTML {
 	 *
 	 * @param object $loop Query array.
 	 * @param array  $view_options shortcode options.
-	 * @param array  $pcp_gl_id shortcode id.
+	 * @param array  $shortcode_id shortcode id.
 	 * @param array  $on_screen screen type.
 	 */
-	public static function pcp_pagination_bar( $loop, $view_options, $pcp_gl_id, $on_screen = null ) {
+	public static function pcp_pagination_bar( $loop, $view_options, $shortcode_id, $on_screen = null ) {
 		// $posts_found;
 		$posts_found   = $loop->found_posts;
 		$post_offset   = isset( $view_options['pcp_post_offset'] ) ? $view_options['pcp_post_offset'] : 0;
@@ -318,7 +310,8 @@ class SP_PC_HTML {
 		}
 		$big = 999999999; // need an unlikely integer.
 		if ( $pages > 1 ) {
-			$paged_var    = 'paged' . $pcp_gl_id;
+			$paged_var = 'paged' . $shortcode_id;
+			// phpcs:ignore WordPress.Security.NonceVerification -- read-only operation, so can safely ignore it.
 			$page_current = ( ! empty( $_GET[ "$paged_var" ] ) ) ? sanitize_text_field( wp_unslash( $_GET[ "$paged_var" ] ) ) : 1;
 			$page_links   = paginate_links(
 				array(

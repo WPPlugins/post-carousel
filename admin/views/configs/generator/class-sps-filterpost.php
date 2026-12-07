@@ -25,14 +25,19 @@ class SPS_FilterPost {
 			$prefix,
 			array(
 				'title'  => __( 'Filter content', 'post-carousel' ),
-				'icon'   => 'fa fa-filter',
+				'icon'   => 'sps-icon-filter',
 				'fields' => array(
 					array(
 						'id'            => 'pcp_select_post_type',
 						'type'          => 'select',
 						'title'         => __( 'Post Type(s)', 'post-carousel' ),
 						'subtitle'      => __( 'Select post type(s).', 'post-carousel' ),
-						'desc'          => __( 'To filter custom post type (product, portfolio, event...), <a href="https://smartpostshow.com/" target="_blank"><strong>Upgrade To Pro!</strong></a>', 'post-carousel' ),
+						'desc'          => sprintf(
+							/* translators: 1: start link and strong tag, 2: close tags. */
+							__( 'To filter custom post type (product, portfolio, event...), %1$sUpgrade To Pro!%2$s', 'post-carousel' ),
+							'<a href="https://wpsmartpost.com/pricing/?ref=1" target="_blank"><strong>',
+							'</strong></a>'
+						),
 						'options'       => array(
 							'post'               => __( 'Posts', 'post-carousel' ),
 							'page'               => __( 'Pages', 'post-carousel' ),
@@ -46,23 +51,6 @@ class SPS_FilterPost {
 						'attributes'    => array(
 							'style' => 'min-width: 150px;',
 						),
-					),
-					array(
-						'id'         => 'pcp_select_filter_product_type',
-						'type'       => 'select',
-						'title'      => __( 'Filter Products', 'post-carousel' ),
-						'subtitle'   => __( 'Select a product type for filtering.', 'post-carousel' ),
-						'options'    => array(
-							'recent'       => __( 'Recent', 'post-carousel' ),
-							'featured'     => __( 'Featured (Pro)', 'post-carousel' ),
-							'on_sale'      => __( 'On Sale (Pro)', 'post-carousel' ),
-							'best_selling' => __( 'Best Selling (Pro)', 'post-carousel' ),
-							'top_rated'    => __( 'Top Rated (Pro)', 'post-carousel' ),
-							'out_of_stock' => __( 'Out of Stock (Pro)', 'post-carousel' ),
-							'none'         => __( 'None of Above (Pro)', 'post-carousel' ),
-						),
-						'default'    => 'Recent',
-						'dependency' => array( 'pcp_select_post_type', '==', 'product' ),
 					),
 					array(
 						'type'    => 'subheading',
@@ -124,6 +112,7 @@ class SPS_FilterPost {
 						'title'    => __( 'Limit', 'post-carousel' ),
 						'type'     => 'spinner',
 						'subtitle' => __( 'Number of total items to display. Leave it empty to show all found items.', 'post-carousel' ),
+						'sanitize' => 'spf_pcp_sanitize_number_field',
 						'default'  => '20',
 						'min'      => 1,
 					),
@@ -135,25 +124,25 @@ class SPS_FilterPost {
 						'id'       => 'pcp_advanced_filter',
 						'type'     => 'checkbox',
 						'class'    => 'spf_column_2 pcp_advanced_filter',
-						'title'    => __( 'Filter by', 'post-carousel' ),
+						'title'    => __( 'Filter By', 'post-carousel' ),
 						'subtitle' => __( 'Check the option(s) to filter by.', 'post-carousel' ),
 						'options'  => array(
-							'taxonomy'     => __( 'Taxonomy', 'post-carousel' ),
+							'taxonomy'     => __( 'Taxonomy (Categories, Tags...)', 'post-carousel' ),
 							'author'       => __( 'Author', 'post-carousel' ),
 							'sortby'       => __( 'Sort By', 'post-carousel' ),
-							'custom_field' => __( 'Custom Fields (Pro)', 'post-carousel' ),
 							'status'       => __( 'Status', 'post-carousel' ),
-							'date'         => __( 'Date (Pro)', 'post-carousel' ),
 							'keyword'      => __( 'Keyword', 'post-carousel' ),
+							'custom_field' => __( 'Custom Fields (Pro)', 'post-carousel' ),
+							'date'         => __( 'Date (Pro)', 'post-carousel' ),
 						),
 					),
 					array(
 						'id'         => 'pcp_filter_by_taxonomy',
 						'type'       => 'accordion',
-						'class'      => 'padding-t-0 pcp-opened-accordion',
+						'class'      => 'padding-t-0 pcp-opened-accordion filter_by_style',
 						'accordions' => array(
 							array(
-								'title'  => __( 'Taxonomy', 'post-carousel' ),
+								'title'  => __( 'Taxonomy (Categories, Tags...)', 'post-carousel' ),
 								'icon'   => 'fa fa-folder-open',
 								'fields' => array(
 									// The Group Fields.
@@ -166,7 +155,7 @@ class SPS_FilterPost {
 											array(
 												'id'      => 'pcp_select_taxonomy',
 												'type'    => 'select',
-												'title'   => __( 'Select Taxonomy', 'post-carousel' ),
+												'title'   => __( 'Taxonomy Type', 'post-carousel' ),
 												'class'   => 'sp_pcp_post_taxonomy',
 												'options' => 'taxonomy',
 												'query_args' => array(
@@ -190,6 +179,7 @@ class SPS_FilterPost {
 												'empty_message' => __( 'No terms found.', 'post-carousel' ),
 												'placeholder' => __( 'Select Term(s)', 'post-carousel' ),
 												'chosen'   => true,
+												'dependency' => array( 'pcp_select_taxonomy', '!=', '' ),
 											),
 											array(
 												'id'      => 'pcp_taxonomy_term_operator',
@@ -201,13 +191,29 @@ class SPS_FilterPost {
 													'NOT IN' => __( 'NOT IN', 'post-carousel' ),
 												),
 												'default' => 'IN',
-												'help'    => __( 'IN - Show posts which associate with one or more terms<br>AND - Show posts which match all terms<br>NOT IN - Show posts which don\'t match the terms', 'post-carousel' ),
+												'help'    => sprintf(
+													/* translators: 1: br tag. */
+													__( 'IN - Show posts which associate with one or more terms%1$sAND - Show posts which match all terms%1$sNOT IN - Show posts which don\'t match the terms', 'post-carousel' ),
+													'<br>'
+												),
+												'dependency' => array( 'pcp_select_taxonomy', '!=', '' ),
 											),
 											array(
 												'id'    => 'add_filter_post',
 												'class' => 'pcp_disabled',
 												'type'  => 'checkbox',
 												'title' => __( 'Add to Ajax Live Filters (Pro)', 'post-carousel' ),
+												'dependency' => array( 'pcp_select_taxonomy', '!=', '' ),
+											),
+											array(
+												'type'    => 'notice',
+												'class'   => 'taxonomy-ajax-filter-notice',
+												'content' => sprintf(
+													/* translators: 1: start link and strong tag, 2: close tags. */
+													__( 'To allow visitors to Filter, Search, and Sort on the front end, %1$sUpgrade To Pro!%2$s', 'post-carousel' ),
+													'<a href="https://wpsmartpost.com/pricing/?ref=1" target="_blank"><b>',
+													'</b></a>'
+												),
 											),
 
 										),
@@ -233,7 +239,7 @@ class SPS_FilterPost {
 					array(
 						'id'         => 'pcp_filter_by_author',
 						'type'       => 'accordion',
-						'class'      => 'padding-t-0 pcp-opened-accordion',
+						'class'      => 'padding-t-0 pcp-opened-accordion filter_by_style',
 						'accordions' => array(
 							array(
 								'title'  => 'Author',
@@ -259,7 +265,7 @@ class SPS_FilterPost {
 					array(
 						'id'         => 'pcp_filter_by_order',
 						'type'       => 'accordion',
-						'class'      => 'padding-t-0 pcp-opened-accordion',
+						'class'      => 'padding-t-0 pcp-opened-accordion filter_by_style',
 						'accordions' => array(
 							array(
 								'title'  => 'Sort By',
@@ -303,7 +309,7 @@ class SPS_FilterPost {
 					array(
 						'id'         => 'pcp_filter_by_status',
 						'type'       => 'accordion',
-						'class'      => 'padding-t-0 pcp-opened-accordion',
+						'class'      => 'padding-t-0 pcp-opened-accordion filter_by_style',
 						'accordions' => array(
 							array(
 								'title'  => __( 'Status', 'post-carousel' ),
@@ -325,7 +331,7 @@ class SPS_FilterPost {
 					array(
 						'id'         => 'pcp_filter_by_keyword',
 						'type'       => 'accordion',
-						'class'      => 'padding-t-0 pcp-opened-accordion',
+						'class'      => 'padding-t-0 pcp-opened-accordion filter_by_style',
 						'accordions' => array(
 							array(
 								'title'  => __( 'Keyword', 'post-carousel' ),
@@ -342,6 +348,12 @@ class SPS_FilterPost {
 							),
 						),
 						'dependency' => array( 'pcp_advanced_filter', 'not-any', 'taxonomy,author,custom_field,sortby,date,status' ),
+					),
+					array(
+						'type'       => 'subheading',
+						'class'      => 'pcp_padding_for_filter',
+						'content'    => ' ',
+						'dependency' => array( 'pcp_advanced_filter', 'any', 'taxonomy,author,custom_field,sortby,date,status,keyword' ),
 					),
 				),
 			)

@@ -8,6 +8,10 @@
  * @since 2.2.0
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 /**
  * Post views helper method.
  *
@@ -156,8 +160,7 @@ class SP_PC_Functions {
 					echo wp_kses_post( $meta_tag_start );
 					?>
 					<i class="fa fa-calendar"></i>
-
-<time class="entry-date published updated"><?php echo esc_html( get_the_date() ); ?></time>
+					<time class="entry-date published updated"><?php echo esc_html( get_the_date() ); ?></time>
 					<?php
 					echo wp_kses_post( $meta_tag_end );
 					break;
@@ -233,15 +236,15 @@ class SP_PC_Functions {
 	/**
 	 * Get view option from view ID
 	 *
-	 * @param string $pcp_gl_id ID of custom field.
+	 * @param string $shortcode_id ID of custom field.
 	 *
 	 * @return array
 	 */
-	public static function view_options( $pcp_gl_id ) {
-		if ( ! $pcp_gl_id ) {
+	public static function view_options( $shortcode_id ) {
+		if ( ! $shortcode_id ) {
 			return;
 		}
-		$view_options = get_post_meta( $pcp_gl_id, 'sp_pcp_view_options', true );
+		$view_options = get_post_meta( $shortcode_id, 'sp_pcp_view_options', true );
 		return $view_options;
 	}
 
@@ -253,11 +256,10 @@ class SP_PC_Functions {
 	 * @param mixed|null $assign       The value to assign if setting is not found.
 	 */
 	public static function pcp_metabox_value( $field, $array_to_get = null, $assign = null ) {
-		global $pcp_gl_id;
+		global $shortcode_id;
 		if ( empty( $array_to_get ) ) {
-			$array_to_get = self::view_options( $pcp_gl_id );
+			$array_to_get = self::view_options( $shortcode_id );
 		}
 		return isset( $array_to_get[ $field ] ) ? $array_to_get[ $field ] : $assign;
 	}
-
 }

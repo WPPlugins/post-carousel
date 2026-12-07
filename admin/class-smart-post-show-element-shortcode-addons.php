@@ -7,6 +7,12 @@
  * @subpackage  Smart_Post_Show/admin
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
+use SmartPostShow\Blocks\Helper;
+
 /**
  * Smart_Post_Show_Free_Element_Shortcode_Addons main class.
  */
@@ -21,7 +27,7 @@ class Smart_Post_Show_Free_Element_Shortcode_Addons {
 	 *
 	 * @var Smart_Post_Show_Free_Element_Shortcode_Addons The single instance of the class.
 	 */
-	private static $_instance = null;
+	private static $instance = null;
 
 	/**
 	 * Script and style suffix
@@ -46,11 +52,10 @@ class Smart_Post_Show_Free_Element_Shortcode_Addons {
 	 */
 	public static function instance() {
 
-		if ( is_null( self::$_instance ) ) {
-			self::$_instance = new self();
+		if ( is_null( self::$instance ) ) {
+			self::$instance = new self();
 		}
-		return self::$_instance;
-
+		return self::$instance;
 	}
 
 	/**
@@ -61,9 +66,9 @@ class Smart_Post_Show_Free_Element_Shortcode_Addons {
 	 * @access public
 	 */
 	public function __construct() {
-		$this->suffix = ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) || ( defined( 'WP_DEBUG' ) && WP_DEBUG ) ? '' : '.min';
 		$this->on_plugins_loaded();
-		add_action( 'wp_enqueue_scripts', array( $this, 'smart_post_show_free_addons_enqueue_scripts' ) );
+		add_action( 'elementor/preview/enqueue_styles', array( $this, 'smart_post_show_free_addons_enqueue_style' ) );
+		add_action( 'elementor/preview/enqueue_scripts', array( $this, 'smart_post_show_free_addons_enqueue_scripts' ) );
 		add_action( 'elementor/editor/before_enqueue_scripts', array( $this, 'smart_post_show_free_addons_icon' ) );
 	}
 
@@ -78,7 +83,7 @@ class Smart_Post_Show_Free_Element_Shortcode_Addons {
 	}
 
 	/**
-	 * Register the JavaScript for the elementor block area.
+	 * Enqueue the JavaScript for the elementor block area.
 	 *
 	 * @since    2.2.5
 	 */
@@ -96,8 +101,32 @@ class Smart_Post_Show_Free_Element_Shortcode_Addons {
 		 * class.
 		 */
 
-		wp_enqueue_script( 'pcp_swiper', SP_PC_URL . 'public/assets/js/swiper-bundle' . $this->suffix . '.js', array( 'jquery' ), SP_PC_VERSION, true );
-		wp_enqueue_script( 'pcp_script', SP_PC_URL . 'public/assets/js/scripts' . $this->suffix . '.js', array( 'jquery' ), SP_PC_VERSION, true );
+		wp_enqueue_script( 'pcp_swiper' );
+		wp_enqueue_script( 'pcp_script' );
+		wp_enqueue_script( 'sp_smart_post_build_script' );
+	}
+	/**
+	 * Enqueue styles for the elementor block area.
+	 *
+	 * @since    2.2.5
+	 */
+	public function smart_post_show_free_addons_enqueue_style() {
+
+		/**
+		 * This function is provided for demonstration purposes only.
+		 *
+		 * An instance of this class should be passed to the run() function
+		 * defined in Smart_Post_Show_Free_Loader as all of the hooks are defined
+		 * in that particular class.
+		 *
+		 * The Smart_Post_Show_Free_Loader will then create the relationship
+		 * between the defined hooks and the functions defined in this
+		 * class.
+		 */
+		wp_enqueue_style( 'font-awesome' );
+		wp_enqueue_style( 'pcp_swiper' );
+		wp_enqueue_style( 'pcp_fonttello_icon' );
+		wp_enqueue_style( 'pcp-style' );
 	}
 
 	/**
@@ -147,8 +176,15 @@ class Smart_Post_Show_Free_Element_Shortcode_Addons {
 		require_once SP_PC_PATH . 'admin/ElementAddons/Shortcode_Widget.php';
 		\Elementor\Plugin::instance()->widgets_manager->register( new Shortcode_Widget() );
 
-	}
+		$integration_options = Helper::get_integration_options();
 
+		$elementor_integration = $integration_options['elementor'] ?? false;
+
+		if ( $elementor_integration ) {
+			require_once SP_PC_PATH . 'admin/ElementAddons/Smart_Post_Show_Template_Widget.php';
+			\Elementor\Plugin::instance()->widgets_manager->register( new Smart_Post_Show_Template_Widget() );
+		}
+	}
 }
 
 Smart_Post_Show_Free_Element_Shortcode_Addons::instance();

@@ -1,0 +1,65 @@
+// select field modified css
+.sp-smart-post-tab-panel {
+  .sp-smart-post-select-field {
+    &.sp-smart-post-d-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .sp-smart-post-header {
+      display: flex;
+      align-items: center;
+      .sp-smart-post-select-component-title {
+        margin-right: 8px;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 20px;
+        text-align: left;
+      }
+    }
+  }
+}
+.sp-smart-post-select-field {
+  &.h-32 {
+    .components-select-control__input {
+      max-height: 32px !important;  
+      min-height: 32px !important;
+      height: 32px !important;
+      text-transform: capitalize;
+    }
+  }
+  // .components-select-control__input {
+  //   text-transform: capitalize;
+  // }
+}
+
+// WP 7.2: core draws a detached focus ring (outline with offset) on the select
+// backdrop. Replace it with a brand-colour border so focus stays visible.
+.sp-smart-post-select-field .components-select-control.custom-select-control {
+  .components-select-control__input:focus,
+  .components-select-control__input:focus-visible {
+    box-shadow: none;
+    outline: none;
+  }
+
+  .components-input-control__container:focus-within .components-input-control__backdrop {
+    box-shadow: none;
+    outline: none;
+    // !important: typography controls force `border-color: #ccc !important` on
+    // the backdrop, which would otherwise leave these selects with no focus cue.
+    border-color: var(--sp-smart-primary-2-600, #641dd7) !important;
+  }
+}
+
+.sp-is-pro {
+  .sp-smart-pro-text {
+    margin-left: 0;
+  }
+  .sp-smart-post-header{
+    color: #00000080;
+  }
+  .components-select-control {
+    opacity: .6;
+    pointer-events: none;
+  }
+}

@@ -53,7 +53,9 @@ if ( ! class_exists( 'SP_PC_Field_sortable' ) ) {
 			if ( ! empty( $this->value ) ) {
 
 				foreach ( $this->value as $key => $value ) {
-					$pre_sortby[ $key ] = $pre_fields[ $key ];
+					if ( isset( $pre_fields[ $key ] ) ) {
+						$pre_sortby[ $key ] = $pre_fields[ $key ];
+					}
 				}
 			} else {
 
@@ -66,7 +68,7 @@ if ( ! class_exists( 'SP_PC_Field_sortable' ) ) {
 
 				echo '<div class="spf--sortable-item">';
 
-				echo '<div class="spf--sortable-content">';
+				echo '<div class="spf--sortable-content spf--sortable-helper">';
 
 				$field_default = ( isset( $this->field['default'][ $key ] ) ) ? $this->field['default'][ $key ] : '';
 				$field_value   = ( isset( $this->value[ $key ] ) ) ? $this->value[ $key ] : $field_default;
@@ -76,7 +78,7 @@ if ( ! class_exists( 'SP_PC_Field_sortable' ) ) {
 
 				echo '</div>';
 
-				echo '<div class="spf--sortable-helper"><i class="fa fa-arrows"></i></div>';
+				// echo '<div class="spf--sortable-helper"><i class="fa fa-arrows"></i></div>';
 
 				echo '</div>';
 
@@ -85,7 +87,6 @@ if ( ! class_exists( 'SP_PC_Field_sortable' ) ) {
 			echo '</div>';
 
 			echo wp_kses_post( $this->field_after() );
-
 		}
 
 		/**
@@ -98,8 +99,6 @@ if ( ! class_exists( 'SP_PC_Field_sortable' ) ) {
 			if ( ! wp_script_is( 'jquery-ui-sortable' ) ) {
 				wp_enqueue_script( 'jquery-ui-sortable' );
 			}
-
 		}
-
 	}
 }

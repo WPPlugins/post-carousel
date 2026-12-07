@@ -522,9 +522,11 @@
 					$content = $title.next()
 
 				if ($icon.hasClass('fa-angle-right')) {
-					$icon.removeClass('fa-angle-right').addClass('fa-angle-down')
+					$icon.removeClass('fa-angle-right').addClass('fa-angle-down');
+					$title.toggleClass('expanded')
 				} else {
-					$icon.removeClass('fa-angle-down').addClass('fa-angle-right')
+					$icon.removeClass('fa-angle-down').addClass('fa-angle-right');
+					$title.toggleClass('expanded')
 				}
 
 				if (!$content.data('opened')) {
@@ -561,7 +563,10 @@
 					helper: 'original',
 					handle: '.spf--sortable-helper',
 					cursor: 'move',
-					placeholder: 'widget-placeholder'
+					placeholder: 'widget-placeholder',
+					items: '.spf--sortable-item:not(:nth-child(5),:nth-child(6))'
+					// cancel: '.spf--sortable-item:nth-child(5),.spf--sortable-item:nth-child(5)' // ⛔ disable last item
+
 					// update: function( event, ui ) {
 					//   $sortable.spf_customizer_refresh();
 					// }
@@ -571,7 +576,8 @@
 					axis: 'y',
 					helper: 'original',
 					cursor: 'move',
-					placeholder: 'widget-placeholder'
+					placeholder: 'widget-placeholder',
+					items: '.spf--sortable-item:not(:nth-child(5),:nth-child(6))'
 					// update: function( event, ui ) {
 					//   $sortable.spf_customizer_refresh();
 					// }
@@ -583,60 +589,71 @@
 	}
 
 	//
-	// Field: code_editor
+	// Field: code_editor - Using WP Code Editor.
 	//
 	$.fn.spf_field_code_editor = function () {
 		return this.each(function () {
-			if (typeof CodeMirror !== 'function') {
-				return
+			if (typeof wp === 'undefined' || typeof wp.codeEditor === 'undefined') {
+				return;
 			}
 
 			var $this = $(this),
 				$textarea = $this.find('textarea'),
-				$inited = $this.find('.CodeMirror'),
-				data_editor = $textarea.data('editor')
+				settings = $textarea.data('editor') || {};
 
-			if ($inited.length) {
-				$inited.remove()
+			// Merge with WP defaults
+			var editorSettings = wp.codeEditor.defaultSettings ? _.clone(wp.codeEditor.defaultSettings) : {};
+			editorSettings.codemirror = _.extend(
+				{},
+				editorSettings.codemirror,
+				settings
+			);
+
+			// Initialize editor
+			var editor = wp.codeEditor.initialize($textarea[0], editorSettings);
+			//editor.codemirror.setOption('theme', 'monokai');
+			// Sync changes back to textarea
+			editor.codemirror.on('change', function () {
+				$textarea.val(editor.codemirror.getValue()).trigger('change');
+			});
+		});
+	};
+
+
+	//
+	// Field: tabbed
+	//
+	$.fn.spf_field_tabbed = function () {
+		return this.each(function () {
+			var $this = $(this),
+				$links = $this.find('.spf-tabbed-nav a'),
+				$sections = $this.find('.spf-tabbed-section');
+
+			$links.on('click', function (e) {
+				e.preventDefault();
+
+				var $link = $(this),
+					index = $link.index(),
+					$section = $sections.eq(index);
+
+				// Store the active tab index in a cookie
+				SP_PC.helper.set_cookie('activeTabIndex', index);
+
+				$link.addClass('spf-tabbed-active').siblings().removeClass('spf-tabbed-active');
+				$section.spf_reload_script();
+				$section.removeClass('hidden').siblings().addClass('hidden');
+			});
+			// Check if there's a stored active tab index in the cookie
+			var activeTabIndex = SP_PC.helper.get_cookie('activeTabIndex');
+			// Check if the cookie exists
+			if (activeTabIndex !== null) {
+				$links.eq(activeTabIndex).trigger('click');
+			} else {
+				$links.first().trigger('click');
 			}
 
-			var interval = setInterval(function () {
-				if ($this.is(':visible')) {
-					var code_editor = CodeMirror.fromTextArea($textarea[0], data_editor)
-
-					// load code-mirror theme css.
-					if (
-						data_editor.theme !== 'default' &&
-						SP_PC.vars.code_themes.indexOf(data_editor.theme) === -1
-					) {
-						var $cssLink = $('<link>')
-
-						$('#spf-codemirror-css').after($cssLink)
-
-						$cssLink.attr({
-							rel: 'stylesheet',
-							id: 'spf-codemirror-' + data_editor.theme + '-css',
-							href:
-								data_editor.cdnURL + '/theme/' + data_editor.theme + '.min.css',
-							type: 'text/css',
-							media: 'all'
-						})
-
-						SP_PC.vars.code_themes.push(data_editor.theme)
-					}
-
-					CodeMirror.modeURL = data_editor.cdnURL + '/mode/%N/%N.min.js'
-					CodeMirror.autoLoadMode(code_editor, data_editor.mode)
-
-					code_editor.on('change', function (editor, event) {
-						$textarea.val(code_editor.getValue()).trigger('change')
-					})
-
-					clearInterval(interval)
-				}
-			})
-		})
-	}
+		});
+	};
 
 	//
 	// Field: fieldset
@@ -708,8 +725,8 @@
 				animate: false,
 				heightStyle: 'content',
 				icons: {
-					header: 'spf-cloneable-header-icon fa fa-angle-right',
-					activeHeader: 'spf-cloneable-header-icon fa fa-angle-down'
+					header: 'spf-cloneable-header-icon',
+					activeHeader: 'spf-cloneable-header-icon'
 				},
 				activate: function (event, ui) {
 					var $panel = ui.newPanel
@@ -717,16 +734,19 @@
 
 					if ($panel.length && !$panel.data('opened')) {
 						var $fields = $panel.children()
-						var $first = $fields
-							.first()
-							.find('select')
-							.first()
+						var $first = $fields.first().find('select').first()
 						var $title = $header.find('.spf-cloneable-value')
-
+						var $title_value = $first.children("option").filter(":selected").text();
+						if ($title_value == 'Select Taxonomy') {
+							$title_value = 'Taxonomy';
+						}
+						$title.text($title_value);
 						$first.on('change', function (event) {
-							//$title.text( $first.children("option").filter(":selected").text() );
-							$title.text($first.val())
-						})
+							$title.text($first.val());
+							if ($title.text($first.val())) {
+								$title.text($first.children("option").filter(":selected").text());
+							}
+						});
 
 						$panel.spf_reload_script()
 						$panel.data('opened', true)
@@ -1152,516 +1172,6 @@
 	}
 
 	//
-	// Field: typography
-	//
-	$.fn.spf_field_typography = function () {
-		return this.each(function () {
-			var base = this
-			var $this = $(this)
-			var loaded_fonts = []
-			var webfonts = spf_typography_json.webfonts
-			var googlestyles = spf_typography_json.googlestyles
-			var defaultstyles = spf_typography_json.defaultstyles
-
-			//
-			//
-			// Sanitize google font subset
-			base.sanitize_subset = function (subset) {
-				subset = subset.replace('-ext', ' Extended')
-				subset = subset.charAt(0).toUpperCase() + subset.slice(1)
-				return subset
-			}
-
-			//
-			//
-			// Sanitize google font styles (weight and style)
-			base.sanitize_style = function (style) {
-				return googlestyles[style] ? googlestyles[style] : style
-			}
-
-			//
-			//
-			// Load google font
-			base.load_google_font = function (font_family, weight, style) {
-				if (font_family && typeof WebFont === 'object') {
-					weight = weight ? weight.replace('normal', '') : ''
-					style = style ? style.replace('normal', '') : ''
-
-					if (weight || style) {
-						font_family = font_family + ':' + weight + style
-					}
-
-					if (loaded_fonts.indexOf(font_family) === -1) {
-						WebFont.load({ google: { families: [font_family] } })
-					}
-
-					loaded_fonts.push(font_family)
-				}
-			}
-
-			//
-			//
-			// Append select options
-			base.append_select_options = function (
-				$select,
-				options,
-				condition,
-				type,
-				is_multi
-			) {
-				$select
-					.find('option')
-					.not(':first')
-					.remove()
-
-				var opts = ''
-
-				$.each(options, function (key, value) {
-					var selected
-					var name = value
-
-					// is_multi
-					if (is_multi) {
-						selected =
-							condition && condition.indexOf(value) !== -1 ? ' selected' : ''
-					} else {
-						selected = condition && condition === value ? ' selected' : ''
-					}
-
-					if (type === 'subset') {
-						name = base.sanitize_subset(value)
-					} else if (type === 'style') {
-						name = base.sanitize_style(value)
-					}
-
-					opts +=
-						'<option value="' +
-						value +
-						'"' +
-						selected +
-						'>' +
-						name +
-						'</option>'
-				})
-
-				$select
-					.append(opts)
-					.trigger('spf.change')
-					.trigger('chosen:updated')
-			}
-
-			base.init = function () {
-				//
-				//
-				// Constants
-				var selected_styles = []
-				var $typography = $this.find('.spf--typography')
-				var $type = $this.find('.spf--type')
-				var $styles = $this.find('.spf--block-font-style')
-				var unit = $typography.data('unit')
-				var exclude_fonts = $typography.data('exclude')
-					? $typography.data('exclude').split(',')
-					: []
-
-				//
-				//
-				// Chosen init
-				if ($this.find('.spf--chosen').length) {
-					var $chosen_selects = $this.find('select')
-
-					$chosen_selects.each(function () {
-						var $chosen_select = $(this),
-							$chosen_inited = $chosen_select.parent().find('.chosen-container')
-
-						if ($chosen_inited.length) {
-							$chosen_inited.remove()
-						}
-
-						$chosen_select.chosen({
-							allow_single_deselect: true,
-							disable_search_threshold: 15,
-							width: '100%'
-						})
-					})
-				}
-
-				//
-				//
-				// Font family select
-				var $font_family_select = $this.find('.spf--font-family')
-				var first_font_family = $font_family_select.val()
-
-				// Clear default font family select options
-				$font_family_select
-					.find('option')
-					.not(':first-child')
-					.remove()
-
-				var opts = ''
-
-				$.each(webfonts, function (type, group) {
-					// Check for exclude fonts
-					if (exclude_fonts && exclude_fonts.indexOf(type) !== -1) {
-						return
-					}
-
-					opts += '<optgroup label="' + group.label + '">'
-
-					$.each(group.fonts, function (key, value) {
-						// use key if value is object
-						value = typeof value === 'object' ? key : value
-						var selected = value === first_font_family ? ' selected' : ''
-						opts +=
-							'<option value="' +
-							value +
-							'" data-type="' +
-							type +
-							'"' +
-							selected +
-							'>' +
-							value +
-							'</option>'
-					})
-
-					opts += '</optgroup>'
-				})
-
-				// Append google font select options
-				$font_family_select.append(opts).trigger('chosen:updated')
-
-				//
-				//
-				// Font style select
-				var $font_style_block = $this.find('.spf--block-font-style')
-
-				if ($font_style_block.length) {
-					var $font_style_select = $this.find('.spf--font-style-select')
-					var first_style_value = $font_style_select.val()
-						? $font_style_select.val().replace(/normal/g, '')
-						: ''
-
-					//
-					// Font Style on on change listener
-					$font_style_select.on('change spf.change', function (event) {
-						var style_value = $font_style_select.val()
-
-						// set a default value
-						if (
-							!style_value &&
-							selected_styles &&
-							selected_styles.indexOf('normal') === -1
-						) {
-							style_value = selected_styles[0]
-						}
-
-						// set font weight, for eg. replacing 800italic to 800
-						var font_normal =
-							style_value &&
-								style_value !== 'italic' &&
-								style_value === 'normal'
-								? 'normal'
-								: ''
-						var font_weight =
-							style_value &&
-								style_value !== 'italic' &&
-								style_value !== 'normal'
-								? style_value.replace('italic', '')
-								: font_normal
-						var font_style =
-							style_value && style_value.substr(-6) === 'italic' ? 'italic' : ''
-
-						$this.find('.spf--font-weight').val(font_weight)
-						$this.find('.spf--font-style').val(font_style)
-					})
-
-					//
-					//
-					// Extra font style select
-					var $extra_font_style_block = $this.find('.spf--block-extra-styles')
-
-					if ($extra_font_style_block.length) {
-						var $extra_font_style_select = $this.find('.spf--extra-styles')
-						var first_extra_style_value = $extra_font_style_select.val()
-					}
-				}
-
-				//
-				//
-				// Subsets select
-				var $subset_block = $this.find('.spf--block-subset')
-				if ($subset_block.length) {
-					var $subset_select = $this.find('.spf--subset')
-					var first_subset_select_value = $subset_select.val()
-					var subset_multi_select = $subset_select.data('multiple') || false
-				}
-
-				//
-				//
-				// Backup font family
-				var $backup_font_family_block = $this.find(
-					'.spf--block-backup-font-family'
-				)
-
-				//
-				//
-				// Font Family on Change Listener
-				$font_family_select
-					.on('change spf.change', function (event) {
-						// Hide subsets on change
-						if ($subset_block.length) {
-							$subset_block.addClass('hidden')
-						}
-
-						// Hide extra font style on change
-						if ($extra_font_style_block.length) {
-							$extra_font_style_block.addClass('hidden')
-						}
-
-						// Hide backup font family on change
-						if ($backup_font_family_block.length) {
-							$backup_font_family_block.addClass('hidden')
-						}
-
-						var $selected = $font_family_select.find(':selected')
-						var value = $selected.val()
-						var type = $selected.data('type')
-
-						if (type && value) {
-							// Show backup fonts if font type google or custom
-							if (
-								(type === 'google' || type === 'custom') &&
-								$backup_font_family_block.length
-							) {
-								$backup_font_family_block.removeClass('hidden')
-							}
-
-							// Appending font style select options
-							if ($font_style_block.length) {
-								// set styles for multi and normal style selectors
-								var styles = defaultstyles
-
-								// Custom or gogle font styles
-								if (type === 'google' && webfonts[type].fonts[value][0]) {
-									styles = webfonts[type].fonts[value][0]
-								} else if (type === 'custom' && webfonts[type].fonts[value]) {
-									styles = webfonts[type].fonts[value]
-								}
-
-								selected_styles = styles
-
-								// Set selected style value for avoid load errors
-								var set_auto_style =
-									styles.indexOf('normal') !== -1 ? 'normal' : styles[0]
-								var set_style_value =
-									first_style_value && styles.indexOf(first_style_value) !== -1
-										? first_style_value
-										: set_auto_style
-
-								// Append style select options
-								base.append_select_options(
-									$font_style_select,
-									styles,
-									set_style_value,
-									'style'
-								)
-
-								// Clear first value
-								first_style_value = false
-
-								// Show style select after appended
-								$font_style_block.removeClass('hidden')
-
-								// Appending extra font style select options
-								if (
-									type === 'google' &&
-									$extra_font_style_block.length &&
-									styles.length > 1
-								) {
-									// Append extra-style select options
-									base.append_select_options(
-										$extra_font_style_select,
-										styles,
-										first_extra_style_value,
-										'style',
-										true
-									)
-
-									// Clear first value
-									first_extra_style_value = false
-
-									// Show style select after appended
-									$extra_font_style_block.removeClass('hidden')
-								}
-							}
-
-							// Appending google fonts subsets select options
-							if (
-								type === 'google' &&
-								$subset_block.length &&
-								webfonts[type].fonts[value][1]
-							) {
-								var subsets = webfonts[type].fonts[value][1]
-								var set_auto_subset =
-									subsets.length < 2 && subsets[0] !== 'latin' ? subsets[0] : ''
-								var set_subset_value =
-									first_subset_select_value &&
-										subsets.indexOf(first_subset_select_value) !== -1
-										? first_subset_select_value
-										: set_auto_subset
-
-								// check for multiple subset select
-								set_subset_value =
-									subset_multi_select && first_subset_select_value
-										? first_subset_select_value
-										: set_subset_value
-
-								base.append_select_options(
-									$subset_select,
-									subsets,
-									set_subset_value,
-									'subset',
-									subset_multi_select
-								)
-
-								first_subset_select_value = false
-
-								$subset_block.removeClass('hidden')
-							}
-						} else {
-							// Clear Styles
-							$styles.find(':input').val('')
-
-							// Clear subsets options if type and value empty
-							if ($subset_block.length) {
-								$subset_select
-									.find('option')
-									.not(':first-child')
-									.remove()
-								$subset_select.trigger('chosen:updated')
-							}
-
-							// Clear font styles options if type and value empty
-							if ($font_style_block.length) {
-								$font_style_select
-									.find('option')
-									.not(':first-child')
-									.remove()
-								$font_style_select.trigger('chosen:updated')
-							}
-						}
-
-						// Update font type input value
-						$type.val(type)
-					})
-					.trigger('spf.change')
-
-				//
-				//
-				// Preview
-				var $preview_block = $this.find('.spf--block-preview')
-
-				if ($preview_block.length) {
-					var $preview = $this.find('.spf--preview')
-
-					// Set preview styles on change
-					$this.on(
-						'change',
-						SP_PC.helper.debounce(function (event) {
-							$preview_block.removeClass('hidden')
-
-							var font_family = $font_family_select.val(),
-								font_weight = $this.find('.spf--font-weight').val(),
-								font_style = $this.find('.spf--font-style').val(),
-								font_size = $this.find('.spf--font-size').val(),
-								font_variant = $this.find('.spf--font-variant').val(),
-								line_height = $this.find('.spf--line-height').val(),
-								text_align = $this.find('.spf--text-align').val(),
-								text_transform = $this.find('.spf--text-transform').val(),
-								text_decoration = $this.find('.spf--text-decoration').val(),
-								text_color = $this.find('.spf--color').val(),
-								word_spacing = $this.find('.spf--word-spacing').val(),
-								letter_spacing = $this.find('.spf--letter-spacing').val(),
-								custom_style = $this.find('.spf--custom-style').val(),
-								type = $this.find('.spf--type').val()
-
-							if (type === 'google') {
-								base.load_google_font(font_family, font_weight, font_style)
-							}
-
-							var properties = {}
-
-							if (font_family) {
-								properties.fontFamily = font_family
-							}
-							if (font_weight) {
-								properties.fontWeight = font_weight
-							}
-							if (font_style) {
-								properties.fontStyle = font_style
-							}
-							if (font_variant) {
-								properties.fontVariant = font_variant
-							}
-							if (font_size) {
-								properties.fontSize = font_size + unit
-							}
-							if (line_height) {
-								properties.lineHeight = line_height + unit
-							}
-							if (letter_spacing) {
-								properties.letterSpacing = letter_spacing + unit
-							}
-							if (word_spacing) {
-								properties.wordSpacing = word_spacing + unit
-							}
-							if (text_align) {
-								properties.textAlign = text_align
-							}
-							if (text_transform) {
-								properties.textTransform = text_transform
-							}
-							if (text_decoration) {
-								properties.textDecoration = text_decoration
-							}
-							if (text_color) {
-								properties.color = text_color
-							}
-
-							$preview.removeAttr('style')
-
-							// Customs style attribute
-							if (custom_style) {
-								$preview.attr('style', custom_style)
-							}
-
-							$preview.css(properties)
-						}, 100)
-					)
-
-					// Preview black and white backgrounds trigger
-					$preview_block.on('click', function () {
-						$preview.toggleClass('spf--black-background')
-
-						var $toggle = $preview_block.find('.spf--toggle')
-
-						if ($toggle.hasClass('fa-toggle-off')) {
-							$toggle.removeClass('fa-toggle-off').addClass('fa-toggle-on')
-						} else {
-							$toggle.removeClass('fa-toggle-on').addClass('fa-toggle-off')
-						}
-					})
-
-					if (!$preview_block.hasClass('hidden')) {
-						$this.trigger('change')
-					}
-				}
-			}
-
-			base.init()
-		})
-	}
-
-	//
 	// Confirm
 	//
 	$.fn.spf_confirm = function () {
@@ -1726,7 +1236,8 @@
 
 						window.wp.ajax
 							.post('spf_' + $panel.data('unique') + '_ajax_save', {
-								data: $('#spf-form').serializeJSONSP_PC()
+								data: $('#spf-form').serializeJSONSP_PC(),
+								nonce: $('#spf_options_nonce' + $panel.data('unique')).val(),
 							})
 							.done(function (response) {
 								clearTimeout(timeout)
@@ -2132,7 +1643,7 @@
 	$.fn.spf_siblings = function () {
 		return this.each(function () {
 			var $this = $(this),
-				$siblings = $this.find('.spf--sibling'),
+				$siblings = $this.find('.spf--sibling:not(.pcp-pro-only)'),
 				multiple = $this.data('multiple') || false
 
 			$siblings.on('click', function () {
@@ -2170,33 +1681,82 @@
 	//
 	// Help Tooltip
 	//
+	// $.fn.spf_help = function () {
+	// 	return this.each(function () {
+	// 		var $this = $(this),
+	// 			$tooltip,
+	// 			offset_left
+
+	// 		$this.on({
+	// 			mouseenter: function () {
+	// 				$tooltip = $('<div class="spf-tooltip"></div>')
+	// 					.html($this.find('.spf-help-text').html())
+	// 					.appendTo('body')
+	// 				offset_left = SP_PC.vars.is_rtl
+	// 					? $this.offset().left - $tooltip.outerWidth()
+	// 					: $this.offset().left + 24
+
+	// 				$tooltip.css({
+	// 					top: $this.offset().top - ($tooltip.outerHeight() / 2 - 14),
+	// 					left: offset_left
+	// 				})
+	// 			},
+	// 			mouseleave: function () {
+	// 				if ($tooltip !== undefined) {
+	// 					$tooltip.remove()
+	// 				}
+	// 			}
+	// 		})
+	// 	})
+	// }
+	//
+	// Help Tooltip
+	//
 	$.fn.spf_help = function () {
 		return this.each(function () {
-			var $this = $(this),
-				$tooltip,
-				offset_left
-
+			var $this = $(this);
+			var $tooltip;
+			var $class = '';
 			$this.on({
 				mouseenter: function () {
-					$tooltip = $('<div class="spf-tooltip"></div>')
+					// this class add with the support tooltip.
+					if ($this.find('.spf-support').length > 0) {
+						$class = 'support-tooltip';
+					}
+					$tooltip = $('<div class="spf-tooltip ' + $class + '"></div>')
 						.html($this.find('.spf-help-text').html())
-						.appendTo('body')
-					offset_left = SP_PC.vars.is_rtl
-						? $this.offset().left - $tooltip.outerWidth()
-						: $this.offset().left + 24
+						.appendTo('body');
 
+					var offset_left = SP_PC.vars.is_rtl
+						? $this.offset().left - $tooltip.outerWidth()
+						: $this.offset().left + 24;
+					var $top = $this.offset().top - ($tooltip.outerHeight() / 2 - 14);
+					// this block used for support tooltip.
+					if ($this.find('.spf-support').length > 0) {
+						$top = $this.offset().top + 48;
+						offset_left = $this.offset().left - 231;
+					}
 					$tooltip.css({
-						top: $this.offset().top - ($tooltip.outerHeight() / 2 - 14),
-						left: offset_left
-					})
+						top: $top,
+						left: offset_left,
+					});
 				},
 				mouseleave: function () {
 					if ($tooltip !== undefined) {
-						$tooltip.remove()
+						// Check if the cursor is still over the tooltip
+						if (!$tooltip.is(':hover')) {
+							$tooltip.remove();
+						}
 					}
+				},
+			});
+			// Event delegation to handle tooltip removal when the cursor leaves the tooltip itself.
+			$('body').on('mouseleave', '.spf-tooltip', function () {
+				if ($tooltip !== undefined) {
+					$tooltip.remove();
 				}
-			})
-		})
+			});
+		});
 	}
 
 	//
@@ -2279,7 +1839,9 @@
 				$this.children('.spf-field-sorter').spf_field_sorter()
 				$this.children('.spf-field-spinner').spf_field_spinner()
 				$this.children('.spf-field-switcher').spf_field_switcher()
-				$this.children('.spf-field-typography').spf_field_typography()
+				//	$this.children('.spf-field-typography').spf_field_typography()
+				$this.children('.spf-field-tabbed').spf_field_tabbed();
+
 
 				// Field colors
 				$this
@@ -2338,6 +1900,8 @@
 					.children('.spf-field')
 					.find('.spf-help')
 					.spf_help()
+				$('.pcp-admin-header').find('.spf-support-area')
+					.spf_help()
 
 				if (settings.dependency) {
 					$this.spf_dependency()
@@ -2371,7 +1935,7 @@
 	// Post
 	// ------------------------------------------------------
 	// Trigger taxonomy list when post type is selected.
-	$('.sp_pcp_post_type select').change(function (event) {
+	$('.sp_pcp_post_type select').on('change', function (event) {
 		event.preventDefault()
 		var data = {
 			action: 'sps_get_taxonomies',
@@ -2430,35 +1994,24 @@
 		data_exclude.data.query_args.post_type = pt_saved_value
 		data_include_only.data.query_args.post_type = pt_saved_value
 	}
-	$('.sp_pcp_post_type select').change(function (event) {
+	$('.sp_pcp_post_type select').on('change', function (event) {
 		event.preventDefault()
 		var pt_value = $(this).val()
 		// Change Include only post_type on change of Post Type field.
 		data_include_only.data.query_args.post_type = pt_value
 		// Change Exclude post_type on change of Post Type field.
 		data_exclude.data.query_args.post_type = pt_value
-
-		// var data = {
-		//   action: 'pcp_get_posts', // Callback function.
-		//   pcp_post_type: $(this).val(), // Callback function's value.
-		// }
-		// $.post(ajaxurl, data, function (resp) {
-		//   $('.sp_pcp_include_only_posts select').html(resp);
-		//   $(".sp_pcp_include_only_posts select").trigger("chosen:updated");
-		//   $('.sp_pcp_exclude_posts select').html(resp);
-		//   $(".sp_pcp_exclude_posts select").trigger("chosen:updated");
-		// });
 	})
 
 	/*  Keep the accordion field's first item opened */
-	$(window).load(function () {
+	$(window).on('load', function () {
 		$('.pcp-opened-accordion').each(function () {
 			if (!$(this).hasClass('hidden')) {
 				$(this).addClass('pcp_saved_filter')
 			}
 		})
 	})
-	$('.spf-field-checkbox.pcp_advanced_filter').change(function (event) {
+	$('.spf-field-checkbox.pcp_advanced_filter').on('change', function (event) {
 		$('.pcp-opened-accordion').each(function () {
 			if ($(this).hasClass('hidden')) {
 				$(this).removeClass('pcp_saved_filter')
@@ -2488,16 +2041,16 @@
 
 	// Pro only tag.
 	$('.pcp-pagination-type li:nth-child(n+2) input').attr('disabled', true)
-	$("label:contains((Pro))").css({ 'pointer-events': 'none', 'opacity': '0.8', 'user-select': 'none' })
+	$("label:contains((Pro))").css({ 'pointer-events': 'none', 'opacity': '0.5', 'user-select': 'none' })
 	$("label:contains((Pro)) input").attr('disabled', true).css('opacity', '1')
 	$("select option:contains((Pro))").attr('disabled', true).css('opacity', '1')
 	// Image custom size.
 	// Post Meta fields 5th to last.
 	// Post content type with limit.
 
-	$('.post_content_sorter .spf--sortable-item:has(div.pcp-pro-only)').css({ "pointer-events": "none", "borderColor": "#bebebe" });
-	$('.post_content_sorter .spf--sortable-item:has(div.pcp-pro-only)').find('h4.spf-accordion-title, .spf--sortable-helper').css({ "backgroundColor": "#f0f0f0", "color": "#777", "marginLeft": "0", "paddingRight": "0" });
-	$('.post_content_sorter .spf--sortable-item:has(div.pcp-pro-only)').find('.spf--sortable-helper .fa').css("color", "#777");
+	// $('.post_content_sorter .spf--sortable-item:has(div.pcp-pro-only)').css({ "pointer-events": "none", "borderColor": "#bebebe" });
+	// $('.post_content_sorter .spf--sortable-item:has(div.pcp-pro-only)').find('h4.spf-accordion-title, .spf--sortable-helper').css({ "backgroundColor": "#f0f0f0", "color": "#777", "marginLeft": "0", "paddingRight": "0" });
+	// $('.post_content_sorter .spf--sortable-item:has(div.pcp-pro-only)').find('.spf--sortable-helper .fa').css("color", "#777");
 
 
 
@@ -2514,10 +2067,9 @@
 	});
 	$(document).on('click', '#spsp-show-preview:not(:contains(Hide))', function (e) {
 		e.preventDefault();
-		/// console.log(ajaxurl);
+		var previewJS = window.spf_vars.previewJS;
 		var _data = $('form#post').serialize();
 		var _this = $(this);
-		// console.log(_data);
 		var $sp_id = $(this).data('id');
 		var data = {
 			action: 'spf_preview_meta_box',
@@ -2535,27 +2087,18 @@
 			success: function (response) {
 				pcp_display.show();
 				preview_box.html(response);
-
-				_this.html('<i class="fa fa-eye-slash" aria-hidden="true"></i> Hide Preview');
-				// console.log(response)
-				$(document).on('change', '#sp_pcp_view_options', function (e) {
-					e.preventDefault();
-					// if(_this.html().indexOf('Hide')){
-					_this.html('<i class="fa fa-refresh" aria-hidden="true"></i> Update Preview');
-					// }
-
-					// console.log(_this+ ':conatain(hide)');
-					// console.log($('#spsp-show-preview:contains(Hide)'));
-				});
-				$(document).on('change', '#spf-section-sp_pcp_layouts_1', function (e) {
-					e.preventDefault();
-					//  if(_this.html().indexOf('Hide')){
-					_this.html('<i class="fa fa-refresh" aria-hidden="true"></i> Update Preview');
-					// }
-
-				});
-				$("html, body").animate({ scrollTop: pcp_display.offset().top - 50 }, "slow");
-				// $("html, body").animate({ scrollTop: 50}, "slow");
+				$.getScript(previewJS, function () {
+					_this.html('<i class="fa fa-eye-slash" aria-hidden="true"></i> Hide Preview');
+					$(document).on('change', '#sp_pcp_view_options', function (e) {
+						e.preventDefault();
+						_this.html('<i class="fa fa-refresh" aria-hidden="true"></i> Update Preview');
+					});
+					$(document).on('change', '#spf-section-sp_pcp_layouts_1', function (e) {
+						e.preventDefault();
+						_this.html('<i class="fa fa-refresh" aria-hidden="true"></i> Update Preview');
+					});
+					$("html, body").animate({ scrollTop: pcp_display.offset().top - 50 }, "slow");
+				})
 			}
 		})
 	});
@@ -2574,7 +2117,7 @@
 		$export_type = $(this).find('input:checked').val();
 	});
 
-	$('.pcp_export .spf--button').click(function (event) {
+	$('.pcp_export .spf--button').on('click', function (event) {
 		event.preventDefault();
 
 		var $shortcode_ids = $('.pcp_post_ids select').val();
@@ -2616,10 +2159,13 @@
 		});
 	});
 	// smart-post-show import.
-	$('.pcp_import button.import').click(function (event) {
+	$('.pcp_import button.import').on('click', function (event) {
 		event.preventDefault();
-		var pcp_shortcodes = $('#import').prop('files')[0];
+		var $this = $(this),
+			this_text = $this.text(),
+			pcp_shortcodes = $('#import').prop('files')[0];
 		if ($('#import').val() != '') {
+			$this.prop('disabled', true).css('opacity', '0.7');
 			var $im_nonce = $('#spf_options_noncesp_post_carousel_tools').val();
 			var reader = new FileReader();
 			reader.readAsText(pcp_shortcodes);
@@ -2638,8 +2184,13 @@
 						setTimeout(function () {
 							$('.spf-form-result.spf-form-success').hide().text('');
 							$('#import').val('');
+							$this.prop('disabled', false).css('opacity', '1');
 							window.location.replace($('#pcp_shortcode_link_redirect').attr('href'));
 						}, 2000);
+					},
+					error: function (error) {
+						$('#import').val('');
+						$this.prop('disabled', false).css('opacity', '1');
 					}
 				});
 			}
@@ -2656,9 +2207,28 @@
 		var $button = $(this).find('.spf-save');
 		$button.css({ "background-color": "#00C263", "pointer-events": "initial" }).val('Save Settings');
 	});
-	$('.sp_post_carousel_page_pcp_settings .spf-save').click(function (e) {
+	$('.sp_post_carousel_page_pcp_settings .spf-save').on('click', function (e) {
 		e.preventDefault();
 		$(this).css({ "background-color": "#C5C5C6", "pointer-events": "none" }).val('Changes Saved');
 	})
+	// Function to update icon type
+	function updateNavPosition(selector, regex, type) {
+		var str = "";
+		$(selector + ' option:selected').each(function () {
+			str = $(this).val();
+		});
+		var src = $(selector + ' .spf-fieldset img').attr('src');
+		var result = src.match(regex);
+		if (result && result[1]) {
+			src = src.replace(result[1], str);
+			$(selector + ' .spf-fieldset img').attr('src', src);
+		}
+	}
+	$('.pcp_carousel_nav_position').on('change', function () {
+		updateNavPosition(".pcp_carousel_nav_position", /nav-position\/(.+)\.svg/, 'top_right');
+	});
+	if ($('.pcp_carousel_nav_position').length > 0) {
+		updateNavPosition(".pcp_carousel_nav_position", /nav-position\/(.+)\.svg/, 'top_right');
+	}
 
 })(jQuery, window, document)

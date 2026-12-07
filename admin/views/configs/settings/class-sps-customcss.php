@@ -9,6 +9,9 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	die; } // Cannot access pages directly.
 
+/**
+ * SPS_CustomCSS
+ */
 class SPS_CustomCSS {
 
 	/**
@@ -21,8 +24,8 @@ class SPS_CustomCSS {
 		SP_PC::createSection(
 			$prefix,
 			array(
-				'title'  => __( 'Custom CSS & JS', 'post-carousel' ),
-				'icon'   => 'fa fa-css3',
+				'title'  => __( 'Additional CSS & JS', 'post-carousel' ),
+				'icon'   => 'fa sps-icon-code',
 				'fields' => array(
 					array(
 						'id'       => 'pcp_custom_css',
@@ -30,7 +33,7 @@ class SPS_CustomCSS {
 						'title'    => __( 'Custom CSS', 'post-carousel' ),
 						'settings' => array(
 							'icon'  => 'fa fa-sliders',
-							'theme' => 'mbo',
+							'theme' => 'default',
 							'mode'  => 'css',
 						),
 					),
@@ -40,7 +43,7 @@ class SPS_CustomCSS {
 						'title'    => __( 'Custom JS', 'post-carousel' ),
 						'settings' => array(
 							'icon'  => 'fa fa-sliders',
-							'theme' => 'monokai',
+							'theme' => 'default',
 							'mode'  => 'javascript',
 						),
 					),

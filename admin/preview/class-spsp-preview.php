@@ -2,12 +2,15 @@
 /**
  * The admin preview.
  *
- * @link        http://smartpostshow.com/
+ * @link        https://wpsmartpost.com/
  * @since      2.1.4
  *
  * @package    Smart_Post_Show
  * @subpackage Smart_Post_Show/admin
  */
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
 
 /**
  * The admin preview.
@@ -52,9 +55,7 @@ class Class_SPSPS_Preview {
 	 * @since 2.2.5
 	 */
 	public function pcp_backend_preview() {
-		$nonce = ! empty( $_POST['nonce'] ) ? sanitize_text_field(
-			wp_unslash( $_POST['nonce'] )
-		) : '';
+		$nonce = ! empty( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
 		if ( ! wp_verify_nonce( $nonce, 'spf_pcp_metabox_nonce' ) ) {
 			return false;
 		}
@@ -69,28 +70,18 @@ class Class_SPSPS_Preview {
 		parse_str( $data, $settings );
 		$settings = array_map( 'wp_kses_post_deep', $settings );
 		// Shortcode id.
-		$pcp_gl_id = $settings['post_ID'];
+		$shortcode_id = $settings['post_ID'];
 		// Preset Layouts.
-		$layout  = $settings['sp_pcp_layouts'];
-		$layouts = $layout;
+		$layout = $settings['sp_pcp_layouts'];
 		// All the visible options for the Shortcode like – Global, Filter, Display, Popup, Typography etc.
 		$view_options  = $settings['sp_pcp_view_options'];
 		$section_title = $settings['post_title'];
-		?><style>
-		<?php
-		$pcp_id     = $pcp_gl_id;
-		$custom_css = '';
-		include SP_PC_PATH . 'public/dynamic-css/dynamic-css.php';
-		echo esc_html( $custom_css );
-		?>
-		</style>
-		<?php
-		SP_PC_Output::pc_html_show( $view_options, $layout, $pcp_gl_id, $section_title );
-		?>
-		<script src="<?php echo esc_url( SP_PC_URL ); ?>/admin/assets/js/preview.js"></script>
-		<?php
+		// Load dynamic style for the backend preview.
+		$dynamic_style = Smart_Post_Show_Public::load_dynamic_style( $shortcode_id, $view_options, $layout );
+		echo '<style id="sps_dynamic_css">' . wp_strip_all_tags( $dynamic_style['dynamic_css'] ) . '</style>'; // phpcs:ignore
+
+		SP_PC_Output::pc_html_show( $view_options, $layout, $shortcode_id, $section_title );
 		die();
 	}
-
 }
 new Class_SPSPS_Preview();

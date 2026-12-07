@@ -8,6 +8,10 @@
  * @since 2.2.0
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 /**
  * The query inside class to process the query.
  *
@@ -25,11 +29,11 @@ class SP_PC_QueryInside {
 	 * Filtered content.
 	 *
 	 * @param  mixed $view_options Shortcode options.
-	 * @param  mixed $pcp_gl_id shortcode id.
+	 * @param  mixed $shortcode_id shortcode id.
 	 * @param  mixed $layout Upper layout based options.
 	 * @return array
 	 */
-	public static function get_filtered_content( $view_options, $pcp_gl_id, $layout ) {
+	public static function get_filtered_content( $view_options, $shortcode_id, $layout ) {
 
 		$pcp_post_type   = isset( $view_options['pcp_select_post_type'] ) && ! empty( $view_options['pcp_select_post_type'] ) ? $view_options['pcp_select_post_type'] : 'any';
 		$post_limit      = isset( $view_options['pcp_post_limit'] ) ? $view_options['pcp_post_limit'] : '';
@@ -38,8 +42,9 @@ class SP_PC_QueryInside {
 		$pcp_sticky_post = isset( $view_options['pcp_sticky_post'] ) ? $view_options['pcp_sticky_post'] : 0;
 		$post_per_page   = ( $post_per_page > $post_limit ) ? $post_limit : $post_per_page;
 
-		$paged_var = 'paged' . $pcp_gl_id;
-		$paged     = ( ! empty( $_GET[ "$paged_var" ] ) ) ? sanitize_text_field( wp_unslash( $_GET[ "$paged_var" ] ) ) : 1;
+		$paged_var = 'paged' . $shortcode_id;
+		// phpcs:ignore WordPress.Security.NonceVerification -- read-only operation, so can safely ignore it.
+		$paged = ( ! empty( $_GET[ "$paged_var" ] ) ) ? sanitize_text_field( wp_unslash( $_GET[ "$paged_var" ] ) ) : 1;
 
 		$post_per_page = SP_PC_Functions::pcp_post_per_page( $post_limit, $post_per_page, $paged );
 		if ( $post_per_page < 1 ) {
@@ -49,11 +54,11 @@ class SP_PC_QueryInside {
 			$layout_preset        = isset( $layout['pcp_layout_preset'] ) ? $layout['pcp_layout_preset'] : '';
 			$sticky_post_position = 'top_list' === $pcp_sticky_post ? 0 : 1;
 
-		if ( 'carousel_layout' === $layout_preset ) {
+		if ( 'carousel_layout' === $layout_preset || 'slider_layout' === $layout_preset ) {
 			$post_per_page = ( $post_limit > 0 ) ? $post_limit : 999999;
 			$args          = array(
 				'post_type'           => $pcp_post_type,
-				'suppress_filters'    => true,
+				'suppress_filters'    => false,
 				'ignore_sticky_posts' => $sticky_post_position,
 				'posts_per_page'      => $post_per_page,
 				'offset'              => (int) $post_offset,
@@ -61,7 +66,7 @@ class SP_PC_QueryInside {
 		} else {
 			$args = array(
 				'post_type'           => $pcp_post_type,
-				'suppress_filters'    => true,
+				'suppress_filters'    => false,
 				'ignore_sticky_posts' => $sticky_post_position,
 				'posts_per_page'      => $post_per_page,
 				'paged'               => $paged,

@@ -7,7 +7,8 @@
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
-	die; } // Cannot access pages directly.
+	exit; // Exit if accessed directly.
+}
 
 /**
  * Settings.
@@ -35,7 +36,6 @@ class SPS_ReplaceLayout {
 				'show_reset_all'   => false,
 				'class'            => 'sp-pc-settings pcp_replace_layout',
 				'framework_title'  => __( 'Replace Layout', 'post-carousel' ),
-				// 'menu_capability'  => $capability,
 			)
 		);
 

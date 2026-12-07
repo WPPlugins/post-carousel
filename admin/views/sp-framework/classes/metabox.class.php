@@ -1,4 +1,12 @@
-<?php if ( ! defined( 'ABSPATH' ) ) {
+<?php
+/**
+ * The metabox class of the plugin.
+ *
+ * @package Smart_Post_Show
+ * @subpackage Smart_Post_Show/views/sp-framework/classes
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
 	die;
 } // Cannot access directly.
 
@@ -43,6 +51,18 @@ if ( ! class_exists( 'SP_PC_Metabox' ) ) {
 		 * @var array
 		 */
 		public $post_type = array();
+		/**
+		 * Post Formats.
+		 *
+		 * @var array
+		 */
+		public $post_formats = array();
+		/**
+		 * Page templates.
+		 *
+		 * @var array
+		 */
+		public $page_templates = array();
 		/**
 		 * Arguments.
 		 *
@@ -94,7 +114,6 @@ if ( ! class_exists( 'SP_PC_Metabox' ) ) {
 
 			// wp enqeueu for typography and output css.
 			parent::__construct();
-
 		}
 
 		/**
@@ -186,7 +205,6 @@ if ( ! class_exists( 'SP_PC_Metabox' ) ) {
 			}
 
 			return $classes;
-
 		}
 
 		/**
@@ -199,7 +217,6 @@ if ( ! class_exists( 'SP_PC_Metabox' ) ) {
 			if ( ! in_array( $post_type, $this->args['exclude_post_types'] ) ) {
 				add_meta_box( $this->unique, $this->args['title'], array( &$this, 'add_meta_box_content' ), $this->post_type, $this->args['context'], $this->args['priority'], $this->args );
 			}
-
 		}
 
 		/**
@@ -215,7 +232,6 @@ if ( ! class_exists( 'SP_PC_Metabox' ) ) {
 			$default = ( isset( $field['default'] ) ) ? $field['default'] : $default;
 
 			return $default;
-
 		}
 
 		/**
@@ -239,13 +255,14 @@ if ( ! class_exists( 'SP_PC_Metabox' ) ) {
 					$meta  = get_post_meta( $post->ID, $this->unique, true );
 					$value = ( isset( $meta[ $field['id'] ] ) ) ? $meta[ $field['id'] ] : null;
 				}
+			} elseif ( 'tabbed' === $field['type'] ) {
+				$value = get_post_meta( $post->ID, $this->unique, true );
 			}
 
 			$default = ( isset( $field['id'] ) ) ? $this->get_default( $field ) : '';
 			$value   = ( isset( $value ) ) ? $value : $default;
 
 			return $value;
-
 		}
 
 		/**
@@ -289,7 +306,7 @@ if ( ! class_exists( 'SP_PC_Metabox' ) ) {
 					// Added li class to hide when needs, -ShapedPlugin.
 					echo '<li class="menu-item_' . esc_attr( $this->unique ) . '_' . esc_attr( $tab_key ) . '"><a href="#" data-section="' . esc_attr( $this->unique ) . '_' . esc_attr( $tab_key ) . '">' . wp_kses_post( $tab_icon ) . esc_html( $section['title'] ) . esc_html( $tab_error ) . '</a></li>';
 
-					$tab_key++;
+					++$tab_key;
 				}
 				echo '</ul>';
 
@@ -333,7 +350,7 @@ if ( ! class_exists( 'SP_PC_Metabox' ) ) {
 
 				echo '</div>';
 
-				$section_key++;
+				++$section_key;
 			}
 
 			echo '</div>';
@@ -361,7 +378,6 @@ if ( ! class_exists( 'SP_PC_Metabox' ) ) {
 			echo '</div>';
 
 			echo '</div>';
-
 		}
 
 		/**
@@ -381,73 +397,30 @@ if ( ! class_exists( 'SP_PC_Metabox' ) ) {
 				return $post_id;
 			}
 
+			// Only save onto this metabox's own post types, and only for users who can edit the post.
+			if ( ! current_user_can( 'edit_post', $post_id ) || ! in_array( get_post_type( $post_id ), $this->post_type, true ) ) {
+				return $post_id;
+			}
+
 			// XSS ok.
 			// No worries, This "POST" requests is sanitizing in the below foreach.
-			$request = ( ! empty( $_POST[ $this->unique ] ) ) ? $_POST[ $this->unique ] : array(); // phpcs:ignore
-
+			// @codingStandardsIgnoreLine
+			$request = ( ! empty( $_POST[ $this->unique ] ) ) ? wp_unslash( $_POST[ $this->unique ] ) : array();
 			if ( ! empty( $request ) ) {
-
-				// ignore _nonce.
-				if ( isset( $request['_nonce'] ) ) {
-					unset( $request['_nonce'] );
-				}
-
-				// sanitize and validate.
-				$section_key = 1;
 				foreach ( $this->sections as $section ) {
-
 					if ( ! empty( $section['fields'] ) ) {
-
 						foreach ( $section['fields'] as $field ) {
-
-							if ( ! empty( $field['id'] ) ) {
-								$field_id    = $field['id'];
-								$field_value = isset( $request[ $field_id ] ) ? $request[ $field_id ] : '';
-
-								// Sanitize "post" request of field.
-								if ( ! isset( $field['sanitize'] ) ) {
-
-									if ( is_array( $field_value ) ) {
-										$data[ $field_id ] = wp_kses_post_deep( $field_value );
-									} else {
-										$data[ $field_id ] = wp_kses_post( $field_value );
-									}
-								} elseif ( isset( $field['sanitize'] ) && is_callable( $field['sanitize'] ) ) {
-
-									$data[ $field_id ] = call_user_func( $field['sanitize'], $field_value );
-
-								} else {
-
-									$data[ $field_id ] = $field_value;
-
-								}
-
-								// Validate "post" request of field.
-								if ( isset( $field['validate'] ) && is_callable( $field['validate'] ) ) {
-
-									$has_validated = call_user_func( $field['validate'], $field_value );
-
-									if ( ! empty( $has_validated ) ) {
-
-										$errors['sections'][ $count ]  = true;
-										$errors['fields'][ $field_id ] = $has_validated;
-										$data[ $field_id ]             = $this->get_meta_value( $field );
-
-									}
-								}
-							}
+							$this->process_field( $field, $request, $count, $data, $errors );
 						}
 					}
-
-					$section_key++;
+					++$count;
 				}
 			}
-					$data = apply_filters( "spf_{$this->unique}_save", $data, $post_id, $this );
+			$data = apply_filters( "spf_{$this->unique}_save", $data, $post_id, $this );
 
-					do_action( "spf_{$this->unique}_save_before", $data, $post_id, $this );
+			do_action( "spf_{$this->unique}_save_before", $data, $post_id, $this );
 
-			if ( empty( $data ) || ! empty( $request['_restore'] ) ) {
-
+			if ( empty( $data ) || ! empty( $request['_reset'] ) ) {
 				if ( 'serialize' !== $this->args['data_type'] ) {
 					foreach ( $data as $key => $value ) {
 						delete_post_meta( $post_id, $key );
@@ -456,7 +429,6 @@ if ( ! class_exists( 'SP_PC_Metabox' ) ) {
 					delete_post_meta( $post_id, $this->unique );
 				}
 			} else {
-
 				if ( 'serialize' !== $this->args['data_type'] ) {
 					foreach ( $data as $key => $value ) {
 						update_post_meta( $post_id, $key, $value );
@@ -464,15 +436,70 @@ if ( ! class_exists( 'SP_PC_Metabox' ) ) {
 				} else {
 					update_post_meta( $post_id, $this->unique, $data );
 				}
-
 				if ( ! empty( $errors ) ) {
-					update_post_meta( $post_id, '_spf_errors', $errors );
+					update_post_meta( $post_id, '_spf_errors_' . $this->unique, $errors );
 				}
 			}
 
-					do_action( "spf_{$this->unique}_saved", $data, $post_id, $this );
+			do_action( "spf_{$this->unique}_saved", $data, $post_id, $this );
 
-					do_action( "spf_{$this->unique}_save_after", $data, $post_id, $this );
+			do_action( "spf_{$this->unique}_save_after", $data, $post_id, $this );
+		}
+
+		/**
+		 * Process a field, handling tabbed fields if applicable.
+		 *
+		 * @param array $field   The field configuration.
+		 * @param array $request The POST request data.
+		 * @param int   $count   The count value.
+		 * @param array $data    The data array to be populated.
+		 * @param array $errors  The errors array to be populated.
+		 */
+		public function process_field( $field, $request, $count, &$data, &$errors ) {
+			if ( 'tabbed' === $field['type'] && ! empty( $field['tabs'] ) ) {
+				foreach ( $field['tabs'] as $tab ) {
+					if ( ! empty( $tab['fields'] ) ) {
+						foreach ( $tab['fields'] as $tab_field ) {
+							$this->process_single_field( $tab_field, $request, $count, $data, $errors );
+						}
+					}
+				}
+			} else {
+				$this->process_single_field( $field, $request, $count, $data, $errors );
+			}
+		}
+
+		/**
+		 * Process a single field, sanitizing and validating its value.
+		 *
+		 * @param array $field   The field configuration.
+		 * @param array $request The POST request data.
+		 * @param int   $count   The count value.
+		 * @param array $data    The data array to be populated.
+		 * @param array $errors  The errors array to be populated.
+		 */
+		public function process_single_field( $field, $request, $count, &$data, &$errors ) {
+			if ( ! empty( $field['id'] ) && ! ( isset( $field['only_pro'] ) ) ) {
+				$field_id    = $field['id'];
+				$field_value = isset( $request[ $field_id ] ) ? $request[ $field_id ] : '';
+				// Sanitize "post" request of field.
+				if ( isset( $field['sanitize'] ) && is_callable( $field['sanitize'] ) ) {
+					$data[ $field_id ] = call_user_func( $field['sanitize'], $field_value );
+				} else {
+					$data[ $field_id ] = ( is_array( $field_value ) ) ? wp_kses_post_deep( $field_value ) : wp_kses_post( $field_value );
+				}
+
+				// Validate "post" request of field.
+				if ( isset( $field['validate'] ) && is_callable( $field['validate'] ) ) {
+					$has_validated = call_user_func( $field['validate'], $field_value );
+
+					if ( ! empty( $has_validated ) ) {
+						$errors['sections'][ $count ]  = true;
+						$errors['fields'][ $field_id ] = $has_validated;
+						$data[ $field_id ]             = $this->get_meta_value( $field );
+					}
+				}
+			}
 		}
 	}
 }

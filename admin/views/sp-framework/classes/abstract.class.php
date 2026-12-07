@@ -1,4 +1,12 @@
-<?php if ( ! defined( 'ABSPATH' ) ) {
+<?php
+/**
+ * The abstract class of the plugin.
+ *
+ * @package Smart_Post_Show
+ * @subpackage Smart_Post_Show/views/sp-framework/classes
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
 	die; } // Cannot access directly.
 
 if ( ! class_exists( 'SP_PC_Abstract' ) ) {
@@ -41,7 +49,6 @@ if ( ! class_exists( 'SP_PC_Abstract' ) ) {
 			if ( ! empty( $this->args['output_css'] ) ) {
 				add_action( 'wp_head', array( &$this, 'add_output_css' ), 100 );
 			}
-
 		}
 
 		/**
@@ -56,8 +63,6 @@ if ( ! class_exists( 'SP_PC_Abstract' ) ) {
 			if ( ! empty( $this->output_css ) ) {
 				echo '<style type="text/css">' . esc_html( $this->output_css ) . '</style>';
 			}
-
 		}
-
 	}
 }

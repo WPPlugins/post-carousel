@@ -10,6 +10,10 @@
  * @author     ShapedPlugin <support@shapedplugin.com>
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 /**
  * Elementor smart post show free shortcode Widget.
  *
@@ -49,7 +53,7 @@ class Shortcode_Widget extends \Elementor\Widget_Base {
 	 * @return string Widget icon.
 	 */
 	public function get_icon() {
-		return 'icon-sps-icon';
+		return 'sps-icon-elementor';
 	}
 
 	/**
@@ -113,7 +117,6 @@ class Shortcode_Widget extends \Elementor\Widget_Base {
 		);
 
 		$this->end_controls_section();
-
 	}
 
 	/**
@@ -132,26 +135,22 @@ class Shortcode_Widget extends \Elementor\Widget_Base {
 			return;
 		}
 
-		$generator_id = $sp_pcp_shortcode;
+		$generator_id = (int) $sp_pcp_shortcode;
 
 		if ( \Elementor\Plugin::$instance->editor->is_edit_mode() ) {
-			$pcp_gl_id = $generator_id; // Smart Post Show global ID for Shortcode metaboxes.
-
+			$shortcode_id = $generator_id; // Smart Post Show global ID for Shortcode metaboxes.
 			// Preset Layouts.
-			$layout = get_post_meta( $pcp_gl_id, 'sp_pcp_layouts', true );
-
+			$layout = get_post_meta( $shortcode_id, 'sp_pcp_layouts', true );
 			// All the visible options for the Shortcode like – Global, Filter, Display, Popup, Typography etc.
-			$view_options  = get_post_meta( $pcp_gl_id, 'sp_pcp_view_options', true );
-			$section_title = get_the_title( $pcp_gl_id );
-
-			SP_PC_Output::pc_html_show( $view_options, $layout, $pcp_gl_id, $section_title );
-			?>
-			<script src="<?php echo esc_url( SP_PC_URL . 'public/assets/js/scripts.min.js' ); ?>" ></script>
-			<?php
+			$view_options  = get_post_meta( $shortcode_id, 'sp_pcp_view_options', true );
+			$section_title = get_the_title( $shortcode_id );
+			// Load dynamic style for the backend preview.
+			$dynamic_style = Smart_Post_Show_Public::load_dynamic_style( $shortcode_id, $view_options, $layout );
+			echo '<style id="sps_dynamic_style' . esc_attr( $shortcode_id ) . '">' . wp_strip_all_tags( $dynamic_style['dynamic_css'] ) . '</style>'; // phpcs:ignore
+			// Markup of the plugin.
+			SP_PC_Output::pc_html_show( $view_options, $layout, $shortcode_id, $section_title );
 		} else {
 			echo do_shortcode( '[smart_post_show id="' . $generator_id . '"]' );
 		}
-
 	}
-
 }

@@ -9,9 +9,9 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	die; } // Cannot access pages directly.
 
-	/**
-	 * The Shortcode display class.
-	 */
+/**
+ * The Shortcode display class.
+ */
 class SPS_Shortcode {
 
 	/**
@@ -27,12 +27,12 @@ class SPS_Shortcode {
 			array(
 				'fields' => array(
 					array(
-						'type'  => 'shortcode',
-						'class' => 'pcp-admin-sidebar',
+						'type'      => 'shortcode',
+						'shortcode' => 'manage_view',
+						'class'     => 'pcp-admin-sidebar',
 					),
 				),
 			)
 		);
-
 	}
 }

@@ -1,18 +1,38 @@
-<?php if ( ! defined( 'ABSPATH' ) ) {
-	die; } // Cannot access directly.
+<?php
 /**
+ * The widget class of the plugin.
  *
- * Widgets Class
- *
- * @since 1.0.0
- * @version 1.0.0
+ * @package Smart_Post_Show
+ * @subpackage Smart_Post_Show/views/sp-framework/classes
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 if ( ! class_exists( 'SP_PC_Widget' ) ) {
+	/**
+	 *
+	 * Widgets Class
+	 *
+	 * @since 1.0.0
+	 * @version 1.0.0
+	 */
 	class SP_PC_Widget extends WP_Widget {
 
-		// constants.
+		/**
+		 * Unique ID/Name
+		 *
+		 * @var string
+		 */
 		public $unique = '';
-		public $args   = array(
+
+		/**
+		 * Arguments.
+		 *
+		 * @var array
+		 */
+		public $args = array(
 			'title'       => '',
 			'classname'   => '',
 			'description' => '',

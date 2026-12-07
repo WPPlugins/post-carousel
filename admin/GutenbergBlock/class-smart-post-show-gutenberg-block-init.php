@@ -41,25 +41,14 @@ if ( ! class_exists( 'Smart_Post_Show_Gutenberg_Block_Init' ) ) {
 		 * Register block editor script for backend.
 		 */
 		public function spsp_block_editor_assets() {
-			wp_enqueue_script(
-				'smart-post-show-shortcode-block',
-				plugins_url( '/GutenbergBlock/build/index.js', dirname( __FILE__ ) ),
-				array( 'jquery' ),
-				SP_PC_VERSION,
-				true
-			);
-
 			/**
 			 * Register block editor css file enqueue for backend.
 			 */
-			$pcp_settings = get_option( 'sp_post_carousel_settings' );
-			if ( $pcp_settings['pcp_fontawesome_css'] ) {
-				wp_enqueue_style( 'font-awesome', SP_PC_URL . 'public/assets/css/font-awesome.min.css', array(), SP_PC_VERSION, 'all' );
-			}
-			if ( $pcp_settings['pcp_swiper_css'] ) {
-				wp_enqueue_style( 'pcp_swiper', SP_PC_URL . 'public/assets/css/swiper-bundle' . $this->suffix . '.css', array(), SP_PC_VERSION, 'all' );
-			}
-			wp_enqueue_style( 'pcp-style', SP_PC_URL . 'public/assets/css/style' . $this->suffix . '.css', array(), SP_PC_VERSION, 'all' );
+			wp_enqueue_style( 'font-awesome' );
+			wp_enqueue_style( 'pcp_swiper' );
+			wp_enqueue_style( 'pcp_fonttello_icon' );
+			wp_enqueue_style( 'pcp-style' );
+			wp_enqueue_style( 'sp_smart_post_blocks_editor_style' );
 		}
 		/**
 		 * Shortcode list.
@@ -97,19 +86,19 @@ if ( ! class_exists( 'Smart_Post_Show_Gutenberg_Block_Init' ) ) {
 			/**
 			 * Register block editor js file enqueue for backend.
 			 */
-			wp_register_script( 'pcp_swiper', SP_PC_URL . 'public/assets/js/swiper-bundle' . $this->suffix . '.js', array( 'jquery' ), SP_PC_VERSION, true );
-			wp_register_script( 'pcp_script', SP_PC_URL . 'public/assets/js/scripts' . $this->suffix . '.js', array( 'jquery' ), SP_PC_VERSION, true );
-
-			wp_localize_script(
-				'pcp_script',
-				'smartPostShowGbScript',
-				array(
-					'url'           => SP_PC_URL,
-					'loadScript'    => SP_PC_URL . 'public/assets/js/scripts.js',
-					'link'          => admin_url( 'post-new.php?post_type=sp_post_carousel' ),
-					'shortCodeList' => $this->spsp_post_list(),
-				)
-			);
+			wp_register_script( 'pcp_script', SP_PC_URL . 'public/assets/js/scripts.min.js', array( 'jquery' ), SP_PC_VERSION, true );
+			if ( is_admin() ) {
+				wp_localize_script(
+					'pcp_script',
+					'smartPostShowGbScript',
+					array(
+						'url'           => SP_PC_URL,
+						'loadScript'    => SP_PC_URL . 'public/assets/js/scripts.js',
+						'link'          => admin_url( 'post-new.php?post_type=sp_post_carousel' ),
+						'shortCodeList' => $this->spsp_post_list(),
+					)
+				);
+			}
 			/**
 			 * Register Gutenberg block on server-side.
 			 */
@@ -162,31 +151,18 @@ if ( ! class_exists( 'Smart_Post_Show_Gutenberg_Block_Init' ) ) {
 		 * @return string
 		 */
 		public function smart_post_show_render_shortcode( $attributes ) {
-
 			$class_name = '';
 			if ( ! empty( $attributes['className'] ) ) {
-				$class_name = 'class="' . $attributes['className'] . '"';
+				$class_name = 'class="' . esc_attr( $attributes['className'] ) . '"';
 			}
 
 			if ( ! $attributes['is_admin'] ) {
 				return '<div ' . $class_name . '>' . do_shortcode( '[smart_post_show id="' . sanitize_text_field( $attributes['shortcode'] ) . '"]' ) . '</div>';
 			}
 
-			$pcp_settings   = get_option( 'sp_post_carousel_settings' );
-			$pcp_id         = $attributes['shortcode'];
-			$custom_css     = '';
-			$pcp_custom_css = $pcp_settings['pcp_custom_css'];
-			$view_options   = get_post_meta( $pcp_id, 'sp_pcp_view_options', true );
-			$layouts        = get_post_meta( $pcp_id, 'sp_pcp_layouts', true );
-			// Include dynamic style file.
-			include SP_PC_PATH . 'public/dynamic-css/dynamic-css.php';
-			if ( ! empty( $pcp_custom_css ) ) {
-				$custom_css .= $pcp_custom_css;
-			}
-			// Add dynamic style.
-			$style = '<style>' . $custom_css . '</style>';
+			$edit_page_link = get_edit_post_link( sanitize_text_field( $attributes['shortcode'] ) );
 
-			return $style . '<div id="' . uniqid() . '" ' . $class_name . ' >' . do_shortcode( '[smart_post_show id="' . sanitize_text_field( $attributes['shortcode'] ) . '"]' ) . '</div>';
+			return '<div id="' . uniqid() . '" ' . $class_name . ' ><a href="' . $edit_page_link . '" target="_blank" class="sp_sps_block_edit_button">Edit View </a>' . do_shortcode( '[smart_post_show id="' . sanitize_text_field( $attributes['shortcode'] ) . '"]' ) . '</div>';
 		}
 	}
 }

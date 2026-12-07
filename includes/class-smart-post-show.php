@@ -8,12 +8,16 @@
  * Also maintains the unique identifier of this plugin as well as the current
  * version of the plugin.
  *
- * @link        https://smartpostshow.com/
+ * @link        https://wpsmartpost.com/
  * @since      2.2.0
  *
  * @package    Smart_Post_Show
  * @subpackage Smart_Post_Show/includes
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
 
 /**
  * The core plugin class that is used to define internationalization,
@@ -66,6 +70,7 @@ class Smart_Post_Show {
 		$this->define_public_hooks();
 		$this->set_locale();
 	}
+
 	/**
 	 * Define constants
 	 *
@@ -74,9 +79,31 @@ class Smart_Post_Show {
 	public function define_constants() {
 		define( 'SP_PC_VERSION', $this->version );
 		define( 'SP_PC_PLUGIN_NAME', $this->plugin_name );
-		define( 'SP_PC_PATH', plugin_dir_path( dirname( __FILE__ ) ) );
-		define( 'SP_PC_TEMPLATE_PATH', plugin_dir_path( dirname( __FILE__ ) ) . 'public/template/' );
-		define( 'SP_PC_URL', plugin_dir_url( dirname( __FILE__ ) ) );
+		define( 'SP_PC_PATH', plugin_dir_path( __DIR__ ) );
+		define( 'SP_PC_TEMPLATE_PATH', plugin_dir_path( __DIR__ ) . 'public/template/' );
+		define( 'SP_PC_URL', plugin_dir_url( __DIR__ ) );
+	}
+
+	/**
+	 * Check whether Divi 5.x is the active builder version.
+	 *
+	 * Divi 5 exposes the et_builder_d5_enabled() function and/or an
+	 * ET_BUILDER_VERSION constant of 5.0 or greater. Anything else is
+	 * treated as classic Divi 4.
+	 *
+	 * @since 4.0.6
+	 * @return bool True if Divi 5.x is active.
+	 */
+	private static function sp_is_divi_5_active() {
+		if ( function_exists( 'et_builder_d5_enabled' ) && et_builder_d5_enabled() ) {
+			return true;
+		}
+
+		if ( defined( 'ET_BUILDER_VERSION' ) ) {
+			return version_compare( ET_BUILDER_VERSION, '5.0', '>=' );
+		}
+
+		return false;
 	}
 
 	/**
@@ -133,6 +160,16 @@ class Smart_Post_Show {
 		require_once SP_PC_PATH . 'admin/class-smart-post-show-admin.php';
 
 		/**
+		 * Weekly events.
+		 */
+		require_once SP_PC_PATH . 'admin/class-smart-post-show-cron.php';
+
+		/**
+		 * Save template.
+		 */
+		require_once SP_PC_PATH . 'includes/class-smart-post-show-saved-template.php';
+
+		/**
 		 * The class responsible for defining metabox setup that occur in the admin area.
 		 */
 		require_once SP_PC_PATH . '/admin/views/sp-framework/classes/setup.class.php';
@@ -145,9 +182,102 @@ class Smart_Post_Show {
 		require_once SP_PC_PATH . 'admin/preview/class-spsp-preview.php';
 
 		/**
-		 * The class responsible for review notice.
+		 * The class responsible for all admin notices.
 		 */
 		require_once SP_PC_PATH . 'admin/views/notices/review.php';
+
+		/**
+		 * The class blocks helper.
+		 */
+		require_once SP_PC_PATH . 'blocks/includes/class-block-helper.php';
+
+		\SmartPostShow\Blocks\Helper::set_integration_options();
+
+		$integration_options = \SmartPostShow\Blocks\Helper::get_integration_options();
+
+		$divi_integration     = $integration_options['divi'] ?? false;
+		$oxygen_integration   = $integration_options['oxygen'] ?? false;
+		$wpbakery_integration = $integration_options['wpbakery'] ?? false;
+		$beaber_integration   = $integration_options['beaver'] ?? false;
+		$bricks_integration   = $integration_options['bricks'] ?? false;
+
+		/**
+		 * Divi.
+		 *
+		 * Divi 5 uses a React/JSON module architecture, while Divi 4 uses the
+		 * classic ET_Builder_Module PHP class. Load the matching integration
+		 * based on the active Divi version. The Divi 5 REST API is registered
+		 * independently on rest_api_init.
+		 */
+		if ( $divi_integration ) {
+			// Register the Divi 5 REST API routes (template list + preview HTML).
+			add_action(
+				'rest_api_init',
+				function () {
+					require_once SP_PC_PATH . 'admin/page-builder/divi5/server/rest-api.php';
+					if ( function_exists( 'SmartPostShow\\Admin\\PageBuilders\\Divi5\\spsp_divi5_register_rest_routes' ) ) {
+						\SmartPostShow\Admin\PageBuilders\Divi5\spsp_divi5_register_rest_routes();
+					}
+				},
+				10
+			);
+
+			// Load the Divi 5 server-side module (self-registers with Divi's dependency tree).
+			add_action(
+				'init',
+				function () {
+					if ( ! self::sp_is_divi_5_active() ) {
+						return;
+					}
+					require_once SP_PC_PATH . 'admin/page-builder/divi5/server/index.php';
+				},
+				10
+			);
+
+			// Load the version-appropriate builder integration.
+			add_action(
+				'init',
+				function () {
+					if ( self::sp_is_divi_5_active() ) {
+						// Divi 5 module.
+						require_once SP_PC_PATH . 'admin/page-builder/divi5/Divi5_Builder.php';
+						\SmartPostShow\Admin\PageBuilders\Divi5\Divi5_Builder::init();
+					} elseif ( defined( 'ET_BUILDER_VERSION' ) || class_exists( 'ET_Builder_Module' ) ) {
+						// Classic Divi 4 module (self-registers on et_builder_ready).
+						require_once SP_PC_PATH . 'admin/page-builder/divi/smart-post-show-divi.php';
+					}
+				},
+				20
+			);
+		}
+
+		/**
+		 * Oxygen.
+		 */
+		if ( $oxygen_integration ) {
+			require_once SP_PC_PATH . 'admin/page-builder/oxygen/init.php';
+		}
+
+		/**
+		 * WPBakery.
+		 */
+		if ( $wpbakery_integration && defined( 'WPB_VC_VERSION' ) ) {
+			require_once SP_PC_PATH . 'admin/page-builder/wpBakery/smart-post-show-wpbakery.php';
+		}
+
+		/**
+		 * Beaver Builder.
+		 */
+		if ( $beaber_integration && class_exists( 'FLBuilder' ) ) {
+			require_once SP_PC_PATH . 'admin/page-builder/beaver/smart-post-beaver.php';
+		}
+
+		/**
+		 * Bricks Builder.
+		 */
+		if ( $bricks_integration ) {
+			require_once SP_PC_PATH . 'admin/page-builder/bricks/init.php';
+		}
 
 		// Elementor shortcode addons.
 		require_once ABSPATH . 'wp-admin/includes/plugin.php';
@@ -160,10 +290,15 @@ class Smart_Post_Show {
 		 * Gutenberg block.
 		 */
 		if ( version_compare( $GLOBALS['wp_version'], '5.3', '>=' ) ) {
+			require_once SP_PC_PATH . 'admin/blocks-settings/class-blocks-settings-page.php';
+			new Sp_Smart_Post_Block_Admin_Menu_Page();
+
+			require_once SP_PC_PATH . 'blocks/class-smart-post-show-blocks.php';
+			Sp_Smart_Post_Blocks_Init::instance();
+
 			require_once SP_PC_PATH . 'admin/class-smart-post-show-gutenberg-block.php';
 			new Smart_Post_Show_Gutenberg_Block();
 		}
-
 	}
 
 	/**
@@ -180,7 +315,6 @@ class Smart_Post_Show {
 		$plugin_i18n = new Smart_Post_Show_i18n();
 
 		$this->loader->add_action( 'plugins_loaded', $plugin_i18n, 'load_plugin_textdomain' );
-
 	}
 
 	/**
@@ -192,6 +326,10 @@ class Smart_Post_Show {
 	private function define_common_hooks() {
 		$common_hooks = new Smart_Post_Show_Post_Type( SP_PC_PLUGIN_NAME, SP_PC_VERSION );
 		$this->loader->add_action( 'init', $common_hooks, 'register_carousel_post_type', 10 );
+
+		// Saved Template.
+		$saved_template = new Smart_Post_Show_Saved_Template();
+		$this->loader->add_action( 'init', $saved_template, 'register_template_shortcode' );
 	}
 
 	/**
@@ -208,22 +346,21 @@ class Smart_Post_Show {
 		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_scripts' );
 		// Admin custom column.
 		$this->loader->add_filter( 'manage_sp_post_carousel_posts_columns', $plugin_admin, 'filter_carousel_admin_column' );
+		$this->loader->add_filter( 'admin_footer_text', $plugin_admin, 'sp_spc_footer_text' );
+		$this->loader->add_filter( 'update_footer', $plugin_admin, 'sp_spc_version_text', 11 );
 		$this->loader->add_action( 'manage_sp_post_carousel_posts_custom_column', $plugin_admin, 'display_carousel_admin_fields', 10, 2 );
 
 		$this->loader->add_filter( 'plugin_row_meta', $plugin_admin, 'after_pcp_row_meta', 10, 4 );
 		// Post save and update messages.
 		$this->loader->add_filter( 'post_updated_messages', $plugin_admin, 'sppcp_update', 10, 1 );
 		// Help Page.
-		$help_menu = new SPS_Help();
-		$this->loader->add_action( 'admin_menu', $help_menu, 'help_page_menu', 25 );
-		// Premium Page.
-		$premium_menu = new SPS_Premium();
-		$this->loader->add_action( 'admin_menu', $premium_menu, 'premium_page_menu', 20 );
-
+		SPS_Recommended::instance();
 		$import_export = new Smart_Post_Show_Import_Export( SP_PC_PLUGIN_NAME, SP_PC_VERSION );
 
 		$this->loader->add_action( 'wp_ajax_pcp_export_shortcodes', $import_export, 'export_shortcodes' );
 		$this->loader->add_action( 'wp_ajax_pcp_import_shortcodes', $import_export, 'import_shortcodes' );
+		// Get shortcode list for export selection.
+		$this->loader->add_action( 'wp_ajax_pcp_get_shortcode_list_for_export', $import_export, 'get_shortcode_list_for_export' );
 
 		// after activated plugin redirect to help page.
 		$this->loader->add_action( 'activated_plugin', $plugin_admin, 'redirect_help_page' );
@@ -239,7 +376,7 @@ class Smart_Post_Show {
 	private function define_public_hooks() {
 		$plugin_public = new Smart_Post_Show_Public( SP_PC_PLUGIN_NAME, SP_PC_VERSION );
 		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_styles' );
-		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_scripts' );
+		$this->loader->add_action( 'wp_loaded', $plugin_public, 'register_all_scripts' );
 	}
 
 	/**
@@ -281,5 +418,4 @@ class Smart_Post_Show {
 	public function get_version() {
 		return $this->version;
 	}
-
 }

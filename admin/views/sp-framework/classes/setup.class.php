@@ -1,5 +1,14 @@
-<?php if ( ! defined( 'ABSPATH' ) ) {
-	die; } // Cannot a cess directly.
+<?php
+/**
+ * The setup class of the plugin.
+ *
+ * @package Smart_Post_Show
+ * @subpackage Smart_Post_Show/views/sp-framework/classes
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
 
 if ( ! class_exists( 'SP_PC' ) ) {
 
@@ -95,7 +104,6 @@ if ( ! class_exists( 'SP_PC' ) ) {
 			add_action( 'init', array( 'SP_PC', 'setup' ) );
 			add_action( 'switch_theme', array( 'SP_PC', 'setup' ) );
 			add_action( 'admin_enqueue_scripts', array( 'SP_PC', 'add_admin_enqueue_scripts' ), 20 );
-
 		}
 
 		/**
@@ -154,7 +162,6 @@ if ( ! class_exists( 'SP_PC' ) ) {
 			}
 
 			do_action( 'spf_loaded' );
-
 		}
 
 		/**
@@ -211,7 +218,7 @@ if ( ! class_exists( 'SP_PC' ) ) {
 		public static function constants() {
 
 			// we need this path-finder code for set URL of framework.
-			$dirname        = wp_normalize_path( dirname( dirname( __FILE__ ) ) );
+			$dirname        = wp_normalize_path( dirname( __DIR__ ) );
 			$theme_dir      = wp_normalize_path( get_parent_theme_file_path() );
 			$plugin_dir     = wp_normalize_path( WP_PLUGIN_DIR );
 			$located_plugin = ( preg_match( '#' . self::sanitize_dirname( $plugin_dir ) . '#', self::sanitize_dirname( $dirname ) ) ) ? true : false;
@@ -223,7 +230,6 @@ if ( ! class_exists( 'SP_PC' ) ) {
 
 			self::$dir = $dirname;
 			self::$url = $directory_uri . $foldername;
-
 		}
 
 		/**
@@ -268,7 +274,6 @@ if ( ! class_exists( 'SP_PC' ) ) {
 				return self::$dir . '/' . $file;
 
 			}
-
 		}
 
 		/**
@@ -315,7 +320,6 @@ if ( ! class_exists( 'SP_PC' ) ) {
 
 				self::include_plugin_file( 'classes/widgets.class.php' );
 			}
-
 		}
 
 		/**
@@ -359,7 +363,6 @@ if ( ! class_exists( 'SP_PC' ) ) {
 					}
 				}
 			}
-
 		}
 
 		/**
@@ -370,7 +373,9 @@ if ( ! class_exists( 'SP_PC' ) ) {
 		public static function add_admin_enqueue_scripts() {
 			$current_screen        = get_current_screen();
 			$the_current_post_type = $current_screen->post_type;
-			if ( 'sp_post_carousel' === $the_current_post_type ) {
+			$pcp_page_base         = 'sp_post_carousel_page_pcp_settings' === $current_screen->base || 'sp_post_carousel_page_pcp_tools' === $current_screen->base || 'sp_post_carousel_page_pcp_replace_layout' === $current_screen->base || 'sp_post_carousel_page_pcp_help' === $current_screen->base;
+
+			if ( 'sp_post_carousel' === $the_current_post_type || $pcp_page_base ) {
 				// check for developer mode.
 				$min = ( apply_filters( 'spf_dev_mode', false ) || WP_DEBUG ) ? '' : '.min';
 				// admin utilities.
@@ -379,20 +384,21 @@ if ( ! class_exists( 'SP_PC' ) ) {
 				wp_enqueue_style( 'wp-color-picker' );
 				wp_enqueue_script( 'wp-color-picker' );
 				// framework core styles.
-				wp_enqueue_style( 'spf', SP_PC_URL . 'admin/views/sp-framework/assets/css/spf.css', array(), SP_PC_VERSION, 'all' );
+				wp_enqueue_style( 'spf', SP_PC_URL . 'admin/views/sp-framework/assets/css/spf.min.css', array(), SP_PC_VERSION, 'all' );
 				// rtl styles.
 				if ( is_rtl() ) {
-					wp_enqueue_style( 'spf-rtl', SP_PC_URL . 'admin/views/sp-framework/assets/css/spf-rtl' . $min . '.css', array(), SP_PC_VERSION, 'all' );
+					wp_enqueue_style( 'spf-rtl', SP_PC_URL . 'admin/views/sp-framework/assets/css/spf-rtl.min.css', array(), SP_PC_VERSION, 'all' );
 				}
 
 				// framework core scripts.
-				wp_enqueue_script( 'spf-plugins', SP_PC_URL . 'admin/views/sp-framework/assets/js/spf-plugins' . $min . '.js', array(), SP_PC_VERSION, true );
-				wp_enqueue_script( 'spf', SP_PC_URL . 'admin/views/sp-framework/assets/js/spf' . $min . '.js', array( 'spf-plugins' ), SP_PC_VERSION, true );
+				wp_enqueue_script( 'spf-plugins', SP_PC_URL . 'admin/views/sp-framework/assets/js/spf-plugins.min.js', array(), SP_PC_VERSION, true );
+				wp_enqueue_script( 'spf', SP_PC_URL . 'admin/views/sp-framework/assets/js/spf.min.js', array( 'spf-plugins' ), SP_PC_VERSION, true );
 
 				wp_localize_script(
 					'spf',
 					'spf_vars',
 					array(
+						'previewJS'     => esc_url( SP_PC_URL . 'public/assets/js/scripts.min.js' ),
 						'color_palette' => apply_filters( 'spf_color_palette', array() ),
 						'i18n'          => array(
 							// global localize.
@@ -401,6 +407,7 @@ if ( ! class_exists( 'SP_PC' ) ) {
 							'import_notification' => esc_html__( 'Importing options.', 'post-carousel' ),
 
 							// chosen localize.
+							/* translators: %s: minimum number of characters required */
 							'typing_text'         => esc_html__( 'Please enter %s or more characters', 'post-carousel' ),
 							'searching_text'      => esc_html__( 'Searching...', 'post-carousel' ),
 							'no_results_text'     => esc_html__( 'No results match', 'post-carousel' ),
@@ -429,7 +436,6 @@ if ( ! class_exists( 'SP_PC' ) ) {
 
 				do_action( 'spf_enqueue' );
 			} // Check screen ID.
-
 		}
 
 		/**
@@ -449,7 +455,8 @@ if ( ! class_exists( 'SP_PC' ) ) {
 
 				$field_type = $field['type'];
 
-				$field            = array();
+				$field = array();
+				/* translators: 1: field type */
 				$field['content'] = sprintf( esc_html__( 'Ooops! This field type (%s) can not be used here, yet.', 'post-carousel' ), '<strong>' . $field_type . '</strong>' );
 				$field['type']    = 'notice';
 				$field['style']   = 'danger';
@@ -495,9 +502,16 @@ if ( ! class_exists( 'SP_PC' ) ) {
 
 				echo '<div class="spf-field spf-field-' . esc_attr( $field_type ) . esc_attr( $is_pseudo ) . esc_attr( $class ) . esc_attr( $hidden ) . '"' . wp_kses_post( $depend ) . '>';
 
+				// if ( ! empty( $field['title'] ) ) {
+				// $subtitle = ( ! empty( $field['subtitle'] ) ) ? '<p class="spf-text-subtitle">' . $field['subtitle'] . '</p>' : '';
+				// echo '<div class="spf-title"><h4>' . esc_html( $field['title'] ) . '</h4>' . wp_kses_post( $subtitle ) . '</div>';
+				// }
 				if ( ! empty( $field['title'] ) ) {
-					$subtitle = ( ! empty( $field['subtitle'] ) ) ? '<p class="spf-text-subtitle">' . $field['subtitle'] . '</p>' : '';
-					echo '<div class="spf-title"><h4>' . esc_html( $field['title'] ) . '</h4>' . wp_kses_post( $subtitle ) . '</div>';
+					$subtitle   = ( ! empty( $field['subtitle'] ) ) ? '<p class="spf-text-subtitle">' . $field['subtitle'] . '</p>' : '';
+					$title_info = ( ! empty( $field['title_info'] ) ) ? '<span class="spf-help title-info"><div class="spf-help-text">' . wp_kses_post( $field['title_info'] ) . '</div><span class="tooltip-icon"><img src="' . SP_PC_URL . '/admin/assets/img/info.svg"></span></span>' : '';
+
+					echo '<div class="spf-title"><h4>' . wp_kses_post( $field['title'] . $title_info ) . '</h4>' . wp_kses_post( $subtitle ) . '</div>';
+
 				}
 
 				echo ( ! empty( $field['title'] ) ) ? '<div class="spf-fieldset">' : '';
@@ -522,9 +536,7 @@ if ( ! class_exists( 'SP_PC' ) ) {
 			echo ( ! empty( $field['title'] ) ) ? '</div>' : '';
 			echo '<div class="clear"></div>';
 			echo '</div>';
-
 		}
-
 	}
 
 	SP_PC::init();

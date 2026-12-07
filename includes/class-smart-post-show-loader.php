@@ -2,12 +2,16 @@
 /**
  * Register all actions and filters for the plugin
  *
- * @link        https://smartpostshow.com/
+ * @link        https://wpsmartpost.com/
  * @since      2.2.0
  *
  * @package    Smart_Post_Show
  * @subpackage Smart_Post_Show/includes
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
 
 /**
  * Register all actions and filters for the plugin.
@@ -45,7 +49,6 @@ class Smart_Post_Show_Loader {
 
 		$this->actions = array();
 		$this->filters = array();
-
 	}
 
 	/**
@@ -101,7 +104,6 @@ class Smart_Post_Show_Loader {
 		);
 
 		return $hooks;
-
 	}
 
 	/**
@@ -118,7 +120,5 @@ class Smart_Post_Show_Loader {
 		foreach ( $this->actions as $hook ) {
 			add_action( $hook['hook'], array( $hook['component'], $hook['callback'] ), $hook['priority'], $hook['accepted_args'] );
 		}
-
 	}
-
 }

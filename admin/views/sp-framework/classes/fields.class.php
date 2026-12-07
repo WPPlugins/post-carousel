@@ -1,15 +1,65 @@
-<?php if ( ! defined( 'ABSPATH' ) ) {
-	die; } // Cannot access directly.
+<?php
 /**
+ * The fields class of the plugin.
  *
- * Fields Class
- *
- * @since 1.0.0
- * @version 1.0.0
+ * @package Smart_Post_Show
+ * @subpackage Smart_Post_Show/views/sp-framework/classes
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 if ( ! class_exists( 'SP_PC_Fields' ) ) {
+	/**
+	 *
+	 * Fields Class
+	 *
+	 * @since 1.0.0
+	 * @version 1.0.0
+	 */
 	abstract class SP_PC_Fields extends SP_PC_Abstract {
 
+		/**
+		 * Field
+		 *
+		 * @var array
+		 */
+		public $field = array();
+		/**
+		 * Value
+		 *
+		 * @var string
+		 */
+		public $value = '';
+		/**
+		 * Unique
+		 *
+		 * @var string
+		 */
+		public $unique = '';
+		/**
+		 * Where
+		 *
+		 * @var string
+		 */
+		public $where = '';
+		/**
+		 * Parent
+		 *
+		 * @var string
+		 */
+		public $parent = '';
+
+		/**
+		 * The field constructor.
+		 *
+		 * @param array  $field The field type.
+		 * @param string $value The values of the field.
+		 * @param string $unique The unique ID for the field.
+		 * @param string $where To where show the output CSS.
+		 * @param string $parent The parent args.
+		 */
 		public function __construct( $field = array(), $value = '', $unique = '', $where = '', $parent = '' ) {
 			$this->field  = $field;
 			$this->value  = $value;
@@ -317,13 +367,6 @@ if ( ! class_exists( 'SP_PC_Fields' ) ) {
 					break;
 
 				default:
-					if ( function_exists( $type ) ) {
-						if ( ! empty( $term ) ) {
-							$options = call_user_func( $type, $query_args );
-						} else {
-							$options = call_user_func( $type, $term, $query_args );
-						}
-					}
 					break;
 			}
 				// Array search by "term".
